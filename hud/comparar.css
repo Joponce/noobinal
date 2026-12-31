@@ -1,0 +1,48 @@
+/* Comparar empresas: buscador, gráfico y una tabla con encabezado y primera columna fijos. */
+.cab-comparar h2{font:650 30px/1.2 var(--letra-grande)}
+.que-es-comparar{color:var(--medio);margin-top:4px}
+#comparar .agregar{position:relative;max-width:420px;margin-top:16px}
+#comparar .estado-noticias{margin-top:10px}
+.ideas,.saltos{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 16px;margin-top:10px;color:var(--medio);font-size:14px}
+#comparar section{margin-top:32px}
+#comparar h3{font:650 20px/1.3 var(--letra-grande)}
+#comparar .leyenda{margin-bottom:12px;font-size:14px}
+#comparar .leyenda b,#comparar .globo b{font-weight:600;color:var(--texto)}
+#comparar .globo span{display:flex;align-items:center;gap:4px;margin-top:3px}
+#comparar .globo b{margin-left:auto;padding-left:12px}
+#comparar .globo i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px}
+#comparar .aviso{max-width:92ch;line-height:1.55}
+.rindieron{max-width:1180px}
+.rindieron .aviso{margin-top:12px}
+.tabla-comparar{overflow:auto;max-height:calc(100vh - var(--alto-barra) - 40px);margin-top:12px;border-block:1px solid var(--linea);position:relative;width:fit-content;max-width:100%;overscroll-behavior-x:contain}
+.tabla-comparar table{width:auto;border-collapse:separate;border-spacing:0}
+.tabla-comparar :is(th,td){padding-left:14px;min-width:142px}
+.tabla-comparar :is(th,td):first-child{padding-left:0;min-width:224px;position:sticky;left:0;background:var(--fondo);z-index:1}
+.tabla-comparar :is(.grupo-t th,.explica td){position:static;z-index:0}
+.tabla-comparar :is(.grupo-t,.explica) :is(th,td)>*{position:sticky;left:0;width:fit-content;max-width:min(72ch,calc(100vw - 2*var(--margen)))}
+.tabla-comparar .explica td{background:var(--suave)}
+.tabla-comparar thead :is(th,td){position:sticky;top:0;z-index:2;background:var(--fondo);vertical-align:top;border-bottom-color:var(--borde);padding-block:12px 10px;white-space:normal}
+.tabla-comparar thead .esquina{z-index:3}
+.tabla-comparar thead small{display:block;color:var(--bajo);font-size:13px;font-weight:400;margin-top:2px}
+.col-empresa .quien-es{display:flex;justify-content:flex-end;align-items:baseline;gap:7px}
+.col-empresa a{color:var(--texto);font-size:16px;font-weight:600;text-decoration:none;line-height:1.25}
+.col-empresa a:hover{color:var(--accion);text-decoration:underline}
+.col-empresa .punto{flex:none;width:10px;height:10px;border-radius:3px}
+.col-empresa .quitar{font-size:13px;padding:4px 0 0}
+.ref{color:var(--medio)}
+.tabla-comparar .ref{font-size:14px}
+.tabla-comparar tbody td{font-weight:400}
+.tabla-comparar td.mejor{font-weight:650;background:var(--elegido)}
+.tabla-comparar td{padding-right:10px}
+.tabla-comparar thead :is(.col-empresa,.ref){padding-right:10px}
+.sube-t{color:var(--sube)} .baja-t{color:var(--baja)}
+.oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.notas-comparar{margin-top:14px}
+.notas-comparar .aviso+.aviso{margin-top:8px}
+@media (max-width:660px){
+  .tabla-comparar :is(th,td){padding-left:12px;min-width:112px;font-size:14px}
+  .tabla-comparar :is(th,td):first-child{min-width:124px;max-width:124px;white-space:normal}
+  .tabla-comparar :is(.grupo-t th,.explica td){max-width:none}
+  .col-empresa a{font-size:14px}
+  .ideas .enlace,.saltos .enlace,.col-empresa .quitar{min-height:40px}
+}

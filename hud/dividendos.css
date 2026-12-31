@@ -1,0 +1,44 @@
+/* Dividendos (en Portafolio y en cada ficha) y ¿Y si hubiera invertido? */
+:is(#dividendos,#invertido) .que-es-analisis{margin-top:14px;font-size:17px;color:var(--medio);max-width:78ch;line-height:1.5}
+:is(#dividendos,#invertido) .que-es-analisis strong{color:var(--texto);font-weight:650}
+:is(#dividendos,#invertido) .faltan{margin-top:6px;max-width:92ch}
+#dividendos .dos{margin-top:28px}
+:is(#dividendos,.hoja) .comparacion h3{font-size:17px;font-weight:600;margin-bottom:8px}
+:is(#dividendos,#invertido) .comparacion .aviso{margin-top:12px;max-width:78ch}
+:is(#dividendos,#invertido)>.aviso{margin-top:32px;max-width:92ch;line-height:1.5}
+#dividendos td,#dividendos th{vertical-align:top}
+:is(#dividendos,.hoja .comparacion,.resultado-inv) .tabla :is(th,td):last-child{padding-right:5px}
+#dividendos td small{display:block;font-size:13px;color:var(--medio)}
+#dividendos tbody a{color:inherit;font-weight:600;text-decoration:none}#dividendos tbody a:hover,.viene a:hover{color:var(--accion);text-decoration:underline}
+#dividendos .cobros{margin-top:40px;max-width:860px}
+.viene{list-style:none;padding:0}
+.viene li{padding:10px 0;border-bottom:1px solid var(--linea)}
+.viene div{display:flex;justify-content:space-between;gap:16px}.viene b{font-weight:600}.viene a{color:inherit;font-weight:600;text-decoration:none}
+.viene span{color:var(--medio);font-size:14px}
+.frase-dividendo{font-size:17px;max-width:78ch;line-height:1.5}.frase-dividendo strong{font-weight:650}
+.frase-dividendo~.chico{margin-top:8px}.frase-dividendo~.dos{margin-top:28px}
+.barras-anio{list-style:none;padding:0;display:flex;gap:6px;align-items:flex-end;max-width:760px}
+.barras-anio li{flex:1 1 0;min-width:0;max-width:64px;text-align:center;font-size:13px;color:var(--medio)}
+.barras-anio div{height:190px;display:flex;flex-direction:column;justify-content:flex-end;border-bottom:1px solid var(--linea)}
+.barras-anio b{font-weight:400;color:var(--texto);font-variant-numeric:tabular-nums}
+.barras-anio i{display:block;background:var(--serie1);border-radius:4px 4px 0 0}
+.barras-anio span{display:block;margin-top:4px}
+@media (max-width:700px){.barras-anio li:nth-last-child(n+9){display:none}}
+
+/* ¿Y si hubiera invertido? */
+#invertido h2{font:650 30px/1.2 var(--letra-grande)}
+.suponer{display:grid;grid-template-columns:minmax(230px,1.5fr) minmax(190px,1fr) minmax(170px,1fr) auto;gap:12px 20px;align-items:end;margin-top:20px;padding:18px 20px;background:var(--suave);border-radius:8px;max-width:1180px}
+.suponer .campo>span{display:block;font-size:14px;color:var(--medio);margin-bottom:5px}
+.suponer .campo input{width:100%}
+.suponer .plata{display:flex;gap:8px}.suponer .plata input{flex:1;min-width:0}
+.suponer .plata .grupo button{padding-inline:12px}
+.suponer .plazos{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:0 18px;align-items:baseline;font-size:14px;color:var(--medio)}
+.suponer .falla{grid-column:1/-1;padding:0}
+.resultado-inv{margin-top:28px;max-width:1180px}
+.resultado-inv .lienzo{margin-top:20px}
+.resultado-inv .camino{margin-top:8px;max-width:78ch;line-height:1.5}
+.resultado-inv table{max-width:760px;margin-top:24px}
+.resultado-inv .aviso{margin-top:14px;max-width:92ch;line-height:1.5}
+.resultado-inv td small{display:block;font-size:13px;color:var(--medio)}
+.resultado-inv th,.resultado-inv td{vertical-align:top}
+@media (max-width:1000px){.suponer{grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}}

@@ -1,0 +1,31 @@
+/* Monedas del mundo y Salidas a la bolsa. El formulario usa .suponer, de dividendos.css. */
+:is(#monedas,#salidas) h2{font:650 30px/1.2 var(--letra-grande)}
+:is(#monedas,#salidas) .partes{margin-bottom:20px}
+:is(#monedas,#salidas) h3{font-size:17px;font-weight:600}
+.cambio-m{grid-template-columns:minmax(110px,.7fr) minmax(170px,1fr) minmax(170px,1fr) auto minmax(170px,1fr)}
+.elige-moneda{width:100%;height:38px;padding:0 8px;border:1px solid var(--borde);border-radius:5px;background:var(--fondo);color:var(--texto);font:inherit;cursor:pointer}.elige-moneda:hover{border-color:var(--bajo)}
+.cambio-m .enlace{min-height:38px}
+.sale-cambio{grid-column:1/-1;color:var(--medio)}.sale-cambio strong{display:block;font:650 28px/1.25 var(--letra-grande);color:var(--texto)}
+.dos-monedas{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:52px;margin-top:36px;align-items:start}
+.dos-monedas section{min-width:0}.dos-monedas section>p{margin:4px 0 12px;color:var(--medio);max-width:70ch;line-height:1.5}
+:is(.tabla-monedas,.tabla-cruce) small{display:block;font-size:13px;color:var(--medio);font-weight:400}
+.tabla-monedas td:last-child{width:26%;min-width:90px}
+.tabla-monedas .sube{color:var(--sube)}.tabla-monedas .baja{color:var(--baja)}
+.barra-m{display:block;position:relative;height:8px;border-radius:4px;background:linear-gradient(var(--borde),var(--borde)) 50% 0/1px 100% no-repeat}
+.barra-m i{position:absolute;top:0;bottom:0;border-radius:4px}.barra-m.sube i{left:50%;background:var(--sube)}.barra-m.baja i{right:50%;background:var(--baja)}
+.tabla-cruce :is(th,td){padding-left:14px}.tabla-cruce :is(th,td):first-child{padding-left:0;position:sticky;left:0;background:var(--fondo)}.tabla-cruce :is(th,td):last-child{padding-right:5px}
+.igual-m{color:var(--bajo)}
+#monedas>.aviso,#salidas>.aviso{margin-top:32px;max-width:92ch;line-height:1.5}
+.salen{list-style:none;padding:0;max-width:760px}.salen li{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px solid var(--linea)}.salen strong{font-weight:600}.salen small{display:block;font-size:13px;color:var(--medio)}
+#salidas section{margin-top:32px}#salidas section>p{margin:4px 0 12px;max-width:78ch;line-height:1.5}
+#salidas section .barraop{margin-bottom:4px}
+.tabla-salidas td small,.tabla-salidas th small{display:block;font-size:13px;color:var(--medio);font-weight:400}
+.tabla-salidas tbody :is(td,th){vertical-align:top}.tabla-salidas tbody a{color:inherit;font-weight:600;text-decoration:none}.tabla-salidas tbody a:hover{color:var(--accion);text-decoration:underline}
+.tabla-salidas :is(th,td):nth-child(2){text-align:left;padding-left:24px;white-space:normal}.tabla-salidas tbody th{white-space:normal}.tabla-salidas :is(th,td):last-child{padding-right:5px}
+.tabla-salidas .sube{color:var(--sube)}.tabla-salidas .baja{color:var(--baja)}
+@media (max-width:1180px){.dos-monedas{grid-template-columns:minmax(0,1fr);gap:36px}.cambio-m{grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}}
+@media (max-width:760px){
+  .tabla-salidas thead{display:none}.tabla-salidas,.tabla-salidas tbody{display:block}.tabla-salidas tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 18px;padding:14px 0;border-bottom:1px solid var(--linea)}
+  .tabla-salidas :is(th,td){display:block;padding:0!important;border:0;text-align:left!important}.tabla-salidas tbody th,.tabla-salidas td:nth-child(2){grid-column:1/-1}.tabla-salidas td[data-t]::before{content:attr(data-t) " ";color:var(--medio);font-size:13px}.tabla-salidas td[data-t] small{display:inline;margin-left:4px}
+}
+@media (max-width:560px){.tabla-monedas :is(th,td):last-child{display:none}.tabla-monedas :is(th,td):nth-child(3){padding-right:3px}.elige-moneda{height:44px}.dos-monedas .barraop .grupo{width:100%}.dos-monedas .barraop .grupo button{flex:1;padding-inline:4px}}

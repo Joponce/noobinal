@@ -1,0 +1,38 @@
+/* Qué se mueve y por qué: una fila por empresa, con el movimiento al medio y lo que pasó a la derecha. */
+:is(#movidas,#volumen)>*{max-width:1180px}
+.cab-movidas h2{font:650 30px/1.2 var(--letra-grande)}
+.cab-movidas .partes{margin-bottom:20px}
+.que-es-volumen{max-width:78ch;margin:6px 0 4px}
+.veces-volumen{font-size:17px;font-weight:600;white-space:nowrap}
+.veces-volumen~strong{display:inline-block;margin-top:8px;font-size:15px}
+.cab-lista{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 20px;margin-top:30px;padding-bottom:8px;border-bottom:1px solid var(--linea)}
+.cab-lista h3{font:650 20px/1.3 var(--letra-grande)}
+.cab-lista .pais{color:var(--medio)}
+.lista-movidas{list-style:none;padding:0}
+.movida{display:grid;grid-template-columns:minmax(150px,220px) 130px minmax(0,1fr);gap:24px;padding:15px 0;border-bottom:1px solid var(--linea)}
+.movida small{display:block;color:var(--medio);font-size:13px}
+.quien-mueve a{color:inherit;font-size:16px;font-weight:600;text-decoration:none}
+.quien-mueve a:hover{color:var(--accion);text-decoration:underline}
+.cuanto{text-align:right}
+.cuanto strong{font-size:17px;font-weight:600;white-space:nowrap}
+.cuanto.sube strong{color:var(--sube)}.cuanto.baja strong{color:var(--baja)}
+.cuanto small[title]{cursor:help}
+.porque{max-width:76ch;line-height:1.5}
+.porque ul{list-style:none;padding:0;display:grid;gap:6px}
+.porque li{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px}
+.porque .que-es{color:var(--medio);font-size:14px;line-height:22px}
+.porque li small{display:inline}
+.porque em{font-style:normal;color:var(--medio)}
+.sin-motivo{color:var(--medio)}
+.sin-motivo+ul{margin-top:6px}
+.buscando{color:var(--medio)}
+.nada-movidas{color:var(--medio);padding:16px 0}
+.quietas{color:var(--medio);padding:14px 0 0;max-width:90ch;line-height:1.6}
+.quietas a{color:var(--texto);text-decoration:none}
+.quietas a:hover{color:var(--accion);text-decoration:underline}
+:is(#movidas,#volumen) .nota-noticias{margin-top:22px}
+@media (max-width:760px){
+  .movida{grid-template-columns:minmax(0,1fr) auto;gap:10px 16px}
+  .porque{grid-column:1/-1}
+  .porque li{grid-template-columns:minmax(0,1fr);gap:0}
+}

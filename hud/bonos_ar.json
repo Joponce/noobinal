@@ -1,0 +1,3438 @@
+{
+"fichas": {
+"AE38": {
+"isin": "ARARGE3209U2",
+"titulo": "BONOS DE LA REPÚBLICA ARGENTINA EN DÓLARES ESTADOUNIDENSES STEP UP 2038",
+"emisor": "Gobierno Nacional",
+"moneda": "Dólares",
+"ley": "Nacional",
+"emision": "2020-09-04",
+"vence": "2038-01-09"
+},
+"AL29": {
+"isin": "ARARGE3209Y4",
+"titulo": "BONOS DE LA REPÚBLICA ARGENTINA EN DÓLARES ESTADOUNIDENSES AL 1% 2029",
+"emisor": "Gobierno Nacional",
+"moneda": "Dólares",
+"ley": "Nacional",
+"emision": "2020-09-04",
+"vence": "2029-07-09"
+},
+"AL30": {
+"isin": "ARARGE3209S6",
+"titulo": "BONOS DE LA REPÚBLICA ARGENTINA EN DÓLARES ESTADOUNIDENSES STEP UP 2030",
+"emisor": "Gobierno Nacional",
+"moneda": "Dólares",
+"ley": "Nacional",
+"emision": "2020-09-04",
+"vence": "2030-07-09"
+},
+"AL35": {
+"isin": "ARARGE3209T4",
+"titulo": "BONOS DE LA REPÚBLICA ARGENTINA EN DÓLARES ESTADOUNIDENSES STEP UP 2035",
+"emisor": "Gobierno Nacional",
+"moneda": "Dólares",
+"ley": "Nacional",
+"emision": "2020-09-04",
+"vence": "2035-07-09"
+},
+"AL41": {
+"isin": "ARARGE3209V0",
+"titulo": "BONOS DE LA REPÚBLICA ARGENTINA EN DÓLARES ESTADOUNIDENSES STEP UP 2041",
+"emisor": "Gobierno Nacional",
+"moneda": "Dólares",
+"ley": "Nacional",
+"emision": "2020-09-04",
+"vence": "2041-07-09"
+},
+"AN29": {
+"isin": "AR0963787574",
+"titulo": "BONO DEL TESORO NACIONAL EN DOLARES ESTADOUNIDENSES 6,50% CON VENCIMIENTO 30 DE NOVIEMBRE DE 2029",
+"emisor": "Gobierno Nacional",
+"moneda": "Dólares",
+"ley": "Nacional",
+"emision": "2025-12-12",
+"vence": "2029-11-30"
+},
+"AO27": {
+"isin": "AR0676997536",
+"titulo": "BONO DEL TESORO NACIONAL EN DOLARES ESTADOUNIDENSES 6% CON VENCIMIENTO 29 DE OCTUBRE DE 2027",
+"emisor": "Gobierno Nacional",
+"moneda": "Dólares",
+"ley": "Nacional",
+"emision": "2026-02-27",
+"vence": "2027-10-29"
+},
+"AO28": {
+"isin": "AR0474258297",
+"titulo": "BONO DEL TESORO NACIONAL EN DOLARES ESTADOUNIDENSES 6% CON VENCIMIENTO 31 DE OCTUBRE DE 2028",
+"emisor": "Gobierno Nacional",
+"moneda": "Dólares",
+"ley": "Nacional",
+"emision": "2026-03-31",
+"vence": "2028-10-31"
+},
+"AO29": {
+"isin": "AR0550263393",
+"titulo": "BONO DEL TESORO NACIONAL EN DOLARES ESTADOUNIDENSES 6% CON VENCIMIENTO 31 DE OCTUBRE DE 2029",
+"emisor": "Gobierno Nacional",
+"moneda": "Dólares",
+"ley": "Nacional",
+"emision": "2026-07-16",
+"vence": "2029-10-31"
+},
+"BA37D": {
+"isin": "XS2385150334",
+"titulo": "BONOS A EN DOLARES ESTADOUNIDENSES CON VENCIMIENTO EN 2037",
+"emisor": "Provincia de Buenos Aires",
+"moneda": "Dólares",
+"ley": "Extranjera",
+"emision": "2021-06-30",
+"vence": "2037-09-01"
+},
+"BA7DC": {
+"isin": "XS2385150334",
+"titulo": "BONOS A EN DOLARES ESTADOUNIDENSES CON VENCIMIENTO EN 2037",
+"emisor": "Provincia de Buenos Aires",
+"moneda": "Dólares",
+"ley": "Extranjera",
+"emision": "2021-06-30",
+"vence": "2037-09-01"
+},
+"BA7DD": {
+"isin": "XS2385150334",
+"titulo": "BONOS A EN DOLARES ESTADOUNIDENSES CON VENCIMIENTO EN 2037",
+"emisor": "Provincia de Buenos Aires",
+"moneda": "Dólares",
+"ley": "Extranjera",
+"emision": "2021-06-30",
+"vence": "2037-09-01"
+},
+"BAF27": {
+"isin": "AR0562543014",
+"titulo": "TITULOS DE DEUDA 2025 SERIE II DE LA MUNICIPALIDAD DE LA CIUDAD DE CÓRDOBA",
+"emisor": "Municipalidad de la Ciudad de Córdoba",
+"moneda": "Pesos",
+"ley": "Nacional",
+"emision": "2025-11-13",
+"vence": "2027-02-13"
+},
+"BAM27": {
+"isin": "AR0971566150",
+"titulo": "TITULOS DE DEUDA PÚBLICOS GARANTIZADOS 2025 SERIE I DE LA MUNICIPALIDAD DE LA CIUDAD DE CÓRDOBA",
+"emisor": "Municipalidad de la Ciudad de Córdoba",
+"moneda": "Pesos",
+"ley": "Nacional",
+"emision": "2025-03-26",
+"vence": "2027-03-26"
+},
+"BAO27": {
+"isin": "AR0966036656",
+"titulo": "BONOS DE DEUDA PROVEEDORES 2025 – SERIE I DE LA MUNICIPALIDAD DE LA CIUDAD DE CÓRDOBA",
+"emisor": "Municipalidad de la Ciudad de Córdoba",
+"moneda": "Pesos",
+"ley": "Nacional",
+"emision": "2025-10-01",
+"vence": "2027-10-10"
+},
+"BB37D": {
+"isin": "XS2385151738",
+"titulo": "BONOS B EN DOLARES ESTADOUNIDENSES CON VENCIMIENTO EN 2037",
+"emisor": "Provincia de Buenos Aires",
+"moneda": "Dólares",
+"ley": "Extranjera",
+"emision": "2021-06-30",
+"vence": "2037-09-01"
+},
+"BB7DC": {
+"isin": "XS2385151738",
+"titulo": "BONOS B EN DOLARES ESTADOUNIDENSES CON VENCIMIENTO EN 2037",
+"emisor": "Provincia de Buenos Aires",
+"moneda": "Dólares",
+"ley": "Extranjera",
+"emision": "2021-06-30",
+"vence": "2037-09-01"
+},
+"BB7DD": {
+"isin": "XS2385151738",
+"titulo": "BONOS B EN DOLARES ESTADOUNIDENSES CON VENCIMIENTO EN 2037",
+"emisor": "Provincia de Buenos Aires",
+"moneda": "Dólares",
+"ley": "Extranjera",
+"emision": "2021-06-30",
+"vence": "2037-09-01"
+},
+"BC33C": {
+"isin": "XS3237223311",
+"titulo": "TÍTULOS DE DEUDA PÚBLICA DE LA SERIE 13 DE LA CIUDAD DE BUENOS AIRES",
+"emisor": "Ciudad Autónoma de Buenos Aires",
+"moneda": "Dólares",
+"ley": "Extranjera",
+"emision": "2025-11-26",
+"vence": "2033-11-26"
+},
+"BC33D": {
+"isin": "XS3237223311",
+"titulo": "TÍTULOS DE DEUDA PÚBLICA DE LA SERIE 13 DE LA CIUDAD DE BUENOS AIRES",
+"emisor": "Ciudad Autónoma de Buenos Aires",
+"moneda": "Dólares",
+"ley": "Extranjera",
+"emision": "2025-11-26",
+"vence": "2033-11-26"
+},
+"BC36C": {
+"isin": "USP1911JAE75",
+"titulo": "TÍTULOS DE DEUDA PÚBLICA DE LA SERIE N° 14, A TASA FIJA, CON VENCIMIENTO EL 13.05.2036.",
+"emisor": "Ciudad Autónoma de Buenos Aires",
+"moneda": "Dólares",
+"ley": "Extranjera",
+"emision": "2026-05-13",
+"vence": "2036-05-13"
+},
+"BC36D": {
+"isin": "USP1911JAE75",
+"titulo": "TÍTULOS DE DEUDA PÚBLICA DE LA SERIE N° 14, A TASA FIJA, CON VENCIMIENTO EL 13.05.2036.",
+"emisor": "Ciudad Autónoma de Buenos Aires",
+"moneda": "Dólares",
+"ley": "Extranjera",
+"emision": "2026-05-13",
+"vence": "2036-05-13"
+},
+"BC37D": {
+"isin": "XS2385150847",
+"titulo": "BONOS C EN DOLARES ESTADOUNIDENSES CON VENCIMIENTO EN 2037",
+"emisor": "Provincia de Buenos Aires",
+"moneda": "Dólares",
+"ley": "Extranjera",
+"emision": "2021-06-30",
+"vence": "2037-09-01"
+},
+"BC37E": {
+"isin": "XS2385151142",
+"titulo": "BONOS C EN EUROS CON VENCIMIENTO EN 2037",
+"emisor": "Provincia de Buenos Aires",
+"moneda": "Euro",
+"ley": "Extranjera",
+"emision": "2021-06-30",
+"vence": "2037-09-01"
+},
+"BC7DC": {
+"isin": "XS2385150847",
+"titulo": "BONOS C EN DOLARES ESTADOUNIDENSES CON VENCIMIENTO EN 2037",
+"emisor": "Provincia de Buenos Aires",
+"moneda": "Dólares",
+"ley": "Extranjera",
+"emision": "2021-06-30",
+"vence": "2037-09-01"
+},
+"BC7DD": {
+"isin": "XS2385150847",
+"titulo": "BONOS C EN DOLARES ESTADOUNIDENSES CON VENCIMIENTO EN 2037",
+"emisor": "Provincia de Buenos Aires",
+"moneda": "Dólares",
+"ley": "Extranjera",
+"emision": "2021-06-30",
+"vence": "2037-09-01"
+},
+"BDC28": {
+"isin": "ARCBAS3201J5",
+"titulo": "TITULOS DE DEUDA PUBLICA CLASE N° 23 A TASA VARIABLE CON VENCIMIENTO EN 2028",
+"emisor": "Ciudad Autónoma de Buenos Aires",
+"moneda": "Pesos",
+"ley": "Nacional",
+"emision": "2017-11-22",
+"vence": "2028-02-22"
+},
+"BDC33": {
+"isin": "XS3237223311",
+"titulo": "TÍTULOS DE DEUDA PÚBLICA DE LA SERIE 13 DE LA CIUDAD DE BUENOS AIRES",
+"emisor": "Ciudad Autónoma de Buenos Aires",
+"moneda": "Dólares",
+"ley": "Extranjera",
+"emision": "2025-11-26",
+"vence": "2033-11-26"
+},
+"BDC36": {
+"isin": "USP1911JAE75",
+"titulo": "TÍTULOS DE DEUDA PÚBLICA DE LA SERIE N° 14, A TASA FIJA, CON VENCIMIENTO EL 13.05.2036.",
+"emisor": "Ciudad Autónoma de Buenos Aires",
+"moneda": "Dólares",
+"ley": "Extranjera",
+"emision": "2026-05-13",
+"vence": "2036-05-13"
+},
+"BPA7C": {
+"isin": "AR0684877571",
+"titulo": "BONO PARA LA RECONSTRUCCIÓN DE UNA ARGENTINA LIBRE (BOPREAL) - SERIE 1 - A VENCIMIENTO 31 DE OCTUBRE DE 2027",
+"emisor": "Banco Central de la República Argentina",
+"moneda": "Dólares",
+"ley": "Nacional",
+"emision": "2024-01-05",
+"vence": "2027-10-31"
+},
+"BPA7D": {
+"isin": "AR0684877571",
+"titulo": "BONO PARA LA RECONSTRUCCIÓN DE UNA ARGENTINA LIBRE (BOPREAL) - SERIE 1 - A VENCIMIENTO 31 DE OCTUBRE DE 2027",
+"emisor": "Banco Central de la República Argentina",
+"moneda": "Dólares",
+"ley": "Nacional",
+"emision": "2024-01-05",
+"vence": "2027-10-31"
+},
+"BPA8C": {
+"isin": "AR0029227748",
+"titulo": "BONO PARA LA RECONSTRUCCIÓN DE UNA ARGENTINA LIBRE (BOPREAL) - SERIE 4 A (BOPREAL SERIE 4A)",
+"emisor": "Banco Central de la República Argentina",
+"moneda": "Dólares",
+"ley": "Nacional",
+"emision": "2025-06-24",
+"vence": "2028-10-31"
+},
+"BPA8D": {
+"isin": "AR0029227748",
+"titulo": "BONO PARA LA RECONSTRUCCIÓN DE UNA ARGENTINA LIBRE (BOPREAL) - SERIE 4 A (BOPREAL SERIE 4A)",
+"emisor": "Banco Central de la República Argentina",
+"moneda": "Dólares",
+"ley": "Nacional",
+"emision": "2025-06-24",
+"vence": "2028-10-31"
+},
+"BPB7C": {
+"isin": "AR0772251226",
+"titulo": "BONO PARA LA RECONSTRUCCIÓN DE UNA ARGENTINA LIBRE (BOPREAL) - SERIE 1 - B VENCIMIENTO 31 DE OCTUBRE DE 2027",
+"emisor": "Banco Central de la República Argentina",
+"moneda": "Dólares",
+"ley": "Nacional",
+"emision": "2024-03-01",
+"vence": "2027-10-31"
+},
+"BPB7D": {
+"isin": "AR0772251226",
+"titulo": "BONO PARA LA RECONSTRUCCIÓN DE UNA ARGENTINA LIBRE (BOPREAL) - SERIE 1 - B VENCIMIENTO 31 DE OCTUBRE DE 2027",
+"emisor": "Banco Central de la República Argentina",
+"moneda": "Dólares",
+"ley": "Nacional",
+"emision": "2024-03-01",
+"vence": "2027-10-31"
+},
+"BPB8C": {
+"isin": "AR0868821510",
+"titulo": "BONO PARA LA RECONSTRUCCIÓN DE UNA ARGENTINA LIBRE (BOPREAL) - SERIE 4 B (BOPREAL SERIE 4B)",
+"emisor": "Banco Central de la República Argentina",
+"moneda": "Dólares",
+"ley": "",
+"emision": "2025-06-24",
+"vence": "2028-10-31"
+},
+"BPB8D": {
+"isin": "AR0868821510",
+"titulo": "BONO PARA LA RECONSTRUCCIÓN DE UNA ARGENTINA LIBRE (BOPREAL) - SERIE 4 B (BOPREAL SERIE 4B)",
+"emisor": "Banco Central de la República Argentina",
+"moneda": "Dólares",
+"ley": "",
+"emision": "2025-06-24",
+"vence": "2028-10-31"
+},
+"BPC7C": {
+"isin": "AR0763285209",
+"titulo": "BONO PARA LA RECONSTRUCCIÓN DE UNA ARGENTINA LIBRE (BOPREAL) - SERIE 1 - C VENCIMIENTO 31 DE OCTUBRE DE 2027",
+"emisor": "Banco Central de la República Argentina",
+"moneda": "Dólares",
+"ley": "Nacional",
+"emision": "2024-03-01",
+"vence": "2027-10-31"
+},
+"BPC7D": {
+"isin": "AR0763285209",
+"titulo": "BONO PARA LA RECONSTRUCCIÓN DE UNA ARGENTINA LIBRE (BOPREAL) - SERIE 1 - C VENCIMIENTO 31 DE OCTUBRE DE 2027",
+"emisor": "Banco Central de la República Argentina",
+"moneda": "Dólares",
+"ley": "Nacional",
+"emision": "2024-03-01",
+"vence": "2027-10-31"
+},
+"BPD7C": {
+"isin": "AR0314171247",
+"titulo": "BONO PARA LA RECONSTRUCCIÓN DE UNA ARGENTINA LIBRE (BOPREAL) - SERIE 1 - D VENCIMIENTO 31 DE OCTUBRE DE 2027",
+"emisor": "Banco Central de la República Argentina",
+"moneda": "Dólares",
+"ley": "Nacional",
+"emision": "2024-03-01",
+"vence": "2027-10-31"
+},
+"BPD7D": {
+"isin": "AR0314171247",
+"titulo": "BONO PARA LA RECONSTRUCCIÓN DE UNA ARGENTINA LIBRE (BOPREAL) - SERIE 1 - D VENCIMIENTO 31 DE OCTUBRE DE 2027",
+"emisor": "Banco Central de la República Argentina",
+"moneda": "Dólares",
+"ley": "Nacional",
+"emision": "2024-03-01",
+"vence": "2027-10-31"
+},
+"BPOA7": {
+"isin": "AR0684877571",
+"titulo": "BONO PARA LA RECONSTRUCCIÓN DE UNA ARGENTINA LIBRE (BOPREAL) - SERIE 1 - A VENCIMIENTO 31 DE OCTUBRE DE 2027",
+"emisor": "Banco Central de la República Argentina",
+"moneda": "Dólares",
+"ley": "Nacional",
+"emision": "2024-01-05",
+"vence": "2027-10-31"
+},
+"BPOA8": {
+"isin": "AR0029227748",
+"titulo": "BONO PARA LA RECONSTRUCCIÓN DE UNA ARGENTINA LIBRE (BOPREAL) - SERIE 4 A (BOPREAL SERIE 4A)",
+"emisor": "Banco Central de la República Argentina",
+"moneda": "Dólares",
+"ley": "Nacional",
+"emision": "2025-06-24",
+"vence": "2028-10-31"
+},
+"BPOB7": {
+"isin": "AR0772251226",
+"titulo": "BONO PARA LA RECONSTRUCCIÓN DE UNA ARGENTINA LIBRE (BOPREAL) - SERIE 1 - B VENCIMIENTO 31 DE OCTUBRE DE 2027",
+"emisor": "Banco Central de la República Argentina",
+"moneda": "Dólares",
+"ley": "Nacional",
+"emision": "2024-03-01",
+"vence": "2027-10-31"
+},
+"BPOB8": {
+"isin": "AR0868821510",
+"titulo": "BONO PARA LA RECONSTRUCCIÓN DE UNA ARGENTINA LIBRE (BOPREAL) - SERIE 4 B (BOPREAL SERIE 4B)",
+"emisor": "Banco Central de la República Argentina",
+"moneda": "Dólares",
+"ley": "",
+"emision": "2025-06-24",
+"vence": "2028-10-31"
+},
+"BPOC7": {
+"isin": "AR0763285209",
+"titulo": "BONO PARA LA RECONSTRUCCIÓN DE UNA ARGENTINA LIBRE (BOPREAL) - SERIE 1 - C VENCIMIENTO 31 DE OCTUBRE DE 2027",
+"emisor": "Banco Central de la República Argentina",
+"moneda": "Dólares",
+"ley": "Nacional",
+"emision": "2024-03-01",
+"vence": "2027-10-31"
+},
+"BPOD7": {
+"isin": "AR0314171247",
+"titulo": "BONO PARA LA RECONSTRUCCIÓN DE UNA ARGENTINA LIBRE (BOPREAL) - SERIE 1 - D VENCIMIENTO 31 DE OCTUBRE DE 2027",
+"emisor": "Banco Central de la República Argentina",
+"moneda": "Dólares",
+"ley": "Nacional",
+"emision": "2024-03-01",
+"vence": "2027-10-31"
+},
+"CO28": {
+"isin": "AR0082524015",
+"titulo": "TÍTULOS DE DEUDA CLASE 7",
+"emisor": "Provincia de Córdoba",
+"moneda": "Pesos",
+"ley": "Nacional",
+"emision": "2026-12-22",
+"vence": "2028-12-22"
+},
+"CO2D7": {
+"isin": "AR0569903542",
+"titulo": "TÍTULOS DE DEUDA CLASE 5",
+"emisor": "Provincia de Córdoba",
+"moneda": "Pesos",
+"ley": "Nacional",
+"emision": "2025-12-05",
+"vence": "2027-12-05"
+},
+"CO32": {
+"isin": "USP79171AG28",
+"titulo": "TÍTULOS DE DEUDA INTERNACIONALES - VENCIMIENTO 2032",
+"emisor": "Provincia de Córdoba",
+"moneda": "Dólares",
+"ley": "Extranjera",
+"emision": "2025-07-02",
+"vence": "2032-07-02"
+},
+"CO35": {
+"isin": "USP79171AH01",
+"titulo": "TÍTULOS DE DEUDA INTERNACIONALES - VENCIMIENTO 2035",
+"emisor": "Provincia de Córdoba",
+"moneda": "Dólares",
+"ley": "Extranjera",
+"emision": "2026-02-03",
+"vence": "2035-02-03"
+},
+"CO3D7": {
+"isin": "AR0545352251",
+"titulo": "TÍTULOS DE DEUDA CLASE 6",
+"emisor": "Provincia de Córdoba",
+"moneda": "Pesos",
+"ley": "Nacional",
+"emision": "2025-12-05",
+"vence": "2027-12-05"
+},
+"COD7": {
+"isin": "AR0465108931",
+"titulo": "TÍTULOS DE DEUDA CLASE 4",
+"emisor": "Provincia de Córdoba",
+"moneda": "Pesos",
+"ley": "Nacional",
+"emision": "2024-12-05",
+"vence": "2027-12-05"
+},
+"CUAP": {
+"isin": "ARARGE03E139",
+"titulo": "TITULOS CUASIPAR EN PESOS CON VENCIMIENTO EN DICIEMBRE DE 2045",
+"emisor": "Gobierno Nacional",
+"moneda": "Pesos",
+"ley": "Nacional",
+"emision": "2003-12-31",
+"vence": "2045-12-31"
+},
+"DICP": {
+"isin": "ARARGE03E121",
+"titulo": "TÍTULOS DISCOUNT EN PESOS REGIDOS POR LEY ARGENTINA CON VENCIMIENTO EN DICIEMBRE DE 2033 (AJUSTABLES POR CERi)",
+"emisor": "Gobierno Nacional",
+"moneda": "Pesos",
+"ley": "Nacional",
+"emision": "2003-12-31",
+"vence": "2033-12-31"
+},
+"DIP0": {
+"isin": "ARARGE03G696",
+"titulo": "BONOS DE LA REPUBLICA ARGENTINA DISCOUNT EN PESOS REGIDOS POR LA LEY ARGENTINA (AJUSTABLES POR CER)",
+"emisor": "Gobierno Nacional",
+"moneda": "Pesos",
+"ley": "Nacional",
+"emision": "2003-12-31",
+"vence": "2033-12-31"
+},
+"EF25D": {
+"isin": "USP37341AA50",
+"titulo": "TITULOS DE DEUDA A TASA INCREMENTAL CON VENCIMIENTO EN 2028",
+"emisor": "Provincia de Entre Ríos",
+"moneda": "Dólares",
+"ley": "Extranjera",
+"emision": "2017-02-08",
+"vence": "2028-08-08"
+},
+"EM33C": {
+"isin": "USP37341AC17",
+"titulo": "TÍTULOS DE DEUDA CON VENCIMIENTO EN 2033",
+"emisor": "Provincia de Entre Ríos",
+"moneda": "Dólares",
+"ley": "Nacional",
+"emision": "2026-03-04",
+"vence": "2033-03-04"
+},
+"EM33D": {
+"isin": "USP37341AC17",
+"titulo": "TÍTULOS DE DEUDA CON VENCIMIENTO EN 2033",
+"emisor": "Provincia de Entre Ríos",
+"moneda": "Dólares",
+"ley": "Nacional",
+"emision": "2026-03-04",
+"vence": "2033-03-04"
+},
+"ERF25": {
+"isin": "USP37341AA50",
+"titulo": "TITULOS DE DEUDA A TASA INCREMENTAL CON VENCIMIENTO EN 2028",
+"emisor": "Provincia de Entre Ríos",
+"moneda": "Dólares",
+"ley": "Extranjera",
+"emision": "2017-02-08",
+"vence": "2028-08-08"
+},
+"ERM33": {
+"isin": "USP37341AC17",
+"titulo": "TÍTULOS DE DEUDA CON VENCIMIENTO EN 2033",
+"emisor": "Provincia de Entre Ríos",
+"moneda": "Dólares",
+"ley": "Nacional",
+"emision": "2026-03-04",
+"vence": "2033-03-04"
+},
+"GD29": {
+"isin": "US040114HX11",
+"titulo": "BONOS GLOBALES DE LA REPÚBLICA ARGENTINA AMORTIZABLES EN DÓLARES ESTADOUNIDENSES 1% 2029",
+"emisor": "Gobierno Nacional",
+"moneda": "Dólares",
+"ley": "Extranjera",
+"emision": "2020-09-04",
+"vence": "2029-07-09"
+},
+"GD30": {
+"isin": "US040114HS26",
+"titulo": "BONOS GLOBALES DE LA REPÚBLICA ARGENTINA AMORTIZABLES EN DÓLARES ESTADOUNIDENSES STEP UP 2030",
+"emisor": "Gobierno Nacional",
+"moneda": "Dólares",
+"ley": "Extranjera",
+"emision": "2020-09-04",
+"vence": "2030-07-09"
+},
+"GD35": {
+"isin": "US040114HT09",
+"titulo": "BONOS GLOBALES DE LA REPÚBLICA ARGENTINA AMORTIZABLES EN DÓLARES ESTADOUNIDENSES STEP UP 2035",
+"emisor": "Gobierno Nacional",
+"moneda": "Dólares",
+"ley": "Extranjera",
+"emision": "2020-09-04",
+"vence": "2035-07-09"
+},
+"GD38": {
+"isin": "US040114HU71",
+"titulo": "BONOS GLOBALES DE LA REPÚBLICA ARGENTINA AMORTIZABLES EN DÓLARES ESTADOUNIDENSES STEP UP 2038",
+"emisor": "Gobierno Nacional",
+"moneda": "Dólares",
+"ley": "Extranjera",
+"emision": "2020-09-04",
+"vence": "2038-01-09"
+},
+"GD41": {
+"isin": "US040114HV54",
+"titulo": "BONOS GLOBALES DE LA REPÚBLICA ARGENTINA AMORTIZABLES EN DÓLARES ESTADOUNIDENSES STEP UP 2041",
+"emisor": "Gobierno Nacional",
+"moneda": "Dólares",
+"ley": "Extranjera",
+"emision": "2020-09-04",
+"vence": "2041-07-09"
+},
+"GD46": {
+"isin": "US040114HW38",
+"titulo": "BONOS GLOBALES DE LA REPÚBLICA ARGENTINA AMORTIZABLES EN DÓLARES ESTADOUNIDENSES STEP UP 2046",
+"emisor": "Gobierno Nacional",
+"moneda": "Dólares",
+"ley": "Extranjera",
+"emision": "2020-09-04",
+"vence": "2046-07-09"
+},
+"NDG34": {
+"isin": "USP7169GAB51",
+"titulo": "Títulos públicos de infraestructura y pago de deuda del Neuquén (TIPDEN)",
+"emisor": "Provincia del Neuquén",
+"moneda": "Dólares",
+"ley": "Extranjera",
+"emision": "2026-07-30",
+"vence": "2034-08-25"
+},
+"NDG4C": {
+"isin": "USP7169GAB51",
+"titulo": "Títulos públicos de infraestructura y pago de deuda del Neuquén (TIPDEN)",
+"emisor": "Provincia del Neuquén",
+"moneda": "Dólares",
+"ley": "Extranjera",
+"emision": "2026-07-30",
+"vence": "2034-08-25"
+},
+"NDG4D": {
+"isin": "USP7169GAB51",
+"titulo": "Títulos públicos de infraestructura y pago de deuda del Neuquén (TIPDEN)",
+"emisor": "Provincia del Neuquén",
+"moneda": "Dólares",
+"ley": "Extranjera",
+"emision": "2026-07-30",
+"vence": "2034-08-25"
+},
+"NDT25": {
+"isin": "USP7169GAA78",
+"titulo": "TITULOS DE DEUDA DE NEUQUEN SERIE 1 CON VENCIMIENTO EN 2030 - TIDENEU",
+"emisor": "Provincia del Neuquén",
+"moneda": "Dólares",
+"ley": "Extranjera",
+"emision": "2017-04-27",
+"vence": "2030-04-27"
+},
+"NDT5C": {
+"isin": "USP7169GAA78",
+"titulo": "TITULOS DE DEUDA DE NEUQUEN SERIE 1 CON VENCIMIENTO EN 2030 - TIDENEU",
+"emisor": "Provincia del Neuquén",
+"moneda": "Dólares",
+"ley": "Extranjera",
+"emision": "2017-04-27",
+"vence": "2030-04-27"
+},
+"NDT5D": {
+"isin": "USP7169GAA78",
+"titulo": "TITULOS DE DEUDA DE NEUQUEN SERIE 1 CON VENCIMIENTO EN 2030 - TIDENEU",
+"emisor": "Provincia del Neuquén",
+"moneda": "Dólares",
+"ley": "Extranjera",
+"emision": "2017-04-27",
+"vence": "2030-04-27"
+},
+"PAP0": {
+"isin": "ARARGE03G712",
+"titulo": "BONOS DE LA REPUBLICA ARGENTINA A LA PAR EN PESOS REGIDOS POR LA LEY ARGENTINA (AJUSTABLES POR CER)",
+"emisor": "Gobierno Nacional",
+"moneda": "Pesos",
+"ley": "Nacional",
+"emision": "2003-12-31",
+"vence": "2038-12-31"
+},
+"PARP": {
+"isin": "ARARGE03E105",
+"titulo": "TITULOS PAR DENOMINADOS EN PESOS",
+"emisor": "Gobierno Nacional",
+"moneda": "Pesos",
+"ley": "Nacional",
+"emision": "2003-12-31",
+"vence": "2038-12-31"
+},
+"PAY0": {
+"isin": "XS0501195647",
+"titulo": "BONOS INTERNACION. DE LA REP. ARGENTINA A LA PAR EN DOL. ESTADOUN. REGIDOS POR LA LEY DE N.Y. (canjeados por Tit. Elegibles pre-2005 o Descuento 2005)",
+"emisor": "Gobierno Nacional",
+"moneda": "Dólares",
+"ley": "Extranjera",
+"emision": "2003-12-31",
+"vence": "2038-12-31"
+},
+"PBA27": {
+"isin": "AR0647160248",
+"titulo": "TÍTULOS DE DEUDA PÚBLICA DE LA PROVINCIA DE BUENOS AIRES EN PESOS A TASA VARIABLE CON VENCIMIENTO EL 30 DE ABRIL DE 2027",
+"emisor": "Provincia de Buenos Aires",
+"moneda": "Pesos",
+"ley": "Nacional",
+"emision": "2026-04-30",
+"vence": "2027-04-30"
+},
+"PBA28": {
+"isin": "AR0983438406",
+"titulo": "TÍTULOS DE DEUDA PÚBLICA DE LA PROVINCIA DE BUENOS AIRES EN PESOS AJUSTABLES POR CER A CUPÓN DE INTERÉS CON VENCIMIENTO EL 28 DE ABRIL DE 2028",
+"emisor": "Provincia de Buenos Aires",
+"moneda": "Pesos",
+"ley": "Nacional",
+"emision": "2026-04-30",
+"vence": "2028-04-28"
+},
+"PBM27": {
+"isin": "AR0728973071",
+"titulo": "TÍTULOS DE DEUDA PÚBLICA DE LA PROVINCIA DE BUENOS AIRES A TASA VARIABLE CON VENCIMIENTO EL 18 DE MARZO DE 2027",
+"emisor": "Provincia de Buenos Aires",
+"moneda": "Pesos",
+"ley": "Nacional",
+"emision": "2025-12-15",
+"vence": "2027-03-18"
+},
+"PM29C": {
+"isin": "USP6480JAH07",
+"titulo": "TÍTULOS DE DEUDA PÚBLICA DE LA PROVINCIA DE MENDOZA CON VENCIMIENTO EN 2029",
+"emisor": "Provincia de Mendoza",
+"moneda": "Dólares",
+"ley": "Extranjera",
+"emision": "2020-10-05",
+"vence": "2029-03-19"
+},
+"PM29D": {
+"isin": "USP6480JAH07",
+"titulo": "TÍTULOS DE DEUDA PÚBLICA DE LA PROVINCIA DE MENDOZA CON VENCIMIENTO EN 2029",
+"emisor": "Provincia de Mendoza",
+"moneda": "Dólares",
+"ley": "Extranjera",
+"emision": "2020-10-05",
+"vence": "2029-03-19"
+},
+"PMA28": {
+"isin": "AR0289288976",
+"titulo": "TÍTULOS DE DEUDA CER CLASE 1 VENCIMIENTO 2028",
+"emisor": "Provincia de Mendoza",
+"moneda": "Pesos",
+"ley": "Nacional",
+"emision": "2026-04-10",
+"vence": "2028-04-10"
+},
+"PMM29": {
+"isin": "USP6480JAH07",
+"titulo": "TÍTULOS DE DEUDA PÚBLICA DE LA PROVINCIA DE MENDOZA CON VENCIMIENTO EN 2029",
+"emisor": "Provincia de Mendoza",
+"moneda": "Dólares",
+"ley": "Extranjera",
+"emision": "2020-10-05",
+"vence": "2029-03-19"
+},
+"PR17": {
+"isin": "ARARGE320CT6",
+"titulo": "BONOS DE CONSOLIDACIÓN DÉCIMA SERIE",
+"emisor": "Gobierno Nacional",
+"moneda": "Pesos",
+"ley": "Nacional",
+"emision": "2022-05-02",
+"vence": "2029-05-02"
+},
+"PUA36": {
+"isin": "USP25619AC41",
+"titulo": "TÍTULOS DE DEUDA EN DOLARES ESTADOUNIDENSES A UNA TASA DEL 9.45% NOMINAL ANUAL CON VENCIMIENTO EL 29 ABRIL DE 2036",
+"emisor": "Provincia del Chubut",
+"moneda": "Dólares",
+"ley": "Extranjera",
+"emision": "2026-04-29",
+"vence": "2036-04-29"
+},
+"PUA6C": {
+"isin": "USP25619AC41",
+"titulo": "TÍTULOS DE DEUDA EN DOLARES ESTADOUNIDENSES A UNA TASA DEL 9.45% NOMINAL ANUAL CON VENCIMIENTO EL 29 ABRIL DE 2036",
+"emisor": "Provincia del Chubut",
+"moneda": "Dólares",
+"ley": "Extranjera",
+"emision": "2026-04-29",
+"vence": "2036-04-29"
+},
+"PUA6D": {
+"isin": "USP25619AC41",
+"titulo": "TÍTULOS DE DEUDA EN DOLARES ESTADOUNIDENSES A UNA TASA DEL 9.45% NOMINAL ANUAL CON VENCIMIENTO EL 29 ABRIL DE 2036",
+"emisor": "Provincia del Chubut",
+"moneda": "Dólares",
+"ley": "Extranjera",
+"emision": "2026-04-29",
+"vence": "2036-04-29"
+},
+"S24DC": {
+"isin": "USP8388TAB00",
+"titulo": "TITULOS DE DEUDA A TASA INCREMENTAL CON VENCIMIENTO EN 2027",
+"emisor": "Provincia de Salta",
+"moneda": "Dólares",
+"ley": "Extranjera",
+"emision": "2016-07-07",
+"vence": "2027-12-01"
+},
+"S24DD": {
+"isin": "USP8388TAB00",
+"titulo": "TITULOS DE DEUDA A TASA INCREMENTAL CON VENCIMIENTO EN 2027",
+"emisor": "Provincia de Salta",
+"moneda": "Dólares",
+"ley": "Extranjera",
+"emision": "2016-07-07",
+"vence": "2027-12-01"
+},
+"SA24D": {
+"isin": "USP8388TAB00",
+"titulo": "TITULOS DE DEUDA A TASA INCREMENTAL CON VENCIMIENTO EN 2027",
+"emisor": "Provincia de Salta",
+"moneda": "Dólares",
+"ley": "Extranjera",
+"emision": "2016-07-07",
+"vence": "2027-12-01"
+},
+"SFD34": {
+"isin": "USP84641AD49",
+"titulo": "TÍTULOS DE DEUDA PUBLICA – VENCIMIENTO 2034",
+"emisor": "Provincia de Santa Fe",
+"moneda": "Dólares",
+"ley": "Extranjera",
+"emision": "2025-12-11",
+"vence": "2034-12-11"
+},
+"SFD4C": {
+"isin": "USP84641AD49",
+"titulo": "TÍTULOS DE DEUDA PUBLICA – VENCIMIENTO 2034",
+"emisor": "Provincia de Santa Fe",
+"moneda": "Dólares",
+"ley": "Extranjera",
+"emision": "2025-12-11",
+"vence": "2034-12-11"
+},
+"SFD4D": {
+"isin": "USP84641AD49",
+"titulo": "TÍTULOS DE DEUDA PUBLICA – VENCIMIENTO 2034",
+"emisor": "Provincia de Santa Fe",
+"moneda": "Dólares",
+"ley": "Extranjera",
+"emision": "2025-12-11",
+"vence": "2034-12-11"
+},
+"SFN27": {
+"isin": "AR0810026069",
+"titulo": "BONOS DE INFRAESTRUCTURA VIAL PARA LOGÍSTICA DE EXPORTACIONES EN LA PROVINCIA DE SANTA FE - EJERCICIO 2024",
+"emisor": "Provincia de Santa Fe",
+"moneda": "Pesos",
+"ley": "Nacional",
+"emision": "2024-11-25",
+"vence": "2027-11-25"
+},
+"SJO35": {
+"isin": "USP84469AC23",
+"titulo": "TÍTULOS DE DEUDA - VENCIMIENTO 2035",
+"emisor": "Provincia de San Juan",
+"moneda": "Dólares",
+"ley": "Extranjera",
+"emision": "2026-10-01",
+"vence": "2035-10-01"
+},
+"SJO5C": {
+"isin": "USP84469AC23",
+"titulo": "TÍTULOS DE DEUDA - VENCIMIENTO 2035",
+"emisor": "Provincia de San Juan",
+"moneda": "Dólares",
+"ley": "Extranjera",
+"emision": "2026-10-01",
+"vence": "2035-10-01"
+},
+"SJO5D": {
+"isin": "USP84469AC23",
+"titulo": "TÍTULOS DE DEUDA - VENCIMIENTO 2035",
+"emisor": "Provincia de San Juan",
+"moneda": "Dólares",
+"ley": "Extranjera",
+"emision": "2026-10-01",
+"vence": "2035-10-01"
+},
+"T15E7": {
+"isin": "AR0350916307",
+"titulo": "BONO DEL TESORO NACIONAL CAPITALIZABLE EN PESOS CON VENCIMIENTO 15 DE ENERO DE 2027",
+"emisor": "Gobierno Nacional",
+"moneda": "Pesos",
+"ley": "Nacional",
+"emision": "2025-01-31",
+"vence": "2027-01-15"
+},
+"T30A7": {
+"isin": "AR0224546884",
+"titulo": "BONO DEL TESORO NACIONAL CAPITALIZABLE EN PESOS CON VENCIMIENTO 30 DE ABRIL DE 2027",
+"emisor": "Gobierno Nacional",
+"moneda": "Pesos",
+"ley": "Nacional",
+"emision": "2025-10-31",
+"vence": "2027-04-30"
+},
+"T30J7": {
+"isin": "AR0987861058",
+"titulo": "BONO DEL TESORO NACIONAL CAPITALIZABLE EN PESOS CON VENCIMIENTO 30 DE JUNIO 2027",
+"emisor": "Gobierno Nacional",
+"moneda": "Pesos",
+"ley": "",
+"emision": "2026-01-16",
+"vence": "2027-06-30"
+},
+"T31Y7": {
+"isin": "AR0571277315",
+"titulo": "BONO DEL TESORO NACIONAL CAPITALIZABLE EN PESOS CON VENCIMIENTO 31 DE MAYO DE 2027",
+"emisor": "Gobierno Nacional",
+"moneda": "Pesos",
+"ley": "Nacional",
+"emision": "2025-12-15",
+"vence": "2027-05-31"
+},
+"TA7C": {
+"isin": "AR0224546884",
+"titulo": "BONO DEL TESORO NACIONAL CAPITALIZABLE EN PESOS CON VENCIMIENTO 30 DE ABRIL DE 2027",
+"emisor": "Gobierno Nacional",
+"moneda": "Pesos",
+"ley": "Nacional",
+"emision": "2025-10-31",
+"vence": "2027-04-30"
+},
+"TA7D": {
+"isin": "AR0224546884",
+"titulo": "BONO DEL TESORO NACIONAL CAPITALIZABLE EN PESOS CON VENCIMIENTO 30 DE ABRIL DE 2027",
+"emisor": "Gobierno Nacional",
+"moneda": "Pesos",
+"ley": "Nacional",
+"emision": "2025-10-31",
+"vence": "2027-04-30"
+},
+"TE7D": {
+"isin": "AR0350916307",
+"titulo": "BONO DEL TESORO NACIONAL CAPITALIZABLE EN PESOS CON VENCIMIENTO 15 DE ENERO DE 2027",
+"emisor": "Gobierno Nacional",
+"moneda": "Pesos",
+"ley": "Nacional",
+"emision": "2025-01-31",
+"vence": "2027-01-15"
+},
+"TJ7D": {
+"isin": "AR0987861058",
+"titulo": "BONO DEL TESORO NACIONAL CAPITALIZABLE EN PESOS CON VENCIMIENTO 30 DE JUNIO 2027",
+"emisor": "Gobierno Nacional",
+"moneda": "Pesos",
+"ley": "",
+"emision": "2026-01-16",
+"vence": "2027-06-30"
+},
+"TMF27": {
+"isin": "AR0466764872",
+"titulo": "BONO DEL TESORO NACIONAL EN PESOS A TASA TAMAR CON VENCIMIENTO 26 DE FEBRERO DE 2027",
+"emisor": "Gobierno Nacional",
+"moneda": "Pesos",
+"ley": "Nacional",
+"emision": "2026-02-13",
+"vence": "2027-02-26"
+},
+"TMF28": {
+"isin": "AR0895380514",
+"titulo": "BONO DEL TESORO NACIONAL EN PESOS A TASA TAMAR CON VENCIMIENTO 25 DE FEBRERO DE 2028",
+"emisor": "Gobierno Nacional",
+"moneda": "Pesos",
+"ley": "Nacional",
+"emision": "2026-04-20",
+"vence": "2028-02-15"
+},
+"TMF7D": {
+"isin": "AR0466764872",
+"titulo": "BONO DEL TESORO NACIONAL EN PESOS A TASA TAMAR CON VENCIMIENTO 26 DE FEBRERO DE 2027",
+"emisor": "Gobierno Nacional",
+"moneda": "Pesos",
+"ley": "Nacional",
+"emision": "2026-02-13",
+"vence": "2027-02-26"
+},
+"TMF8D": {
+"isin": "AR0895380514",
+"titulo": "BONO DEL TESORO NACIONAL EN PESOS A TASA TAMAR CON VENCIMIENTO 25 DE FEBRERO DE 2028",
+"emisor": "Gobierno Nacional",
+"moneda": "Pesos",
+"ley": "Nacional",
+"emision": "2026-04-20",
+"vence": "2028-02-15"
+},
+"TMG27": {
+"isin": "AR0845182473",
+"titulo": "BONO DEL TESORO NACIONAL EN PESOS A TASA TAMAR CON VENCIMIENTO 31 DE AGOSTO DE 2027",
+"emisor": "Gobierno Nacional",
+"moneda": "Pesos",
+"ley": "Nacional",
+"emision": "2026-03-31",
+"vence": "2027-08-31"
+},
+"TMG28": {
+"isin": "AR0175438917",
+"titulo": "BONO DEL TESORO NACIONAL EN PESOS A TASA TAMAR CON VENCIMIENTO 31 DE AGOSTO DE 2028",
+"emisor": "Gobierno Nacional",
+"moneda": "Pesos",
+"ley": "Nacional",
+"emision": "2026-04-30",
+"vence": "2028-08-31"
+},
+"TML27": {
+"isin": "AR0033716868",
+"titulo": "BONO DEL TESORO NACIONAL EN PESOS A TASA TAMAR CON VENCIMIENTO 30 DE JULIO DE 2027",
+"emisor": "Gobierno Nacional",
+"moneda": "Pesos",
+"ley": "Nacional",
+"emision": "2026-06-30",
+"vence": "2027-07-30"
+},
+"TML7D": {
+"isin": "AR0033716868",
+"titulo": "BONO DEL TESORO NACIONAL EN PESOS A TASA TAMAR CON VENCIMIENTO 30 DE JULIO DE 2027",
+"emisor": "Gobierno Nacional",
+"moneda": "Pesos",
+"ley": "Nacional",
+"emision": "2026-06-30",
+"vence": "2027-07-30"
+},
+"TMVE8": {
+"isin": "AR0821229090",
+"titulo": "BONO DEL TESORO NACIONAL EN MONEDA DUAL TAMAR /DÓLAR LINKED CON VENCIMIENTO 31 DE ENERO DE 2028",
+"emisor": "Gobierno Nacional",
+"moneda": "Dólares",
+"ley": "Nacional",
+"emision": "2026-07-31",
+"vence": "2028-01-31"
+},
+"TVE8D": {
+"isin": "AR0821229090",
+"titulo": "BONO DEL TESORO NACIONAL EN MONEDA DUAL TAMAR /DÓLAR LINKED CON VENCIMIENTO 31 DE ENERO DE 2028",
+"emisor": "Gobierno Nacional",
+"moneda": "Dólares",
+"ley": "Nacional",
+"emision": "2026-07-31",
+"vence": "2028-01-31"
+},
+"TVPA": {
+"isin": "ARARGE03E154",
+"titulo": "TITULOS VINCULADOS AL PBI DENOMINADOS EN DOLARES ESTADOUNIDENSES (REGIDOS POR LA LEY ARGENTINA)",
+"emisor": "Gobierno Nacional",
+"moneda": "Dólares",
+"ley": "Nacional",
+"emision": "2003-12-31",
+"vence": "2035-12-15"
+},
+"TVPP": {
+"isin": "ARARGE03E147",
+"titulo": "TITULOS VINCULADOS AL PBI DENOMINADOS EN PESOS",
+"emisor": "Gobierno Nacional",
+"moneda": "Pesos",
+"ley": "Nacional",
+"emision": "2003-12-31",
+"vence": "2035-12-15"
+},
+"TVPY": {
+"isin": "US040114GM64",
+"titulo": "TITULOS VINCULADOS AL PBI DENOMINADOS EN DOLARES ESTADOUNIDENSES (REGIDOS POR LA LEY DE NUEVA YORK)",
+"emisor": "Gobierno Nacional",
+"moneda": "Dólares",
+"ley": "Extranjera",
+"emision": "2003-12-31",
+"vence": "2035-12-15"
+},
+"TX28": {
+"isin": "ARARGE3209X6",
+"titulo": "BONOS DEL TESORO NACIONAL EN PESOS CON AJUSTE POR CER 2,25% VTO 2028",
+"emisor": "Gobierno Nacional",
+"moneda": "Pesos",
+"ley": "Nacional",
+"emision": "2020-09-04",
+"vence": "2028-11-09"
+},
+"TX31": {
+"isin": "ARARGE320CX8",
+"titulo": "BONOS DEL TESORO NACIONAL EN PESOS AJUSTADO POR CER 2,50% VENCIMIENTO 30 DE NOVIEMBRE DE 2031",
+"emisor": "Gobierno Nacional",
+"moneda": "Pesos",
+"ley": "Nacional",
+"emision": "2022-05-31",
+"vence": "2031-11-30"
+},
+"TXA7D": {
+"isin": "AR0320223842",
+"titulo": "BONO DEL TESORO NACIONAL EN PESOS CERO CUPÓN CON AJUSTE POR CER VENCIMIENTO 30 DE ABRIL DE 2027",
+"emisor": "Gobierno Nacional",
+"moneda": "Pesos",
+"ley": "Nacional",
+"emision": "2025-11-28",
+"vence": "2027-04-30"
+},
+"TXD7D": {
+"isin": "AR0611949808",
+"titulo": "BONO DEL TESORO NACIONAL EN PESOS CERO CUPÓN CON AJUSTE POR CER VENCIMIENTO 15 DE DICIEMBRE DE 2027",
+"emisor": "Gobierno Nacional",
+"moneda": "Pesos",
+"ley": "Nacional",
+"emision": "2024-03-15",
+"vence": "2027-12-15"
+},
+"TXD8D": {
+"isin": "AR0926114783",
+"titulo": "BONO DEL TESORO NACIONAL EN PESOS DUAL CER / TAMAR CON VENCIMIENTO 15 DE DICIEMBRE DE 2028",
+"emisor": "Gobierno Nacional",
+"moneda": "Pesos",
+"ley": "Nacional",
+"emision": "2026-06-12",
+"vence": "2028-12-15"
+},
+"TXD9D": {
+"isin": "AR0917535343",
+"titulo": "BONO DEL TESORO NACIONAL EN PESOS DUAL CER / TAMAR CON VENCIMIENTO 14 DE DICIEMBRE DE 2029",
+"emisor": "Gobierno Nacional",
+"moneda": "Pesos",
+"ley": "Nacional",
+"emision": "2026-06-12",
+"vence": "2029-12-14"
+},
+"TXJ0C": {
+"isin": "AR0268283071",
+"titulo": "BONO DEL TESORO NACIONAL EN PESOS DUAL CER / TAMAR CON VENCIMIENTO 28 DE JUNIO DE 2030",
+"emisor": "Gobierno Nacional",
+"moneda": "Pesos",
+"ley": "Nacional",
+"emision": "2026-06-12",
+"vence": "2030-06-28"
+},
+"TXJ0D": {
+"isin": "AR0268283071",
+"titulo": "BONO DEL TESORO NACIONAL EN PESOS DUAL CER / TAMAR CON VENCIMIENTO 28 DE JUNIO DE 2030",
+"emisor": "Gobierno Nacional",
+"moneda": "Pesos",
+"ley": "Nacional",
+"emision": "2026-06-12",
+"vence": "2030-06-28"
+},
+"TXM7D": {
+"isin": "AR0465885959",
+"titulo": "BONO DEL TESORO NACIONAL EN PESOS CERO CUPÓN CON AJUSTE POR CER VENCIMIENTO 31 DE MARZO DE 2027",
+"emisor": "Gobierno Nacional",
+"moneda": "Pesos",
+"ley": "Nacional",
+"emision": "2024-05-17",
+"vence": "2027-03-31"
+},
+"TXM8D": {
+"isin": "AR0721284450",
+"titulo": "BONO DEL TESORO NACIONAL EN PESOS CERO CUPÓN CON AJUSTE POR CER VENCIMIENTO 31 DE MARZO 2028",
+"emisor": "Gobierno Nacional",
+"moneda": "Pesos",
+"ley": "Nacional",
+"emision": "2026-03-31",
+"vence": "2028-03-31"
+},
+"TXM9D": {
+"isin": "AR0624565625",
+"titulo": "BONO DEL TESORO NACIONAL EN PESOS CERO CUPÓN CON AJUSTE POR CER VENCIMIENTO 28 DE MARZO 2029",
+"emisor": "Gobierno Nacional",
+"moneda": "Pesos",
+"ley": "Nacional",
+"emision": "2026-03-31",
+"vence": "2029-03-28"
+},
+"TXMD8": {
+"isin": "AR0926114783",
+"titulo": "BONO DEL TESORO NACIONAL EN PESOS DUAL CER / TAMAR CON VENCIMIENTO 15 DE DICIEMBRE DE 2028",
+"emisor": "Gobierno Nacional",
+"moneda": "Pesos",
+"ley": "Nacional",
+"emision": "2026-06-12",
+"vence": "2028-12-15"
+},
+"TXMD9": {
+"isin": "AR0917535343",
+"titulo": "BONO DEL TESORO NACIONAL EN PESOS DUAL CER / TAMAR CON VENCIMIENTO 14 DE DICIEMBRE DE 2029",
+"emisor": "Gobierno Nacional",
+"moneda": "Pesos",
+"ley": "Nacional",
+"emision": "2026-06-12",
+"vence": "2029-12-14"
+},
+"TXMJ0": {
+"isin": "AR0268283071",
+"titulo": "BONO DEL TESORO NACIONAL EN PESOS DUAL CER / TAMAR CON VENCIMIENTO 28 DE JUNIO DE 2030",
+"emisor": "Gobierno Nacional",
+"moneda": "Pesos",
+"ley": "Nacional",
+"emision": "2026-06-12",
+"vence": "2030-06-28"
+},
+"TXMJ8": {
+"isin": "AR0603123321",
+"titulo": "BONO DEL TESORO NACIONAL EN PESOS DUAL CER / TAMAR CON VENCIMIENTO 30 DE JUNIO DE 2028",
+"emisor": "Gobierno Nacional",
+"moneda": "Pesos",
+"ley": "Nacional",
+"emision": "2026-05-15",
+"vence": "2028-06-30"
+},
+"TXMJ9": {
+"isin": "AR0585812156",
+"titulo": "BONO DEL TESORO NACIONAL EN PESOS DUAL CER / TAMAR CON VENCIMIENTO 29 DE JUNIO DE 2029",
+"emisor": "Gobierno Nacional",
+"moneda": "Pesos",
+"ley": "Nacional",
+"emision": "2026-04-30",
+"vence": "2029-06-29"
+},
+"TXS7D": {
+"isin": "AR0612098712",
+"titulo": "BONO DEL TESORO NACIONAL EN PESOS CERO CUPÓN CON AJUSTE POR CER VENCIMIENTO 30 DE SEPTIEMBRE DE 2027",
+"emisor": "Gobierno Nacional",
+"moneda": "Pesos",
+"ley": "Nacional",
+"emision": "2026-03-31",
+"vence": "2027-09-30"
+},
+"TXS8D": {
+"isin": "AR0667778010",
+"titulo": "BONO DEL TESORO NACIONAL EN PESOS CERO CUPÓN CON AJUSTE POR CER VENCIMIENTO 29 DE SEPTIEMBRE DE 2028",
+"emisor": "Gobierno Nacional",
+"moneda": "Pesos",
+"ley": "Nacional",
+"emision": "2026-03-31",
+"vence": "2028-09-29"
+},
+"TY30D": {
+"isin": "AR0193433734",
+"titulo": "BONO DEL TESORO NACIONAL EN PESOS A TASA FIJA CON VENCIMIENTO 30 DE MAYO DE 2030",
+"emisor": "Gobierno Nacional",
+"moneda": "Pesos",
+"ley": "Nacional",
+"emision": "2025-06-04",
+"vence": "2030-05-30"
+},
+"TY30P": {
+"isin": "AR0193433734",
+"titulo": "BONO DEL TESORO NACIONAL EN PESOS A TASA FIJA CON VENCIMIENTO 30 DE MAYO DE 2030",
+"emisor": "Gobierno Nacional",
+"moneda": "Pesos",
+"ley": "Nacional",
+"emision": "2025-06-04",
+"vence": "2030-05-30"
+},
+"TY7D": {
+"isin": "AR0571277315",
+"titulo": "BONO DEL TESORO NACIONAL CAPITALIZABLE EN PESOS CON VENCIMIENTO 31 DE MAYO DE 2027",
+"emisor": "Gobierno Nacional",
+"moneda": "Pesos",
+"ley": "Nacional",
+"emision": "2025-12-15",
+"vence": "2027-05-31"
+},
+"TZV27": {
+"isin": "AR0668642587",
+"titulo": "BONO DEL TESORO NACIONAL VINCULADO AL DÓLAR ESTADOUNIDENSE CERO CUPÓN CON VENCIMIENTO 30 DE JUNIO DE 2027",
+"emisor": "Gobierno Nacional",
+"moneda": "Dólares",
+"ley": "Nacional",
+"emision": "2026-02-27",
+"vence": "2027-06-30"
+},
+"TZV28": {
+"isin": "AR0691226150",
+"titulo": "BONO DEL TESORO NACIONAL VINCULADO AL DÓLAR ESTADOUNIDENSE CERO CUPÓN CON VENCIMIENTO 30 DE JUNIO DE 2028",
+"emisor": "Gobierno Nacional",
+"moneda": "Dólares",
+"ley": "Nacional",
+"emision": "2026-03-31",
+"vence": "2028-06-30"
+},
+"TZV7D": {
+"isin": "AR0668642587",
+"titulo": "BONO DEL TESORO NACIONAL VINCULADO AL DÓLAR ESTADOUNIDENSE CERO CUPÓN CON VENCIMIENTO 30 DE JUNIO DE 2027",
+"emisor": "Gobierno Nacional",
+"moneda": "Dólares",
+"ley": "Nacional",
+"emision": "2026-02-27",
+"vence": "2027-06-30"
+},
+"TZV8D": {
+"isin": "AR0691226150",
+"titulo": "BONO DEL TESORO NACIONAL VINCULADO AL DÓLAR ESTADOUNIDENSE CERO CUPÓN CON VENCIMIENTO 30 DE JUNIO DE 2028",
+"emisor": "Gobierno Nacional",
+"moneda": "Dólares",
+"ley": "Nacional",
+"emision": "2026-03-31",
+"vence": "2028-06-30"
+},
+"TZVD8": {
+"isin": "AR0781107484",
+"titulo": "BONO DEL TESORO NACIONAL VINCULADO AL DÓLAR ESTADOUNIDENSE CERO CUPÓN CON VENCIMIENTO 15 DE DICIEMBRE DE 2028",
+"emisor": "Gobierno Nacional",
+"moneda": "Dólares",
+"ley": "Nacional",
+"emision": "2026-06-12",
+"vence": "2028-12-15"
+},
+"TZX27": {
+"isin": "AR0487777218",
+"titulo": "BONO DEL TESORO NACIONAL EN PESOS CERO CUPÓN CON AJUSTE POR CER VENCIMIENTO 30 DE JUNIO DE 2027",
+"emisor": "Gobierno Nacional",
+"moneda": "Pesos",
+"ley": "Nacional",
+"emision": "2024-02-01",
+"vence": "2027-06-30"
+},
+"TZX28": {
+"isin": "AR0404416296",
+"titulo": "BONO DEL TESORO NACIONAL EN PESOS CERO CUPÓN CON AJUSTE POR CER VENCIMIENTO 30 DE JUNIO DE 2028",
+"emisor": "Gobierno Nacional",
+"moneda": "Pesos",
+"ley": "",
+"emision": "2024-02-01",
+"vence": "2028-06-30"
+},
+"TZX7D": {
+"isin": "AR0487777218",
+"titulo": "BONO DEL TESORO NACIONAL EN PESOS CERO CUPÓN CON AJUSTE POR CER VENCIMIENTO 30 DE JUNIO DE 2027",
+"emisor": "Gobierno Nacional",
+"moneda": "Pesos",
+"ley": "Nacional",
+"emision": "2024-02-01",
+"vence": "2027-06-30"
+},
+"TZXA7": {
+"isin": "AR0320223842",
+"titulo": "BONO DEL TESORO NACIONAL EN PESOS CERO CUPÓN CON AJUSTE POR CER VENCIMIENTO 30 DE ABRIL DE 2027",
+"emisor": "Gobierno Nacional",
+"moneda": "Pesos",
+"ley": "Nacional",
+"emision": "2025-11-28",
+"vence": "2027-04-30"
+},
+"TZXD7": {
+"isin": "AR0611949808",
+"titulo": "BONO DEL TESORO NACIONAL EN PESOS CERO CUPÓN CON AJUSTE POR CER VENCIMIENTO 15 DE DICIEMBRE DE 2027",
+"emisor": "Gobierno Nacional",
+"moneda": "Pesos",
+"ley": "Nacional",
+"emision": "2024-03-15",
+"vence": "2027-12-15"
+},
+"TZXD8": {
+"isin": "AR0695340130",
+"titulo": "BONO DEL TESORO NACIONAL EN PESOS CERO CUPÓN CON AJUSTE POR CER VENCIMIENTO 15 DE DICIEMBRE DE 2028",
+"emisor": "Gobierno Nacional",
+"moneda": "Pesos",
+"ley": "Nacional",
+"emision": "2026-06-30",
+"vence": "2028-12-15"
+},
+"TZXM7": {
+"isin": "AR0465885959",
+"titulo": "BONO DEL TESORO NACIONAL EN PESOS CERO CUPÓN CON AJUSTE POR CER VENCIMIENTO 31 DE MARZO DE 2027",
+"emisor": "Gobierno Nacional",
+"moneda": "Pesos",
+"ley": "Nacional",
+"emision": "2024-05-17",
+"vence": "2027-03-31"
+},
+"TZXM8": {
+"isin": "AR0721284450",
+"titulo": "BONO DEL TESORO NACIONAL EN PESOS CERO CUPÓN CON AJUSTE POR CER VENCIMIENTO 31 DE MARZO 2028",
+"emisor": "Gobierno Nacional",
+"moneda": "Pesos",
+"ley": "Nacional",
+"emision": "2026-03-31",
+"vence": "2028-03-31"
+},
+"TZXM9": {
+"isin": "AR0624565625",
+"titulo": "BONO DEL TESORO NACIONAL EN PESOS CERO CUPÓN CON AJUSTE POR CER VENCIMIENTO 28 DE MARZO 2029",
+"emisor": "Gobierno Nacional",
+"moneda": "Pesos",
+"ley": "Nacional",
+"emision": "2026-03-31",
+"vence": "2029-03-28"
+},
+"TZXO7": {
+"isin": "AR0919348364",
+"titulo": "BONO DEL TESORO NACIONAL EN PESOS CERO CUPÓN CON AJUSTE POR CER VENCIMIENTO 29 DE OCTUBRE DE 2027",
+"emisor": "Gobierno Nacional",
+"moneda": "Pesos",
+"ley": "Nacional",
+"emision": "2026-06-29",
+"vence": "2027-10-29"
+},
+"TZXS7": {
+"isin": "AR0612098712",
+"titulo": "BONO DEL TESORO NACIONAL EN PESOS CERO CUPÓN CON AJUSTE POR CER VENCIMIENTO 30 DE SEPTIEMBRE DE 2027",
+"emisor": "Gobierno Nacional",
+"moneda": "Pesos",
+"ley": "Nacional",
+"emision": "2026-03-31",
+"vence": "2027-09-30"
+},
+"TZXS8": {
+"isin": "AR0667778010",
+"titulo": "BONO DEL TESORO NACIONAL EN PESOS CERO CUPÓN CON AJUSTE POR CER VENCIMIENTO 29 DE SEPTIEMBRE DE 2028",
+"emisor": "Gobierno Nacional",
+"moneda": "Pesos",
+"ley": "Nacional",
+"emision": "2026-03-31",
+"vence": "2028-09-29"
+},
+"TZXY7": {
+"isin": "AR0286465007",
+"titulo": "BONO DEL TESORO NACIONAL EN PESOS CERO CUPÓN AJUSTABLE POR CER VENCIMIENTO 31 DE MAYO DE 2027",
+"emisor": "Gobierno Nacional",
+"moneda": "Pesos",
+"ley": "Nacional",
+"emision": "2025-12-15",
+"vence": "2027-05-31"
+},
+"BAS27": {
+"isin": "AR0285492838",
+"titulo": "LETRAS DEL TESORO DE LA MUNICIPALIDAD DE LA CIUDAD DE CÓRDOBA EN PESOS SERIE LIII A 358 DÍAS VENCIMIENTO 3.09.2027",
+"emisor": "Municipalidad de la Ciudad de Córdoba",
+"moneda": "Pesos",
+"ley": "Nacional",
+"emision": "2026-09-10",
+"vence": "2027-09-03"
+},
+"BGS27": {
+"isin": "AR0958447481",
+"titulo": "LETRAS DEL TESORO DE LA PROVINCIA DE RÍO NEGRO SERIE I EN PESOS CON VENCIMIENTO EL 24.09.2027",
+"emisor": "Provincia de Río Negro",
+"moneda": "Pesos",
+"ley": "Nacional",
+"emision": "2026-09-24",
+"vence": "2027-09-24"
+},
+"D10Y7": {
+"isin": "AR0804842737",
+"titulo": "LETRA DEL TESORO NACIONAL VINCULADA AL DÓLAR ESTADOUNIDENSE CERO CUPON CON VENCIMIENTO 10 DE MAYO DE 2027",
+"emisor": "Gobierno Nacional",
+"moneda": "Dólares",
+"ley": "Nacional",
+"emision": "2026-07-16",
+"vence": "2027-05-10"
+},
+"D12M7": {
+"isin": "AR0713233713",
+"titulo": "LETRA DEL TESORO NACIONAL VINCULADA AL DÓLAR ESTADOUNIDENSE CERO CUPÓN CON VENCIMIENTO 12 DE MARZO DE 2027",
+"emisor": "Gobierno Nacional",
+"moneda": "Dólares",
+"ley": "Nacional",
+"emision": "2026-11-30",
+"vence": "2027-03-12"
+},
+"D15E7": {
+"isin": "AR0420048891",
+"titulo": "LETRA DEL TESORO NACIONAL VINCULADA AL DÓLAR ESTADOUNIDENSE CERO CUPÓN CON VENCIMIENTO 15 DE ENERO DE 2027",
+"emisor": "Gobierno Nacional",
+"moneda": "Dólares",
+"ley": "",
+"emision": "2026-07-31",
+"vence": "2027-01-15"
+},
+"D29E7": {
+"isin": "AR0958559285",
+"titulo": "LETRA DEL TESORO NACIONAL VINCULADA AL DÓLAR ESTADOUNIDENSE CERO CUPÓN CON VENCIMIENTO 29 DE ENERO DE 2027.",
+"emisor": "Gobierno Nacional",
+"moneda": "Dólares",
+"ley": "Nacional",
+"emision": "2026-11-20",
+"vence": "2027-01-29"
+},
+"D30N7": {
+"isin": "AR0641523979",
+"titulo": "LETRA DEL TESORO NACIONAL VINCULADA AL DÓLAR ESTADOUNIDENSE CERO CUPON CON VTO. 30.11.2027",
+"emisor": "Gobierno Nacional",
+"moneda": "Dólares",
+"ley": "Nacional",
+"emision": "2026-12-15",
+"vence": "2027-11-30"
+},
+"D31M7": {
+"isin": "AR0637963668",
+"titulo": "LETRA DEL TESORO NACIONAL VINCULADA AL DÓLAR ESTADOUNIDENSE CERO CUPÓN CON VENCIMIENTO 31 DE MARZO DE 2027",
+"emisor": "Gobierno Nacional",
+"moneda": "Dólares",
+"ley": "Nacional",
+"emision": "2026-05-29",
+"vence": "2027-03-31"
+},
+"DE7D": {
+"isin": "AR0420048891",
+"titulo": "LETRA DEL TESORO NACIONAL VINCULADA AL DÓLAR ESTADOUNIDENSE CERO CUPÓN CON VENCIMIENTO 15 DE ENERO DE 2027",
+"emisor": "Gobierno Nacional",
+"moneda": "Dólares",
+"ley": "",
+"emision": "2026-07-31",
+"vence": "2027-01-15"
+},
+"M10Y7": {
+"isin": "AR0712996906",
+"titulo": "LETRA DEL TESORO NACIONAL EN PESOS A TASA TAMAR CON VENCIMIENTO 10 DE MAYO DE 2027",
+"emisor": "Gobierno Nacional",
+"moneda": "Pesos",
+"ley": "Nacional",
+"emision": "2026-11-30",
+"vence": "2027-05-10"
+},
+"M30A7": {
+"isin": "AR0517918766",
+"titulo": "LETRA DEL TESORO NACIONAL EN PESOS A TASA TAMAR CON VENCIMIENTO 30 DE ABRIL DE 2027",
+"emisor": "Gobierno Nacional",
+"moneda": "Pesos",
+"ley": "Nacional",
+"emision": "2026-11-13",
+"vence": "2027-04-30"
+},
+"S16A7": {
+"isin": "AR0092031878",
+"titulo": "LETRA DEL TESORO NACIONAL CAPITALIZABLE EN PESOS CON VENCIMIENTO 16 DE ABRIL DE 2027",
+"emisor": "Gobierno Nacional",
+"moneda": "Pesos",
+"ley": "Nacional",
+"emision": "2026-12-15",
+"vence": "2027-04-16"
+},
+"S16F7": {
+"isin": "AR0827353779",
+"titulo": "LETRA DEL TESORO NACIONAL CAPITALIZABLE EN PESOS CON VENCIMIENTO 16 DE FEBRERO DE 2027",
+"emisor": "Gobierno Nacional",
+"moneda": "Pesos",
+"ley": "Nacional",
+"emision": "2026-11-30",
+"vence": "2027-02-16"
+},
+"S16L7": {
+"isin": "AR0609339228",
+"titulo": "LETRA DEL TESORO NACIONAL CAPITALIZABLE EN PESOS CON VENCIMIENTO 16 DE JULIO DE 2027",
+"emisor": "Gobierno Nacional",
+"moneda": "Pesos",
+"ley": "Nacional",
+"emision": "2026-11-30",
+"vence": "2027-07-16"
+},
+"S26F7": {
+"isin": "AR0195982894",
+"titulo": "LETRA DEL TESORO NACIONAL CAPITALIZABLE EN PESOS CON VENCIMIENTO 26 DE FEBRERO DE 2027",
+"emisor": "Gobierno Nacional",
+"moneda": "Pesos",
+"ley": "Nacional",
+"emision": "2026-10-30",
+"vence": "2027-02-26"
+},
+"S29E7": {
+"isin": "AR0048313164",
+"titulo": "LETRA DEL TESORO NACIONAL CAPITALIZABLE EN PESOS CON VENCIMIENTO 29 DE ENERO DE 2027",
+"emisor": "Gobierno Nacional",
+"moneda": "Pesos",
+"ley": "Nacional",
+"emision": "2026-08-31",
+"vence": "2027-01-29"
+},
+"S31G7": {
+"isin": "AR0064001008",
+"titulo": "LETRA DEL TESORO NACIONAL CAPITALIZABLE EN PESOS CON VENCIMIENTO 31 DE AGOSTO DE 2027",
+"emisor": "Gobierno Nacional",
+"moneda": "Pesos",
+"ley": "Nacional",
+"emision": "2026-12-15",
+"vence": "2027-08-31"
+},
+"SE7C": {
+"isin": "AR0048313164",
+"titulo": "LETRA DEL TESORO NACIONAL CAPITALIZABLE EN PESOS CON VENCIMIENTO 29 DE ENERO DE 2027",
+"emisor": "Gobierno Nacional",
+"moneda": "Pesos",
+"ley": "Nacional",
+"emision": "2026-08-31",
+"vence": "2027-01-29"
+},
+"SL7D": {
+"isin": "AR0609339228",
+"titulo": "LETRA DEL TESORO NACIONAL CAPITALIZABLE EN PESOS CON VENCIMIENTO 16 DE JULIO DE 2027",
+"emisor": "Gobierno Nacional",
+"moneda": "Pesos",
+"ley": "Nacional",
+"emision": "2026-11-30",
+"vence": "2027-07-16"
+},
+"X29E7": {
+"isin": "AR0744490605",
+"titulo": "LETRA DEL TESORO NACIONAL EN PESOS AJUSTADA POR CER A DESCUENTO VENCIMIENTO 29 DE ENERO DE 2027",
+"emisor": "Gobierno Nacional",
+"moneda": "Pesos",
+"ley": "Nacional",
+"emision": "2026-08-14",
+"vence": "2027-01-29"
+}
+},
+"terminos": {
+"AL29": {
+"nombre": "Bonar 2029",
+"cada": 6,
+"cup": [
+[
+"1900-01-01",
+1
+]
+],
+"am": [
+[
+"2025-01-09",
+10,
+10,
+6
+]
+]
+},
+"GD29": {
+"nombre": "Global 2029",
+"cada": 6,
+"cup": [
+[
+"1900-01-01",
+1
+]
+],
+"am": [
+[
+"2025-01-09",
+10,
+10,
+6
+]
+]
+},
+"AL30": {
+"nombre": "Bonar 2030",
+"cada": 6,
+"cup": [
+[
+"2020-09-04",
+0.125
+],
+[
+"2021-07-09",
+0.5
+],
+[
+"2023-07-09",
+0.75
+],
+[
+"2027-07-09",
+1.75
+]
+],
+"am": [
+[
+"2024-07-09",
+1,
+4,
+6
+],
+[
+"2025-01-09",
+12,
+8,
+6
+]
+]
+},
+"GD30": {
+"nombre": "Global 2030",
+"cada": 6,
+"cup": [
+[
+"2020-09-04",
+0.125
+],
+[
+"2021-07-09",
+0.5
+],
+[
+"2023-07-09",
+0.75
+],
+[
+"2027-07-09",
+1.75
+]
+],
+"am": [
+[
+"2024-07-09",
+1,
+4,
+6
+],
+[
+"2025-01-09",
+12,
+8,
+6
+]
+]
+},
+"AL35": {
+"nombre": "Bonar 2035",
+"cada": 6,
+"cup": [
+[
+"2020-09-04",
+0.125
+],
+[
+"2021-07-09",
+1.125
+],
+[
+"2022-07-09",
+1.5
+],
+[
+"2023-07-09",
+3.625
+],
+[
+"2024-07-09",
+4.125
+],
+[
+"2027-07-09",
+4.75
+],
+[
+"2028-07-09",
+5
+]
+],
+"am": [
+[
+"2031-01-09",
+10,
+10,
+6
+]
+]
+},
+"GD35": {
+"nombre": "Global 2035",
+"cada": 6,
+"cup": [
+[
+"2020-09-04",
+0.125
+],
+[
+"2021-07-09",
+1.125
+],
+[
+"2022-07-09",
+1.5
+],
+[
+"2023-07-09",
+3.625
+],
+[
+"2024-07-09",
+4.125
+],
+[
+"2027-07-09",
+4.75
+],
+[
+"2028-07-09",
+5
+]
+],
+"am": [
+[
+"2031-01-09",
+10,
+10,
+6
+]
+]
+},
+"AE38": {
+"nombre": "Bonar 2038",
+"cada": 6,
+"cup": [
+[
+"2020-09-04",
+0.125
+],
+[
+"2021-07-09",
+2
+],
+[
+"2022-07-09",
+3.875
+],
+[
+"2023-07-09",
+4.25
+],
+[
+"2024-07-09",
+5
+]
+],
+"am": [
+[
+"2027-07-09",
+22,
+4.545454545454546,
+6
+]
+]
+},
+"GD38": {
+"nombre": "Global 2038",
+"cada": 6,
+"cup": [
+[
+"2020-09-04",
+0.125
+],
+[
+"2021-07-09",
+2
+],
+[
+"2022-07-09",
+3.875
+],
+[
+"2023-07-09",
+4.25
+],
+[
+"2024-07-09",
+5
+]
+],
+"am": [
+[
+"2027-07-09",
+22,
+4.545454545454546,
+6
+]
+]
+},
+"AL41": {
+"nombre": "Bonar 2041",
+"cada": 6,
+"cup": [
+[
+"2020-09-04",
+0.125
+],
+[
+"2021-07-09",
+2.5
+],
+[
+"2022-07-09",
+3.5
+],
+[
+"2029-07-09",
+4.875
+]
+],
+"am": [
+[
+"2028-01-09",
+28,
+3.5714285714285716,
+6
+]
+]
+},
+"GD41": {
+"nombre": "Global 2041",
+"cada": 6,
+"cup": [
+[
+"2020-09-04",
+0.125
+],
+[
+"2021-07-09",
+2.5
+],
+[
+"2022-07-09",
+3.5
+],
+[
+"2029-07-09",
+4.875
+]
+],
+"am": [
+[
+"2028-01-09",
+28,
+3.5714285714285716,
+6
+]
+]
+},
+"GD46": {
+"nombre": "Global 2046",
+"cada": 6,
+"cup": [
+[
+"2020-09-04",
+0.125
+],
+[
+"2021-07-09",
+1.125
+],
+[
+"2022-07-09",
+1.5
+],
+[
+"2023-07-09",
+3.625
+],
+[
+"2024-07-09",
+4.125
+],
+[
+"2027-07-09",
+4.375
+],
+[
+"2028-07-09",
+5
+]
+],
+"am": [
+[
+"2025-01-09",
+44,
+2.272727272727273,
+6
+]
+]
+},
+"AN29": {
+"nombre": "Bonar 6,5% 2029",
+"cada": 6,
+"cup": [
+[
+"1900-01-01",
+6.5
+]
+],
+"am": null
+},
+"AO27": {
+"nombre": "Bonar 6% oct 2027",
+"cada": 1,
+"cup": [
+[
+"1900-01-01",
+6
+]
+],
+"am": null,
+"fin_de_mes": 1
+},
+"AO28": {
+"nombre": "Bonar 6% oct 2028",
+"cada": 1,
+"cup": [
+[
+"1900-01-01",
+6
+]
+],
+"am": null,
+"fin_de_mes": 1
+},
+"AO29": {
+"nombre": "Bonar 6% oct 2029",
+"cada": 1,
+"cup": [
+[
+"1900-01-01",
+6
+]
+],
+"am": null,
+"fin_de_mes": 1
+},
+"PAY0": {
+"nombre": "Par en dólares 2038",
+"cada": 6,
+"cup": [
+[
+"2009-09-30",
+2.5
+],
+[
+"2019-03-31",
+3.75
+],
+[
+"2029-03-31",
+5.25
+]
+],
+"am": null,
+"par": 1
+},
+"BPOA7": {
+"nombre": "Bopreal 1A",
+"cada": 6,
+"cup": [
+[
+"1900-01-01",
+5
+]
+],
+"am": [
+[
+"2027-04-30",
+1,
+50,
+6
+],
+[
+"2027-10-31",
+1,
+50,
+6
+]
+],
+"fin_de_mes": 1
+},
+"BPOB7": {
+"nombre": "Bopreal 1B",
+"cada": 6,
+"cup": [
+[
+"1900-01-01",
+5
+]
+],
+"am": [
+[
+"2027-04-30",
+1,
+50,
+6
+],
+[
+"2027-10-31",
+1,
+50,
+6
+]
+],
+"fin_de_mes": 1
+},
+"BPOC7": {
+"nombre": "Bopreal 1C",
+"cada": 6,
+"cup": [
+[
+"1900-01-01",
+5
+]
+],
+"am": [
+[
+"2027-04-30",
+1,
+50,
+6
+],
+[
+"2027-10-31",
+1,
+50,
+6
+]
+],
+"fin_de_mes": 1
+},
+"BPOD7": {
+"nombre": "Bopreal 1D",
+"cada": 6,
+"cup": [
+[
+"1900-01-01",
+5
+]
+],
+"am": [
+[
+"2027-04-30",
+1,
+50,
+6
+],
+[
+"2027-10-31",
+1,
+50,
+6
+]
+],
+"fin_de_mes": 1
+},
+"BPOA8": {
+"nombre": "Bopreal 4A",
+"cada": 6,
+"cup": [
+[
+"1900-01-01",
+3
+]
+],
+"am": null,
+"fin_de_mes": 1
+},
+"BPOB8": {
+"nombre": "Bopreal 4B",
+"cada": 6,
+"cup": [
+[
+"1900-01-01",
+3
+]
+],
+"am": null,
+"fin_de_mes": 1
+},
+"BA37D": {
+"nombre": "Buenos Aires 2037 A",
+"cada": 6,
+"cup": [
+[
+"2021-06-30",
+2.5
+],
+[
+"2021-09-01",
+3.9
+],
+[
+"2022-09-01",
+5.25
+],
+[
+"2023-09-01",
+6.375
+],
+[
+"2024-09-01",
+6.625
+]
+],
+"am": [
+[
+"2024-03-01",
+1,
+1.83,
+6
+],
+[
+"2024-09-01",
+1,
+1.83,
+6
+],
+[
+"2025-03-01",
+1,
+2.25,
+6
+],
+[
+"2025-09-01",
+1,
+2.25,
+6
+],
+[
+"2026-03-01",
+1,
+2.9,
+6
+],
+[
+"2026-09-01",
+1,
+2.9,
+6
+],
+[
+"2027-03-01",
+1,
+3.28,
+6
+],
+[
+"2027-09-01",
+1,
+3.28,
+6
+],
+[
+"2028-03-01",
+1,
+3.47,
+6
+],
+[
+"2028-09-01",
+1,
+3.47,
+6
+],
+[
+"2029-03-01",
+1,
+3.79,
+6
+],
+[
+"2029-09-01",
+1,
+3.79,
+6
+],
+[
+"2030-03-01",
+1,
+3.08,
+6
+],
+[
+"2030-09-01",
+1,
+3.08,
+6
+],
+[
+"2031-03-01",
+1,
+3.59,
+6
+],
+[
+"2031-09-01",
+1,
+3.59,
+6
+],
+[
+"2032-03-01",
+1,
+3.77,
+6
+],
+[
+"2032-09-01",
+1,
+3.77,
+6
+],
+[
+"2033-03-01",
+1,
+3.94,
+6
+],
+[
+"2033-09-01",
+1,
+3.94,
+6
+],
+[
+"2034-03-01",
+1,
+4.2,
+6
+],
+[
+"2034-09-01",
+1,
+4.2,
+6
+],
+[
+"2035-03-01",
+1,
+4.4,
+6
+],
+[
+"2035-09-01",
+1,
+4.4,
+6
+],
+[
+"2036-03-01",
+1,
+4.67,
+6
+],
+[
+"2036-09-01",
+1,
+4.67,
+6
+],
+[
+"2037-03-01",
+1,
+4.83,
+6
+],
+[
+"2037-09-01",
+1,
+4.83,
+6
+]
+]
+},
+"BB37D": {
+"nombre": "Buenos Aires 2037 B",
+"cada": 6,
+"cup": [
+[
+"2021-06-30",
+2.5
+],
+[
+"2021-09-01",
+3.5
+],
+[
+"2022-09-01",
+4.5
+],
+[
+"2023-09-01",
+5.5
+],
+[
+"2024-09-01",
+5.875
+]
+],
+"am": [
+[
+"2028-09-01",
+1,
+0.75,
+6
+],
+[
+"2029-03-01",
+1,
+0.75,
+6
+],
+[
+"2029-09-01",
+1,
+0.75,
+6
+],
+[
+"2030-03-01",
+1,
+6.15,
+6
+],
+[
+"2030-09-01",
+1,
+6.15,
+6
+],
+[
+"2031-03-01",
+1,
+6.35,
+6
+],
+[
+"2031-09-01",
+1,
+6.35,
+6
+],
+[
+"2032-03-01",
+1,
+6.35,
+6
+],
+[
+"2032-09-01",
+1,
+6.35,
+6
+],
+[
+"2033-03-01",
+1,
+6.35,
+6
+],
+[
+"2033-09-01",
+1,
+6.35,
+6
+],
+[
+"2034-03-01",
+1,
+5.9,
+6
+],
+[
+"2034-09-01",
+1,
+5.9,
+6
+],
+[
+"2035-03-01",
+1,
+5.9,
+6
+],
+[
+"2035-09-01",
+1,
+5.9,
+6
+],
+[
+"2036-03-01",
+1,
+5.9,
+6
+],
+[
+"2036-09-01",
+1,
+5.9,
+6
+],
+[
+"2037-03-01",
+1,
+5.98,
+6
+],
+[
+"2037-09-01",
+1,
+5.97,
+6
+]
+]
+},
+"BC37D": {
+"nombre": "Buenos Aires 2037 C",
+"cada": 6,
+"cup": [
+[
+"2021-06-30",
+2
+],
+[
+"2021-09-01",
+3
+],
+[
+"2022-09-01",
+4
+],
+[
+"2023-09-01",
+5
+],
+[
+"2024-09-01",
+5.25
+]
+],
+"am": [
+[
+"2028-09-01",
+1,
+0.75,
+6
+],
+[
+"2029-03-01",
+1,
+0.75,
+6
+],
+[
+"2029-09-01",
+1,
+0.75,
+6
+],
+[
+"2030-03-01",
+1,
+6.15,
+6
+],
+[
+"2030-09-01",
+1,
+6.15,
+6
+],
+[
+"2031-03-01",
+1,
+6.35,
+6
+],
+[
+"2031-09-01",
+1,
+6.35,
+6
+],
+[
+"2032-03-01",
+1,
+6.35,
+6
+],
+[
+"2032-09-01",
+1,
+6.35,
+6
+],
+[
+"2033-03-01",
+1,
+6.35,
+6
+],
+[
+"2033-09-01",
+1,
+6.35,
+6
+],
+[
+"2034-03-01",
+1,
+5.9,
+6
+],
+[
+"2034-09-01",
+1,
+5.9,
+6
+],
+[
+"2035-03-01",
+1,
+5.9,
+6
+],
+[
+"2035-09-01",
+1,
+5.9,
+6
+],
+[
+"2036-03-01",
+1,
+5.9,
+6
+],
+[
+"2036-09-01",
+1,
+5.9,
+6
+],
+[
+"2037-03-01",
+1,
+5.98,
+6
+],
+[
+"2037-09-01",
+1,
+5.97,
+6
+]
+]
+},
+"BC37E": {
+"nombre": "Buenos Aires 2037 C, en euros",
+"cada": 6,
+"cup": [
+[
+"2021-06-30",
+1
+],
+[
+"2021-09-01",
+2
+],
+[
+"2022-09-01",
+3
+],
+[
+"2023-09-01",
+4
+],
+[
+"2024-09-01",
+4.5
+]
+],
+"am": [
+[
+"2028-09-01",
+1,
+0.75,
+6
+],
+[
+"2029-03-01",
+1,
+0.75,
+6
+],
+[
+"2029-09-01",
+1,
+0.75,
+6
+],
+[
+"2030-03-01",
+1,
+6.15,
+6
+],
+[
+"2030-09-01",
+1,
+6.15,
+6
+],
+[
+"2031-03-01",
+1,
+6.35,
+6
+],
+[
+"2031-09-01",
+1,
+6.35,
+6
+],
+[
+"2032-03-01",
+1,
+6.35,
+6
+],
+[
+"2032-09-01",
+1,
+6.35,
+6
+],
+[
+"2033-03-01",
+1,
+6.35,
+6
+],
+[
+"2033-09-01",
+1,
+6.35,
+6
+],
+[
+"2034-03-01",
+1,
+5.9,
+6
+],
+[
+"2034-09-01",
+1,
+5.9,
+6
+],
+[
+"2035-03-01",
+1,
+5.9,
+6
+],
+[
+"2035-09-01",
+1,
+5.9,
+6
+],
+[
+"2036-03-01",
+1,
+5.9,
+6
+],
+[
+"2036-09-01",
+1,
+5.9,
+6
+],
+[
+"2037-03-01",
+1,
+5.98,
+6
+],
+[
+"2037-09-01",
+1,
+5.97,
+6
+]
+]
+},
+"BDC33": {
+"nombre": "Ciudad de Buenos Aires 2033",
+"cada": 6,
+"cup": [
+[
+"1900-01-01",
+7.8
+]
+],
+"am": [
+[
+"2031-11-26",
+2,
+33.33,
+12
+],
+[
+"2033-11-26",
+1,
+33.34,
+12
+]
+]
+},
+"BDC36": {
+"nombre": "Ciudad de Buenos Aires 2036",
+"cada": 6,
+"cup": [
+[
+"1900-01-01",
+7.05
+]
+],
+"am": [
+[
+"2034-05-13",
+2,
+33.33,
+12
+],
+[
+"2036-05-13",
+1,
+33.34,
+12
+]
+]
+},
+"CO32": {
+"nombre": "Córdoba 2032",
+"cada": 6,
+"cup": [
+[
+"1900-01-01",
+9.75
+]
+],
+"am": [
+[
+"2030-07-02",
+2,
+33,
+12
+],
+[
+"2032-07-02",
+1,
+34,
+12
+]
+]
+},
+"CO35": {
+"nombre": "Córdoba 2035",
+"cada": 6,
+"cup": [
+[
+"1900-01-01",
+8.6
+]
+],
+"am": [
+[
+"2033-02-03",
+2,
+33,
+12
+],
+[
+"2035-02-03",
+1,
+34,
+12
+]
+]
+},
+"ERF25": {
+"nombre": "Entre Ríos 2028",
+"cada": 6,
+"cup": [
+[
+"2021-02-08",
+5
+],
+[
+"2022-08-08",
+5.75
+],
+[
+"2023-02-08",
+8.1
+],
+[
+"2023-08-08",
+8.25
+]
+],
+"am": [
+[
+"2023-02-08",
+2,
+5,
+6
+],
+[
+"2024-02-08",
+10,
+9,
+6
+]
+]
+},
+"ERM33": {
+"nombre": "Entre Ríos 2033",
+"cada": 6,
+"cup": [
+[
+"1900-01-01",
+9.55
+]
+],
+"am": [
+[
+"2031-03-04",
+2,
+33.33,
+12
+],
+[
+"2033-03-04",
+1,
+33.34,
+12
+]
+]
+},
+"PMM29": {
+"nombre": "Mendoza 2029",
+"cada": 6,
+"cup": [
+[
+"2020-05-19",
+2.75
+],
+[
+"2021-09-19",
+4.25
+],
+[
+"2023-03-19",
+5.75
+]
+],
+"am": [
+[
+"2023-03-19",
+13,
+7.6923076923076925,
+6
+]
+]
+},
+"SA24D": {
+"nombre": "Salta 2027",
+"cada": 6,
+"cup": [
+[
+"2021-02-24",
+4
+],
+[
+"2021-06-01",
+5
+],
+[
+"2022-06-01",
+8.5
+]
+],
+"am": [
+[
+"2023-06-01",
+2,
+5,
+6
+],
+[
+"2024-06-01",
+2,
+7.5,
+6
+],
+[
+"2025-06-01",
+6,
+12.5,
+6
+]
+]
+},
+"SJO35": {
+"nombre": "San Juan 2035",
+"cada": 6,
+"cup": [
+[
+"1900-01-01",
+9.55
+]
+],
+"am": [
+[
+"2033-10-01",
+2,
+33,
+12
+],
+[
+"2035-10-01",
+1,
+34,
+12
+]
+]
+},
+"SFD34": {
+"nombre": "Santa Fe 2034",
+"cada": 6,
+"cup": [
+[
+"1900-01-01",
+8.1
+]
+],
+"am": [
+[
+"2031-12-11",
+4,
+25,
+12
+]
+]
+},
+"PUA36": {
+"nombre": "Chubut 2036",
+"cada": 3,
+"cup": [
+[
+"1900-01-01",
+9.45
+]
+],
+"am": [
+[
+"2029-07-29",
+27,
+3.5714,
+3
+],
+[
+"2036-04-29",
+1,
+3.5722,
+3
+]
+]
+},
+"NDG34": {
+"nombre": "Neuquén 2034",
+"cada": 6,
+"cup": [
+[
+"1900-01-01",
+7.35
+]
+],
+"am": [
+[
+"2032-08-25",
+2,
+33,
+12
+],
+[
+"2034-08-25",
+1,
+34,
+12
+]
+]
+},
+"NDT25": {
+"nombre": "Neuquén 2030",
+"cada": 6,
+"cup": [
+[
+"2020-11-27",
+2.5
+],
+[
+"2021-10-27",
+4.625
+],
+[
+"2022-10-27",
+6.625
+],
+[
+"2023-10-27",
+6.75
+],
+[
+"2024-10-27",
+6.875
+]
+],
+"am": [
+[
+"2024-04-27",
+13,
+7.6923076923076925,
+6
+]
+]
+},
+"TX28": {
+"nombre": "Boncer 2028",
+"cada": 6,
+"cup": [
+[
+"1900-01-01",
+2.25
+]
+],
+"am": [
+[
+"2024-05-09",
+10,
+10,
+6
+]
+]
+},
+"TX31": {
+"nombre": "Boncer 2031",
+"cada": 6,
+"cup": [
+[
+"1900-01-01",
+2.5
+]
+],
+"am": [
+[
+"2027-05-30",
+10,
+10,
+6
+]
+]
+},
+"DICP": {
+"nombre": "Discount en pesos 2033",
+"cada": 6,
+"cup": [
+[
+"1900-01-01",
+5.83
+]
+],
+"am": [
+[
+"2024-06-30",
+20,
+5,
+6
+]
+],
+"fin_de_mes": 1,
+"capital": 1.27003
+},
+"DIP0": {
+"nombre": "Discount en pesos 2033 (canje 2010)",
+"cada": 6,
+"cup": [
+[
+"1900-01-01",
+5.83
+]
+],
+"am": [
+[
+"2024-06-30",
+20,
+5,
+6
+]
+],
+"fin_de_mes": 1,
+"capital": 1.27003
+},
+"PARP": {
+"nombre": "Par en pesos 2038",
+"cada": 6,
+"cup": [
+[
+"2009-03-31",
+1.18
+],
+[
+"2019-03-31",
+1.77
+],
+[
+"2029-03-31",
+2.48
+]
+],
+"am": null,
+"par": 1
+},
+"PAP0": {
+"nombre": "Par en pesos 2038 (canje 2010)",
+"cada": 6,
+"cup": [
+[
+"2009-03-31",
+1.18
+],
+[
+"2019-03-31",
+1.77
+],
+[
+"2029-03-31",
+2.48
+]
+],
+"am": null,
+"par": 1
+},
+"CUAP": {
+"nombre": "Cuasipar 2045",
+"cada": 6,
+"cup": [
+[
+"1900-01-01",
+3.31
+]
+],
+"am": [
+[
+"2036-06-30",
+20,
+5,
+6
+]
+],
+"fin_de_mes": 1,
+"capital": 1.3885927515614354
+},
+"COD7": {
+"nombre": "Córdoba clase 4",
+"cada": 6,
+"cup": [
+[
+"1900-01-01",
+9.75
+]
+],
+"am": [
+[
+"2027-06-05",
+1,
+25,
+6
+],
+[
+"2027-12-05",
+1,
+75,
+6
+]
+],
+"clase": "cer"
+},
+"CO3D7": {
+"nombre": "Córdoba clase 6",
+"cada": 6,
+"cup": [
+[
+"1900-01-01",
+9.75
+]
+],
+"am": [
+[
+"2027-06-05",
+1,
+25,
+6
+],
+[
+"2027-12-05",
+1,
+75,
+6
+]
+],
+"clase": "cer"
+},
+"PMA28": {
+"nombre": "Mendoza CER 2028",
+"cada": 3,
+"cup": [
+[
+"1900-01-01",
+7.99
+]
+],
+"am": null,
+"clase": "cer"
+},
+"PBA28": {
+"nombre": "Buenos Aires CER 2028",
+"cada": 6,
+"cup": [
+[
+"1900-01-01",
+9
+]
+],
+"am": null,
+"clase": "cer",
+"fin_de_mes": 1
+},
+"TY30P": {
+"nombre": "Bonte 2030",
+"cada": 6,
+"cup": [
+[
+"1900-01-01",
+29.5
+]
+],
+"am": null
+},
+"PBA27": {
+"nombre": "Buenos Aires abr 2027",
+"clase": "tamar"
+},
+"PBM27": {
+"nombre": "Buenos Aires mar 2027",
+"clase": "tamar"
+},
+"CO28": {
+"nombre": "Córdoba clase 7",
+"clase": "otro"
+},
+"CO2D7": {
+"nombre": "Córdoba clase 5",
+"clase": "tamar"
+},
+"BAF27": {
+"nombre": "Córdoba ciudad feb 2027",
+"clase": "tamar"
+},
+"BAM27": {
+"nombre": "Córdoba ciudad mar 2027",
+"clase": "tamar"
+},
+"BAO27": {
+"nombre": "Córdoba ciudad oct 2027",
+"clase": "tamar"
+},
+"BAS27": {
+"nombre": "Córdoba ciudad sep 2027",
+"clase": "tamar"
+},
+"BGS27": {
+"nombre": "Río Negro sep 2027",
+"clase": "tamar"
+},
+"SFN27": {
+"nombre": "Santa Fe nov 2027",
+"clase": "tamar"
+},
+"BDC28": {
+"nombre": "Ciudad de Buenos Aires 2028",
+"clase": "tamar"
+},
+"PR17": {
+"nombre": "Consolidación 10ª serie 2029",
+"clase": "tamar"
+},
+"TVPP": {
+"nombre": "Cupón PBI en pesos",
+"clase": "pbi"
+},
+"TVPA": {
+"nombre": "Cupón PBI, ley argentina",
+"clase": "pbi"
+},
+"TVPY": {
+"nombre": "Cupón PBI, ley Nueva York",
+"clase": "pbi"
+},
+"TMVE8": {
+"nombre": "Dual TAMAR y dólar 2028",
+"clase": "dual"
+}
+},
+"cer": {
+"CO3D7": 655.19398285644,
+"COD7": 498.50533473153,
+"CUAP": 1.45517953387,
+"DICP": 1.45517953387,
+"DIP0": 1.45517953387,
+"PAP0": 1.45517953387,
+"PARP": 1.45517953387,
+"PBA28": 746.38092265237,
+"PMA28": 731.25036737988,
+"TX28": 22.54395108959,
+"TX31": 46.9130015738,
+"TXA7D": 651.89806244294,
+"TXD7D": 271.04755550913,
+"TXM7D": 357.56649970049,
+"TXM8D": 723.05998062192,
+"TXM9D": 723.05998062192,
+"TXS7D": 723.05998062192,
+"TXS8D": 723.05998062192,
+"TZX27": 200.38801458912,
+"TZX28": 200.38801458912,
+"TZX7D": 200.38801458912,
+"TZXA7": 651.89806244294,
+"TZXD7": 271.04755550913,
+"TZXD8": 791.48970450621,
+"TZXM7": 357.56649970049,
+"TZXM8": 723.05998062192,
+"TZXM9": 723.05998062192,
+"TZXO7": 788.9793474221,
+"TZXS7": 723.05998062192,
+"TZXS8": 723.05998062192,
+"TZXY7": 659.67889566652,
+"X29E7": 815.43451086916
+}
+}

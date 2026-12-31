@@ -1,0 +1,49 @@
+/* Derivados: la lista a la izquierda y lo elegido, explicado, a la derecha. */
+.cab-derivados{display:grid;justify-items:start;gap:4px}
+.cab-derivados .grupo{margin-top:14px}
+.riesgo{margin-top:12px;max-width:100ch;color:var(--medio)} .riesgo strong{color:var(--texto);font-weight:600}
+.dos-derivados{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:56px;margin-top:22px;align-items:start}
+.lista-futuros{display:grid;grid-template-columns:minmax(0,1fr);gap:22px}
+#derivados table{width:100%}
+#derivados :is(th,td){vertical-align:top;padding-block:7px}
+#derivados .n{text-align:right;padding-left:14px}
+#derivados td small{display:block;font-size:13px;color:var(--medio)}
+#derivados :is(td,.cambio-d) b{display:none}
+#derivados td.sube{color:var(--sube)} #derivados td.baja{color:var(--baja)}
+.lista-futuros table{table-layout:fixed} .lista-futuros th:nth-child(2){width:36%} .lista-futuros th:nth-child(3){width:92px}
+#derivados .titulo-grupo{font:650 17px/1.3 var(--letra-grande);color:var(--texto);text-align:left}
+#derivados tbody th{text-align:left;font-weight:400}
+#derivados td strong{font-weight:600}
+.un-futuro{background:none;border:0;padding:0;text-align:left;color:inherit}
+#derivados tbody tr:not(.ahora){position:relative}
+.un-futuro::after{content:"";position:absolute;inset:0}
+.un-futuro:focus-visible{outline:0} #derivados tr:has(.un-futuro:focus-visible){outline:2px solid var(--accion);outline-offset:-2px}
+#derivados tbody tr:has(.un-futuro):hover>*{background:var(--suave)}
+#derivados tbody .elegida-f>*,#derivados tbody .elegida-f:hover>*{background:var(--elegido)} .elegida-f .un-futuro{font-weight:600}
+.lista-futuros :is(th,td):first-child,.tabla-opciones :is(th,td):first-child{padding-left:8px} .lista-futuros :is(th,td):last-child,.tabla-opciones :is(th,td):last-child{padding-right:8px}
+.detalle-derivado{position:sticky;top:calc(var(--alto-barra) + 20px);max-height:calc(100vh - var(--alto-barra) - 40px);overflow-y:auto;scrollbar-width:thin;outline:0;padding:0 14px 6px 0}
+.detalle-derivado>p,.detalle-derivado section>p{max-width:72ch;line-height:1.5}
+.detalle-derivado section{margin-top:24px}
+.detalle-derivado h4{font:650 17px/1.3 var(--letra-grande);margin-bottom:4px} .detalle-derivado .lienzo{margin:16px 0 8px}
+.detalle-derivado .aviso{margin-top:14px} .detalle-derivado .caja-tabla{margin-top:8px}
+.cab-detalle{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 18px;margin-bottom:8px} .cab-detalle h3{flex-basis:100%;font:650 23px/1.2 var(--letra-grande)}
+.grande-d{display:flex;align-items:baseline;gap:8px} .grande-d strong{font:650 28px/1.25 var(--letra-grande)} .grande-d small{color:var(--medio);font-size:14px}
+.cambio-d{font-weight:600} .cambio-d.sube{color:var(--sube)} .cambio-d.baja{color:var(--baja)}
+.acciones-d{display:flex;gap:18px;align-items:center;margin-left:auto}
+.barra-opciones .agregar{position:relative;max-width:420px} .barra-opciones{margin-top:18px}
+.cab-accion{margin-top:24px;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 16px} .cab-accion h3{font:650 23px/1.2 var(--letra-grande)} .cab-accion h3 a{color:inherit;text-decoration:none} .cab-accion h3 a:hover{color:var(--accion);text-decoration:underline}
+.cab-accion p{color:var(--medio)} .cab-accion p strong{color:var(--texto);font-weight:600} .cab-accion p:nth-child(3){flex-basis:100%}
+.controles-opciones{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:14px} .campo-vence{color:var(--medio);margin-left:12px} .campo-vence select{color:var(--texto);font-weight:600}
+.tabla-opciones .ahora td{padding-block:5px;text-align:center;color:var(--medio);font-size:13px;border-block:1px solid var(--accion)}
+.larga{max-height:640px;overflow-y:auto} .larga thead th{position:sticky;top:0;z-index:1;background:var(--fondo)}
+.dos-derivados.con-cadena .aviso{margin-top:12px;max-width:72ch}
+.claves-opcion{list-style:none;padding:0;display:grid;gap:7px;margin:10px 0 24px;max-width:72ch;line-height:1.45} .claves-opcion strong{font-weight:600}
+.titulo-opcion{font-size:20px!important}
+.lienzo .cero{stroke:var(--bajo)} .lienzo .hoy-op{stroke:var(--medio);stroke-dasharray:3 4}
+.simulador{display:grid;gap:4px;max-width:560px} .simulador label{color:var(--medio)}
+.simulador input{padding:0;border:0;background:none;height:30px;accent-color:var(--accion)}
+.resultado-op{font-size:17px} .resultado-op span,.resultado-op strong{font-weight:650} .resultado-op .sube{color:var(--sube)} .resultado-op .baja{color:var(--baja)}
+#derivados .falla{color:var(--baja);font-weight:600}
+@media (max-width:1400px){.dos-derivados{gap:36px}}
+@media (max-width:1180px){.dos-derivados{grid-template-columns:minmax(0,1fr)} .detalle-derivado{position:static;max-height:none;overflow:visible;padding-right:0;scroll-margin-top:calc(var(--alto-barra) + 12px)}}
+@media (max-width:560px){.angosta-no{display:none} .acciones-d{margin-left:0;flex-basis:100%} .campo-vence{margin-left:0} .un-futuro{min-height:36px}}

@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Noobinal</title>
+<link rel="icon" type="image/png" sizes="48x48" href="/icono-48.png?v=2">
+<link rel="icon" type="image/png" sizes="192x192" href="/icono-192.png?v=2">
+<script>
+// si un archivo de la página no llega, se vuelve a cargar sola, hasta tres veces, en vez de quedar a medias
+addEventListener("error", e => {
+  if (!e.target.matches?.("script, link") || !location.protocol.startsWith("http")) return;
+  try {
+    const n = +sessionStorage.getItem("hud-recargas") || 0;
+    if (n < 3 && !window.recargando) { window.recargando = true; sessionStorage.setItem("hud-recargas", n + 1); setTimeout(() => location.reload(), 700); }
+  } catch {}
+}, true);
+addEventListener("load", () => { try { if (!window.recargando) sessionStorage.removeItem("hud-recargas"); } catch {} });
+</script>
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/icono-180.png?v=2">
+<meta name="apple-mobile-web-app-title" content="Noobinal">
+<meta name="theme-color" content="#25212b">
+<script>
+const EN_CELULAR = "celular" in document.documentElement.dataset; // lo pone servidor.py cuando la página se pide desde el celular
+const SIN_HUD = EN_CELULAR ? "No encontramos tu computadora. Fijate que esté prendida, con Noobinal abierto y en la misma red" : "Noobinal se apagó. Volvé a abrirlo";
+</script>
+<link rel="stylesheet" href="/base.css">
+<script>document.documentElement.dataset.tema = (() => { try { return localStorage.getItem("hud-tema"); } catch {} })() || "claro";</script>
+<link rel="stylesheet" href="/ficha.css">
+<link rel="stylesheet" href="/explicar.css">
+<link rel="stylesheet" href="/columnas.css">
+<link rel="stylesheet" href="/portafolio.css">
+<link rel="stylesheet" href="/analisis.css">
+<link rel="stylesheet" href="/bonos.css">
+<link rel="stylesheet" href="/economia.css">
+<link rel="stylesheet" href="/noticias.css">
+<link rel="stylesheet" href="/agenda.css">
+<link rel="stylesheet" href="/movidas.css">
+<link rel="stylesheet" href="/mapa.css">
+<link rel="stylesheet" href="/ratios.css">
+<link rel="stylesheet" href="/comparar.css">
+<link rel="stylesheet" href="/broker.css">
+<link rel="stylesheet" href="/watch.css">
+<link rel="stylesheet" href="/derivados.css">
+<link rel="stylesheet" href="/clima.css">
+<link rel="stylesheet" href="/filtros.css">
+<link rel="stylesheet" href="/dividendos.css">
+<link rel="stylesheet" href="/interior.css">
+<link rel="stylesheet" href="/monedas.css">
+<link rel="stylesheet" href="/alertas.css">
+<link rel="stylesheet" href="/bono.css">
+<link rel="stylesheet" href="/celular.css">
+</head>
+<body>
+<script>
+// abierto con doble clic no hay servidor: ni estilos, ni precios, ni IOL. En vez de la página rota, dice cómo abrirlo
+if (!location.protocol.startsWith("http")) {
+  document.body.innerHTML = `<div style="max-width:34rem;margin:12vh auto;padding:0 1.5rem;font:400 17px/1.55 'Segoe UI',system-ui,sans-serif;color:#1f1b25">
+    <h1 style="font-size:1.6rem;line-height:1.25;margin:0 0 1rem">Noobinal no se abre desde este archivo</h1>
+    <p>Cerrá esta pestaña y, en la misma carpeta, hacé doble clic en <strong>Abrir Noobinal</strong>, o usá el ícono «Noobinal» del escritorio.</p>
+    <p>¿Ya lo tenés abierto? <a href="http://127.0.0.1:8770/" style="color:#1f1b25">Ir a Noobinal</a></p></div>`;
+  window.stop();
+}
+</script>
+<header>
+  <h1><a href="#"><img src="/icono-48.png?v=2" alt="" width="34" height="34">Noobinal</a><span id="aviso-carga" class="solo-lector" role="status"></span></h1>
+  <nav aria-label="Secciones"><a href="#" id="irMercados" aria-current="page">Mercados</a><a href="#watchlist" id="irWatch">Watch list</a><a href="#movidas" id="irMovidas">Qué se mueve</a><a href="#noticias" id="irNoticias">Noticias</a><a href="#agenda" id="irAgenda">Agenda</a><a href="#comparar" id="irComparar">Comparar</a><a href="#economia" id="irBonos">Economía y bonos</a><a href="#derivados" id="irDerivados">Derivados</a><a href="#portafolio" id="irPortafolio">Portafolio</a></nav>
+  <form id="buscador" role="search" autocomplete="off">
+    <input id="busca" type="search" placeholder="Empresas, ETF, fondos o bonos" aria-label="Buscar una empresa, un ETF, un fondo o un bono por nombre o símbolo" role="combobox" aria-expanded="false" aria-controls="hallazgos">
+    <div id="panel-busca" class="sugerencias panel-busca" hidden><div id="tipos-busca" class="grupo" role="group" aria-label="Qué buscar"></div><ul id="hallazgos" role="listbox" aria-label="Resultados"></ul></div>
+  </form>
+  <span id="reloj"></span>
+  <a id="irCelular" href="#celular" title="Usar en el celular" aria-label="Usar en el celular"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="5.5" y="2" width="9" height="16" rx="2"/><path d="M9 15.2h2"/></svg></a>
+  <button id="tema" type="button"><svg class="luna" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 12.2A7 7 0 0 1 7.8 3.5a7 7 0 1 0 8.7 8.7z"/></svg><svg class="sol" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.4"/><path d="M10 2v1.6M10 16.4V18M2 10h1.6M16.4 10H18M4.3 4.3l1.2 1.2M14.5 14.5l1.2 1.2M4.3 15.7l1.2-1.2M14.5 5.5l1.2-1.2"/></svg></button>
+</header>
+
+<section id="cambio" aria-label="Dólar">
+  <div class="conversor">
+    <div class="grupo" id="sentido" role="group" aria-label="Qué querés hacer">
+      <button type="button" data-v="ars">Comprar dólares</button><button type="button" data-v="usd">Vender dólares</button>
+    </div>
+    <div class="monto"><span id="signo"></span><input id="monto" inputmode="decimal" autocomplete="off"></div>
+    <div class="resultado" aria-live="polite"><strong></strong><span></span></div>
+  </div>
+  <div id="dolares" role="group" aria-label="Elegí el tipo de dólar para la cuenta"></div>
+</section>
+
+<section id="indices" aria-label="Índices"></section>
+<div class="barra-empresas">
+  <div><h2>Empresas por país</h2><p id="pista-terminos"></p></div>
+  <div class="opciones"><span id="lblOrden">Ordenar por</span>
+    <div class="grupo" id="orden" role="group" aria-labelledby="lblOrden">
+      <button type="button" data-v="cap" title="Por tamaño, salvo que la hayas cambiado con «Editar»">Tu lista</button><button type="button" data-v="pct">Variación del día</button>
+    </div></div>
+</div>
+<main id="regiones"></main>
+<article id="portafolio" hidden></article>
+<article id="analisis" hidden></article>
+<article id="cuenta" hidden></article>
+<dialog id="orden-iol"></dialog>
+<article id="dividendos" hidden></article>
+<article id="economia" hidden></article>
+<article id="bonos" hidden></article>
+<article id="monedas" hidden></article>
+<article id="noticias" hidden></article>
+<article id="agenda" hidden></article>
+<article id="salidas" hidden></article>
+<article id="movidas" hidden></article>
+<article id="mapa" hidden></article>
+<article id="volumen" hidden></article>
+<article id="clima" hidden></article>
+<article id="grandes" hidden></article>
+<article id="cortos" hidden></article>
+<article id="comparar" hidden></article>
+<article id="filtros" hidden></article>
+<article id="invertido" hidden></article>
+<article id="watchlist" hidden></article>
+<article id="derivados" hidden></article>
+<article id="celular" hidden></article>
+<article id="ficha" hidden></article>
+<div id="bajar" hidden></div>
+<footer id="pie"><details><summary>Conectando con las fuentes de precios…</summary><ul></ul><p id="sobre-fuentes"></p></details><details id="version" hidden><summary></summary><ul></ul></details><span>Fuentes gratuitas no oficiales. Solo informativo: no es recomendación de compra o venta.</span></footer>
+<div id="corte" role="alert">Se perdió la conexión con Noobinal. Los precios de la pantalla están congelados: volvé a abrirlo.</div>
+
+<script src="/mover.js"></script>
+<script src="/glosario.js"></script>
+<script src="/explicar.js"></script>
+<script src="/columnas.js"></script>
+<script>
+const $ = s => document.querySelector(s);
+const crear = (tag, clase, texto) => { const e = document.createElement(tag); if (clase) e.className = clase; if (texto != null) e.textContent = texto; return e; };
+const num = (n, min = 2, max = 2) => n.toLocaleString("es-AR", {minimumFractionDigits: min, maximumFractionDigits: max});
+const signo = n => (n > 0 ? "+" : n < 0 ? "−" : "") + num(Math.abs(n)) + "%";
+const hora = (d, op = {hour: "2-digit", minute: "2-digit"}) => d.toLocaleTimeString("es-AR", {hour12: false, timeZone: "America/Argentina/Buenos_Aires", ...op});
+
+const MONEDA = {USD: "US$", EUR: "€", ARS: "$", HKD: "HK$", CNY: "¥", DKK: "kr", GBP: "£", SEK: "kr", NOK: "kr", CHF: "Fr.", BRL: "R$", MXN: "MX$", CLP: "CLP", COP: "COP", CAD: "C$", AUD: "A$", JPY: "¥", KRW: "₩", TWD: "NT$", INR: "₹"};
+const SIN_CENTAVOS = ["ARS", "CLP", "COP", "JPY", "KRW"];
+const DOLARES = {
+  oficial: ["Oficial", "El que venden los bancos"], blue: ["Blue", "Mercado informal"],
+  bolsa: ["MEP", "Dólar bolsa: se compra con bonos y queda en el país"],
+  contadoconliqui: ["CCL", "Contado con liquidación: se compra con bonos y queda en el exterior"],
+  cripto: ["Cripto", "Se compra con criptomonedas estables"],
+  tarjeta: ["Tarjeta", "Consumos en el exterior: oficial más percepción"],
+  mayorista: ["Mayorista", "Entre bancos y grandes empresas"]};
+// huso de la bolsa de cada columna: [zona, ciudad]
+const ZONAS = {us: ["America/New_York", "Nueva York"], ar: ["America/Argentina/Buenos_Aires", "Buenos Aires"], cn: ["Asia/Shanghai", "Shanghái"], eu: ["Europe/Paris", "París y Fráncfort"],
+  de: ["Europe/Berlin", "Fráncfort"], au: ["Australia/Sydney", "Sídney"], br: ["America/Sao_Paulo", "San Pablo"], ca: ["America/Toronto", "Toronto"], cl: ["America/Santiago", "Santiago"],
+  co: ["America/Bogota", "Bogotá"], kr: ["Asia/Seoul", "Seúl"], dk: ["Europe/Copenhagen", "Copenhague"], es: ["Europe/Madrid", "Madrid"], fr: ["Europe/Paris", "París"], in: ["Asia/Kolkata", "Bombay"],
+  it: ["Europe/Rome", "Milán"], jp: ["Asia/Tokyo", "Tokio"], mx: ["America/Mexico_City", "Ciudad de México"], nl: ["Europe/Amsterdam", "Ámsterdam"], gb: ["Europe/London", "Londres"],
+  se: ["Europe/Stockholm", "Estocolmo"], ch: ["Europe/Zurich", "Zúrich"], tw: ["Asia/Taipei", "Taipéi"]};
+const horaEn = (zona, d = new Date()) => { // "3:04 jue": el día va solo si no es el mismo que en Buenos Aires
+  const dia = z => d.toLocaleDateString("es-AR", {timeZone: z, weekday: "short"}).replace(".", "");
+  return d.toLocaleTimeString("es-AR", {timeZone: zona, hour12: false, hour: "2-digit", minute: "2-digit"}) + (dia(zona) === dia("America/Argentina/Buenos_Aires") ? "" : " " + dia(zona));
+};
+const TOPE = 5; // con ±5% la variación queda pintada del todo
+
+let regiones = {}, NOMBRES = {}, paises = {}, tope = 30, cambiadas = new Set(), editando = null, dolares = [];
+const conocidas = new Map(); // símbolo -> [nombre, país], de todas las listas
+// los bonos y los fondos argentinos llevan un símbolo propio (propios.py): BONO:AL30D y FCI:575
+const esBono = s => s.startsWith("BONO:"), esFci = s => s.startsWith("FCI:"), irA = s => esBono(s) ? "#bono/" + s.slice(5) : esFci(s) ? "#fci/" + s.slice(4) : "#" + encodeURIComponent(s);
+const simboloDe = s => esFci(s) ? "" : s.replace(/^BONO:|\.BA$/g, "");
+const datos = {}, nodos = {};
+const guardar = (k, v) => { try { localStorage.setItem("hud-" + k, v); } catch {} };
+const leer = (k, d) => { try { return localStorage.getItem("hud-" + k) || d; } catch { return d; } };
+let orden = leer("orden", "cap"), sentido = leer("sentido", "ars");
+
+// ---------- dólar ----------
+const monto = $("#monto");
+monto.value = leer("monto-" + sentido, sentido === "ars" ? "100.000" : "100");
+const valorMonto = () => { const v = monto.value.trim(), n = parseFloat(/^\d+\.\d{1,2}$/.test(v) ? v : v.replace(/\./g, "").replace(",", ".")); return n >= 0 ? n : null; };
+
+let elegido = leer("dolar", "oficial"); // el dólar con el que se hace la cuenta
+const celdasDolar = {};
+function pintarSentido() {
+  monto.setAttribute("aria-label", sentido === "ars" ? "Pesos que tenés" : "Dólares que tenés");
+  $("#signo").textContent = sentido === "ars" ? "$" : "US$";
+  document.querySelectorAll("#sentido button").forEach(b => b.setAttribute("aria-pressed", b.dataset.v === sentido));
+}
+const precioDolar = v => "$ " + num(v, v % 1 ? 2 : 0);
+function celdaDolar(casa) {
+  const [nombre, ayuda] = DOLARES[casa], b = crear("button", "dolar"); b.type = "button";
+  const c = {b, venta: crear("span", "venta"), compra: crear("small"), brecha: crear("small"), ayuda};
+  b.append(crear("span", "nombre-dolar", nombre), c.venta, c.compra, c.brecha); c.n = Object.keys(celdasDolar).length;
+  b.onclick = () => { elegido = casa; guardar("dolar", casa); pintarDolares(); };
+  const caja = crear("div", "celda-dolar"); caja.append(b, duda("dolar-" + casa, "dólar " + nombre, () => ({valor: "Venta: " + c.venta.textContent}))); $("#dolares").append(caja); return celdasDolar[casa] = c;
+}
+function pintarDolares() {
+  const de = casa => dolares.find(x => x.casa === casa), oficial = de("oficial");
+  if (dolares.length && !de(elegido)) elegido = dolares[0].casa;
+  for (const casa in DOLARES) {
+    const d = de(casa); if (!d) continue;
+    const c = celdasDolar[casa] || celdaDolar(casa), t = new Date(d.t), hoy = new Date().toDateString() === t.toDateString();
+    mover.paletas(c.venta, precioDolar(d.venta), c.n * 45); // gira cada cifra que cambió
+    c.compra.textContent = casa === "tarjeta" || !d.compra ? "solo para pagar" : "compra " + precioDolar(d.compra);
+    c.brecha.textContent = casa === "oficial" || !oficial ? "" : signo((d.venta / oficial.venta - 1) * 100).replace(/,(\d)\d%/, ",$1%") + " contra oficial";
+    c.b.title = `${c.ayuda}. Actualizado ${hoy ? "a las " : "el " + t.toLocaleDateString("es-AR", {day: "numeric", month: "numeric"}) + " a las "}${hora(t)}`;
+    c.b.setAttribute("aria-label", `${DOLARES[casa][0]}: ${precioDolar(d.venta)}, ${c.compra.textContent}${c.brecha.textContent ? ", " + c.brecha.textContent : ""}`);
+    c.b.setAttribute("aria-pressed", casa === elegido);
+  }
+  pintarCuenta(de(elegido));
+}
+function pintarCuenta(d) {
+  const [cifra, detalle] = $(".resultado").children, m = valorMonto(), nombre = DOLARES[elegido][0]; if (!d) return;
+  const compra = sentido === "ars", precio = compra ? d.venta : elegido === "tarjeta" ? null : d.compra;
+  mover.rodar(cifra, m == null || !precio ? "—" : compra ? "US$ " + num(m / precio) : "$ " + num(m * precio, 0, 0));
+  detalle.textContent = m == null ? "Escribí un monto" : !precio ? `El dólar ${nombre.toLowerCase()} no se puede vender` : `al dólar ${nombre}, a ${precioDolar(precio)}`;
+}
+monto.addEventListener("input", () => { guardar("monto-" + sentido, monto.value); pintarDolares(); });
+monto.addEventListener("blur", () => { const n = valorMonto(); if (n != null) monto.value = num(n, 0); });
+$("#sentido").addEventListener("click", e => {
+  const v = e.target.dataset.v; if (!v || v === sentido) return;
+  sentido = v; guardar("sentido", v);
+  monto.value = leer("monto-" + v, v === "ars" ? "100.000" : "100");
+  pintarSentido(); pintarDolares();
+});
+
+// ---------- acciones ----------
+function armarRegiones() {
+  for (const s in nodos) delete nodos[s];
+  $("#regiones").replaceChildren(...Object.entries(regiones).map(([r, lista]) => {
+    const s = crear("section", "region"); s.id = "r-" + r; s.setAttribute("aria-label", NOMBRES[r]);
+    const cab = crear("div", "cab"), h = crear("h2"); h.append(elegirPais(r)); const ho = crear("span", "hora-local"); if (ZONAS[r]) ho.title = "Hora de " + ZONAS[r][1]; cab.append(h, ho, botonEditar(r));
+    const sub = crear("div", "sub"); sub.append(crear("span", "estado"), crear("span", "balance")); for (const [e, k] of [["estado", "atraso"], ["balance", "suben-bajan"]]) sub.querySelector("." + e).append(termino("", k));
+    const saldo = crear("div", "saldo"); saldo.append(crear("i"), crear("i"), crear("i"));
+    s.append(cab, sub, saldo, ...(editando === r ? [editor(r)] : listar(r, lista)));
+    return s;
+  }));
+}
+function listar(r, lista) {
+  if (!lista.length) return [crear("p", "sin-empresas", "Esta columna no tiene empresas. Agregalas con «Editar».")];
+  const ol = crear("ol"), cab = crear("div", "fila-titulos"); cab.append(conTermino("span", "", "Precio"), conTermino("span", "", "En el día", "variacion"));
+  for (const [simb, nombre] of lista) {
+    const li = crear("li", "fila"), n = crear("div", "nombre"), t = crear("a", "", nombre);
+    t.href = "#" + encodeURIComponent(simb); n.append(t);
+    const p = crear("div", "precio", "—"), v = crear("div", "chapa");
+    li.append(n, p, v); ol.append(li); (nodos[simb] ??= []).push({r, li, p, v, quien: `${nombre} (${simb.replace(/\.BA$/, "")})`});
+  }
+  return [cab, ol];
+}
+function pintarFila(f) {
+  if (f.p == null) return;
+  const antes = datos[f.s]?.p; datos[f.s] = f;
+  document.dispatchEvent(new CustomEvent("precio", {detail: f}));
+  for (const n of nodos[f.s] || []) pintarNodo(n, f, antes);
+}
+// en estas bolsas nadie opera al mediodía: un precio de hace una hora no está atrasado. Horas de allá
+const PAUSAS = {"Asia/Shanghai": ["11:30", "13:00"], "Asia/Hong_Kong": ["12:00", "13:00"], "Asia/Tokyo": ["11:30", "12:30"]};
+function enPausa(f) {
+  const p = PAUSAS[f.zona]; if (!p || f.estado !== "REGULAR") return false;
+  const h = new Date().toLocaleTimeString("en-GB", {timeZone: f.zona, hour: "2-digit", minute: "2-digit"});
+  return h >= p[0] && h < p[1];
+}
+function pintarNodo(n, f, antes) {
+  const pct = f.pct ?? 0, abierta = f.estado === "REGULAR";
+  const otra = {cboe: ". Precio de Cboe Europe: puede diferir apenas del de la bolsa principal", tencent: ". Fuente: Tencent", naver: ". Fuente: Naver"}[f.via] || "";
+  n.li.title = [n.quien,
+    f.via === "data912" ? "Precio de data912, con cerca de 1 minuto de atraso" : f.t ? (f.via === "naver" ? "Última consulta: " : "Última operación: ") + new Date(f.t * 1000).toLocaleString("es-AR", {timeZone: "America/Argentina/Buenos_Aires", hour12: false, day: "numeric", month: "numeric", hour: "2-digit", minute: "2-digit", second: "2-digit"}) + otra : "",
+    f.ext && !abierta ? `Con el mercado cerrado: ${num(f.ext.p)} (${signo(f.ext.pct)} contra el cierre)` : ""].filter(Boolean).join("\n");
+  n.li.className = "fila " + (pct > 0 ? "sube" : pct < 0 ? "baja" : "");
+  const p = num(f.p, SIN_CENTAVOS.includes(f.moneda) ? 0 : 2);
+  if (p !== n.escrito) { n.p.replaceChildren(crear("i", "", MONEDA[f.moneda] || f.moneda), ...(antes != null && n.escrito ? mover.cifras(n.escrito, p, f.p > antes) : [p])); n.escrito = p; }
+  n.v.textContent = signo(pct); n.v.style.setProperty("--fuerza", Math.min(Math.abs(pct) / TOPE, 1).toFixed(2)); // más pintada cuanto más se movió
+}
+function pintarCabeceras() {
+  const ahora = Date.now() / 1000;
+  for (const [r, lista] of Object.entries(regiones)) {
+    const fs = lista.map(([s]) => datos[s]).filter(Boolean), sec = $("#r-" + r); if (!sec) continue;
+    if (ZONAS[r]) sec.querySelector(".hora-local").textContent = horaEn(ZONAS[r][0]);
+    const est = sec.querySelector(".estado .termino"), bal = sec.querySelector(".balance .termino"), barra = sec.querySelector(".saldo").children;
+    if (!fs.length) { bal.textContent = ""; est.textContent = lista.length ? "Buscando precios…" : ""; continue; }
+    const suben = fs.filter(f => f.pct > 0).length, bajan = fs.filter(f => f.pct < 0).length;
+    bal.textContent = `${suben} ${suben === 1 ? "sube" : "suben"}, ${bajan} ${bajan === 1 ? "baja" : "bajan"}`;
+    [suben, fs.length - suben - bajan, bajan].forEach((k, i) => { barra[i].style.flexGrow = k; barra[i].hidden = !k; });
+    const ab = fs.filter(f => f.estado === "REGULAR"); let atraso = "";
+    if (ab.length) {
+      // se mira el cuarto más reciente: las que operan poco parecerían más atrasadas de lo que están
+      const e = ab.map(f => f.via === "data912" ? 60 : ahora - (f.t || 0)).sort((a, b) => a - b)[ab.length >> 2];
+      atraso = ab.filter(enPausa).length > ab.length / 2 ? ", en la pausa del mediodía" : e < 45 ? ", en vivo" : e < 7200 ? `, ${Math.max(1, Math.round(e / 60))} min de atraso` : ", esperando precios";
+    }
+    sec.classList.toggle("abierto", ab.length > 0);
+    est.textContent = (!ab.length ? "Cerrado" : ab.length === fs.length ? "Abierto" : `Abiertas ${ab.length} de ${fs.length}`) + atraso;
+  }
+}
+function ordenar() {
+  document.querySelectorAll("#orden button").forEach(b => b.setAttribute("aria-pressed", b.dataset.v === orden));
+  for (const [r, lista] of Object.entries(regiones)) {
+    const pos = lista.map(([s], i) => [s, orden === "pct" ? -(datos[s]?.pct ?? -999) : i]).sort((a, b) => a[1] - b[1]);
+    pos.forEach(([s], i) => { const n = nodos[s]?.find(n => n.r === r); if (n) n.li.style.order = i; });
+  }
+}
+$("#orden").addEventListener("click", e => { if (e.target.dataset.v) { orden = e.target.dataset.v; guardar("orden", orden); mover.reordenar(document.querySelectorAll("#regiones .fila"), ordenar); } });
+
+// ---------- estado de las fuentes ----------
+const FUENTES = {stream: ["Yahoo en vivo", 90], yahoo: ["Yahoo", 60], data912: ["data912 (Argentina)", 90], dolar: ["dolarapi (dólar)", 200],
+  tencent: ["Tencent (China)", 60], naver: ["Naver (Corea)", 100], byma: ["BYMA (Merval)", 1500]}; // Tencent y Naver llegan solo con su bolsa abierta
+const abiertaDesde = Date.now();
+$("#sobre-fuentes").append(termino("De dónde sale cada precio", "fuentes"));
+function pintarFuentes(f) {
+  const l = Object.entries(FUENTES).filter(([k]) => f[k]).map(([k, [nombre, tope]]) => {
+    const {hace, error} = f[k], conecta = hace == null && !error && Date.now() - abiertaDesde < 45000; // recién abierto, todavía no contestó
+    const merval = k === "byma" && datos["^MERV"]?.viejo && datos["^MERV"], mal = !conecta && (hace == null || hace > tope || !!merval), e = crear("li", mal ? "mal" : "", nombre + ": " + (conecta ? "conectando" : merval ? "no responde con el Merval de hoy; se ve " + (merval.est ? "un estimado de Noobinal" : "el último cierre") : mal ? (hace == null ? "sin datos" : `sin responder hace ${Math.round(hace / 60)} min`) : "funciona"));
+    if (error) e.title = error; return {mal, conecta, nombre, e};
+  });
+  const malas = l.filter(x => x.mal).map(x => x.nombre), s = $("#pie summary");
+  s.className = malas.length ? "mal" : ""; s.textContent = malas.length ? "Sin responder: " + malas.join(", ") : l.some(x => x.conecta) ? "Conectando con las fuentes de precios…" : "Todas las fuentes de precios funcionan";
+  $("#pie ul").replaceChildren(...l.map(x => x.e));
+}
+
+// ---------- versión (solo en las copias instaladas desde GitHub) ----------
+fetch("/api/version").then(r => r.json()).then(v => {
+  if (!v.version) return;
+  const d = $("#version"), s = d.firstChild, dia = new Date(v.version + "T12:00:00Z").toLocaleDateString("es-AR", {timeZone: "UTC"});
+  s.textContent = v.recien ? `Noobinal se actualizó: qué cambió en la versión del ${dia}` : `Versión del ${dia}`; if (v.falla) s.textContent += ". " + v.falla;
+  d.lastChild.replaceChildren(...v.novedades.map(n => crear("li", "", n))); d.lastChild.hidden = !v.novedades.length; d.hidden = false;
+}).catch(() => {});
+
+// ---------- arranque ----------
+pintarSentido(); ordenar();
+$("#pista-terminos").append("¿Una palabra que no conocés? Las ", termino("subrayadas con puntos", "subrayado"), " se pueden tocar: te decimos qué es, para qué sirve y de dónde sale.");
+$("#lblOrden").replaceChildren(termino("Ordenar por", "orden")); $(".resultado").append(" ", duda("conversor"));
+const pintarReloj = () => $("#reloj").replaceChildren("Buenos Aires ", crear("strong", "", hora(new Date()))); pintarReloj(); setInterval(pintarReloj, 1000);
+const pintarTema = () => { const b = $("#tema"); b.title = document.documentElement.dataset.tema === "oscuro" ? "Pasar a modo claro" : "Pasar a modo oscuro"; $("meta[name=theme-color]").content = getComputedStyle(document.documentElement).getPropertyValue("--campo").trim(); b.setAttribute("aria-label", b.title); }; pintarTema();
+$("#tema").onclick = () => { const v = document.documentElement.dataset.tema === "oscuro" ? "claro" : "oscuro"; mover.abrirDesde($("#tema"), () => { document.documentElement.dataset.tema = v; guardar("tema", v); pintarTema(); }); };
+setInterval(() => { pintarCabeceras(); if (orden === "pct") ordenar(); }, 3000);
+let ultimo = Date.now();
+if (EN_CELULAR) $("#corte").textContent = SIN_HUD + ". Los precios de la pantalla están congelados.";
+const vigia = setInterval(() => document.body.classList.toggle("sin-servidor", Date.now() - ultimo > 8000), 1000);
+const ev = new EventSource("/eventos"); let faltaPrimera = true; mover.carga(1); // la rueda del logo gira hasta que llegan los primeros precios
+ev.addEventListener("inicio", e => { recibirColumnas(JSON.parse(e.data)); });
+ev.addEventListener("datos", e => {
+  const d = JSON.parse(e.data), primera = !Object.keys(datos).length;
+  d.filas.forEach(pintarFila); if (faltaPrimera && Object.keys(datos).length) { faltaPrimera = false; mover.carga(-1); }
+  if (d.dolares) { dolares = d.dolares; pintarDolares(); }
+  if (primera) { pintarCabeceras(); ordenar(); }
+});
+let versionHud = null; // si Noobinal se actualizó mientras el celular tenía la pantalla abierta, se vuelve a cargar con lo nuevo
+ev.addEventListener("version", e => { if (versionHud && versionHud !== e.data && EN_CELULAR) location.reload(); versionHud = e.data; });
+if (EN_CELULAR) ev.onerror = () => { if (ev.readyState === 2) setTimeout(() => location.reload(), 3000); }; // la computadora rechazó el pase o respondió mal
+else addEventListener("pagehide", () => navigator.sendBeacon("/api/cerrar", new Blob(["{}"], {type: "application/json"}))); // la app se apaga cuando no queda ninguna ventana
+navigator.serviceWorker?.register("/sw.js").catch(() => {});
+ev.addEventListener("fuentes", e => { ultimo = Date.now(); pintarFuentes(JSON.parse(e.data)); });
+</script>
+<script src="/excel.js"></script>
+<script src="/broker.js"></script>
+<script src="/portafolio.js"></script>
+<script src="/analisis.js"></script>
+<script src="/tasa.js"></script>
+<script src="/economia.js"></script>
+<script src="/bonos.js"></script>
+<script src="/seguidas.js"></script>
+<script src="/noticias.js"></script>
+<script src="/agenda.js"></script>
+<script src="/mapa.js"></script>
+<script src="/movidas.js"></script>
+<script src="/ratios.js"></script>
+<script src="/filtros.js"></script>
+<script src="/comparar.js"></script>
+<script src="/avisos.js"></script>
+<script src="/alertas.js"></script>
+<script src="/watch.js"></script>
+<script src="/derivados.js"></script>
+<script src="/grafico.js"></script>
+<script src="/fuerza.js"></script>
+<script src="/clima.js"></script>
+<script src="/grandes.js"></script>
+<script src="/cortos.js"></script>
+<script src="/tendencia.js"></script>
+<script src="/dividendos.js"></script>
+<script src="/invertido.js"></script>
+<script src="/interior.js"></script>
+<script src="/monedas.js"></script>
+<script src="/salidas.js"></script>
+<script src="/celular.js"></script>
+<script src="/bono.js"></script>
+<script src="/fci.js"></script>
+<script src="/ficha.js"></script>
+<script src="/buscador.js"></script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+/* Análisis de la cartera y precio justo del CEDEAR (en la ficha). */
+#analisis .que-es-analisis{margin-top:14px;font-size:17px;color:var(--medio);max-width:78ch}
+#analisis .que-es-analisis strong{color:var(--texto);font-weight:650}
+#analisis .faltan{margin-top:6px}
+#analisis .dos{margin-top:28px}#analisis .mitades{margin-top:40px}
+#analisis .comparacion>p:not(.aviso){max-width:72ch}
+#analisis .comparacion strong{font-weight:650}
+#analisis .comparacion h3{font-size:17px;font-weight:600;margin-bottom:8px}
+#analisis .comparacion .aviso{margin:12px 0 0;max-width:78ch}
+#analisis>.aviso{margin-top:32px;max-width:92ch}
+#analisis td{vertical-align:top}#analisis td small{display:block;font-size:13px;color:var(--medio)}
+#analisis .pares :is(th,td):last-child{padding-right:5px}
+#analisis .pares td:nth-child(2){text-align:left;padding-left:16px}#analisis .pares th:nth-child(2){text-align:left;padding-left:16px}
+#analisis .comparacion>.enlace{margin-top:4px}
+.reparto{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.reparto li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 16px}
+.reparto b{font-weight:600}
+.reparto .riel{grid-column:1/-1;height:10px;background:var(--suave);border-radius:3px;overflow:hidden}
+.reparto .riel i{display:block;height:100%;background:var(--serie1);border-radius:0 3px 3px 0}
+.reparto small{grid-column:1/-1;font-size:13px;color:var(--medio)}
+.cuenta-cedear{margin-top:10px;border-collapse:collapse;width:100%;max-width:560px}
+.cuenta-cedear :is(th,td){padding:6px 0;font-weight:400;text-align:left;border-bottom:1px solid var(--linea)}
+.cuenta-cedear th{white-space:normal}
+.cuenta-cedear td{text-align:right;padding-left:20px;white-space:nowrap}
+.cuenta-cedear tr:last-child :is(th,td){font-weight:650;border-bottom:0}
+.precio-justo strong{font-weight:650}
+.precio-justo{max-width:72ch}

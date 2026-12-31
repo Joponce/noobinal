@@ -1,0 +1,28 @@
+/* Mapa de calor: el color va del fondo al verde o al rojo; con cualquier fuerza, el texto se lee (4,8 a 1 o más). */
+.titulo-mapa{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 20px}
+#mapa .estado-noticias{margin-top:8px}
+.titulo-mapa .pais{font-size:17px;color:var(--medio)}
+.guia-mapa{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 40px;margin:18px 0 12px;color:var(--medio)}
+.guia-mapa p{max-width:78ch}
+.escala-mapa{display:flex;gap:1px;font-size:13px;color:var(--texto);white-space:nowrap}
+.escala-mapa span{padding:3px 9px}
+.medidas-mapa{display:grid;gap:10px;justify-items:end;color:var(--texto)}
+.lienzo-mapa{position:relative;isolation:isolate}
+.sector-mapa,.caja-mapa{position:absolute;overflow:hidden}
+:is(.caja-mapa,.escala-mapa span){--color:var(--borde);background:color-mix(in srgb,var(--color) calc(14% + 41%*var(--fuerza,0)),var(--fondo))}
+:is(.caja-mapa,.escala-mapa span).sube{--color:var(--sube)} :is(.caja-mapa,.escala-mapa span).baja{--color:var(--baja)}
+.caja-mapa{display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--texto);text-decoration:none;text-align:center;line-height:1.25;transition:background-color .2s ease}
+.caja-mapa.sin-operar{background:var(--suave);color:var(--medio)}
+.nombre-caja{font-weight:600;white-space:nowrap}
+.pct-caja{white-space:nowrap}
+.caja-mapa:hover{box-shadow:inset 0 0 0 2px var(--texto)}
+.caja-mapa:focus-visible{outline:3px solid var(--accion);outline-offset:-3px}
+.cab-sector{display:flex;align-items:baseline;gap:8px;width:100%;height:26px;padding:3px 2px 0;background:none;border:0;text-align:left;font-size:14px;color:var(--texto);white-space:nowrap}
+.cab-sector span{overflow:hidden;text-overflow:ellipsis;font-weight:600}
+button.cab-sector:hover span{text-decoration:underline;color:var(--accion)}
+.cab-sector:focus-visible{outline-offset:-2px}
+.cab-sector b{font-weight:400;color:var(--medio)} .cab-sector b.sube{color:var(--sube)} .cab-sector b.baja{color:var(--baja)}
+#mapa .globo{z-index:3;visibility:hidden}
+#mapa .globo b{font-size:15px}
+#mapa>.enlace{margin-bottom:8px}
+@media (max-width:760px){.medidas-mapa{width:100%;justify-items:stretch}.medidas-mapa .grupo button{flex:1;padding:0 4px;font-size:13px}.escala-mapa{width:100%;gap:0}.escala-mapa span{flex:1 1 auto;padding:3px 2px;text-align:center}}

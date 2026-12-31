@@ -1,0 +1,24 @@
+/* Fichas de bonos y de fondos comunes argentinos, y el panel del buscador. */
+.bono .dos{margin-top:28px}.bono .dos>div{min-width:0}
+.bono h3{font-size:17px;font-weight:600;margin-bottom:8px}.bono .barraop h3{margin-bottom:0}
+.bono section+section,.bono .lienzo+section,.bono .condiciones{margin-top:36px}
+.bono section>p{line-height:1.5;max-width:66ch}.bono section>.chico{margin-top:8px}.bono .comparacion .aviso{margin-top:12px;max-width:72ch}
+.bono .sube{color:var(--sube)}.bono .baja{color:var(--baja)}
+.bono tbody a{color:var(--accion);font-weight:600}
+.bono tbody th{white-space:normal}.en-que-moneda .tabla :is(th,td):last-child{padding-right:5px}.en-que-moneda :is(td,th):nth-child(2){text-align:left;white-space:normal;padding-left:18px}
+.bono>.aviso{margin-top:32px;max-width:92ch;line-height:1.5}
+.datos.una{grid-template-columns:minmax(0,1fr)}.datos.una dt{flex:none}.datos.una dd{white-space:normal;overflow-wrap:anywhere}
+.campo-monto{display:flex;align-items:center;gap:8px;margin:4px 0 14px}.campo-monto span{margin-left:4px;color:var(--medio)}.campo-monto input{width:150px;font-weight:600}
+.suma-pagos{margin-bottom:12px}
+.lo-que-paga .enlace{margin-top:10px}
+.condiciones summary{cursor:pointer;color:var(--accion)}.condiciones h4{font-size:14px;font-weight:600;margin-top:12px}.condiciones p{font-size:14px;line-height:1.55;color:var(--medio);max-width:70ch}
+.panel-busca{left:auto;width:min(560px,94vw);padding:10px;overflow:visible;max-height:none}
+.panel-busca #hallazgos{list-style:none;padding:0;margin-top:8px;max-height:min(62vh,520px);overflow-y:auto}
+#tipos-busca{display:flex}#tipos-busca button{flex:1 1 auto;padding-inline:8px;font-size:14px}
+.sugerencias .grupo-busca,.sugerencias .grupo-busca:hover{color:var(--texto);font-weight:600;padding-top:12px}
+.mas-busca{color:var(--accion)}
+#pais-bonos .caja-tabla :is(th,td):last-child{padding-right:5px}
+#pais-bonos th a.a-la-ficha{color:inherit;text-decoration:none}#pais-bonos th a.a-la-ficha:hover{color:var(--accion);text-decoration:underline}
+@media (max-width:1240px){.panel-busca{left:0;width:100%}}
+@media (max-width:560px){.panel-busca #hallazgos{max-height:50vh}#tipos-busca{flex-wrap:wrap}#tipos-busca button{font-size:13px;padding-inline:6px}.panel-busca li{grid-template-columns:minmax(0,1fr);gap:1px}.panel-busca li span:first-child{white-space:normal}}
+#ficha .bono .lienzo+.aviso{margin:8px 0 26px;max-width:72ch}

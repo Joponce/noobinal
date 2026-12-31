@@ -1,0 +1,46 @@
+/* Clima del mercado, Directivos y fondos, la solapa Tendencia y los avisos de la watch list. */
+:is(#clima,#grandes) .mitades{margin-top:32px} :is(#clima,#grandes) .mitades+.mitades,#clima .sectores,#grandes .bloque-grandes+.bloque-grandes{margin-top:48px}
+:is(#clima,#grandes,.tendencia) .comparacion h3{font-size:19px;font-weight:600;margin-bottom:8px}
+:is(#clima,#grandes,.tendencia) .comparacion>p:not(.aviso){max-width:72ch}
+:is(#clima,#grandes,.tendencia) .comparacion .aviso{margin:12px 0 0;max-width:78ch}
+:is(#clima,#grandes)>.aviso,.tendencia>.aviso{margin-top:36px;max-width:92ch}
+:is(#clima,#grandes) strong{font-weight:650}
+:is(#clima,#grandes) .falla{color:var(--baja);font-weight:600}
+.lienzo .marcada{stroke:var(--bajo)}
+.tendencia>.mitades{margin-top:40px}
+.suben-bajan{display:flex;gap:2px;height:12px;margin:6px 0 8px;max-width:560px} .suben-bajan i{background:var(--sube);border-radius:3px 0 0 3px;flex-basis:0} .suben-bajan i+i{background:var(--baja);border-radius:0 3px 3px 0}
+.cuenta-rueda{display:flex;justify-content:space-between;gap:20px;max-width:560px} .cuenta-rueda b{font-weight:650} .cuenta-rueda .sube{color:var(--sube)} .cuenta-rueda .baja{color:var(--baja)}
+#clima .barraop{margin-bottom:6px}
+#clima .sectores .tabla{margin-top:12px}
+.sectores-clima :is(th,td){padding:9px 0 9px 20px;text-align:left;vertical-align:middle;white-space:nowrap} .sectores-clima :is(th,td):first-child{padding-left:0} .sectores-clima .n{text-align:right} .sectores-clima tbody th{font-weight:500}
+.sectores-clima .contra{width:38%} .contra{white-space:nowrap} .contra b{display:inline-block;width:104px;font-weight:600;text-align:right}
+.via-sector{display:inline-block;position:relative;width:calc(100% - 116px);height:12px;vertical-align:-1px;margin-right:8px} .via-sector::before{content:"";position:absolute;left:50%;top:-5px;bottom:-5px;width:1px;background:var(--bajo)}
+.via-sector i{position:absolute;top:0;height:100%} .via-sector .mas{background:var(--serie1);border-radius:0 3px 3px 0} .via-sector .menos{background:var(--serie2);border-radius:3px 0 0 3px}
+.sectores-clima .grandes-sector{white-space:normal;color:var(--medio);font-size:14px} .sectores-clima :is(th,td):last-child{padding-left:32px} .grandes-sector a{color:var(--medio)} .grandes-sector a:hover{color:var(--accion)}
+#clima .fuerza{margin-top:52px} #clima .fuerza .titulo-mapa{margin-bottom:8px} #clima .fuerza .titulo-mapa h3{margin-bottom:0}
+.cuerpo-fuerza{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:24px 48px;margin-top:14px;align-items:start} .cuerpo-fuerza[hidden]{display:none}
+.fuerza .lienzo svg{touch-action:pan-y} .fuerza .lienzo .cuadrante{font-size:13px;font-weight:600;fill:var(--medio)} .fuerza .lienzo .nombre-bola{font-size:13px;font-weight:600;fill:var(--texto);paint-order:stroke;stroke:var(--fondo);stroke-width:3px;stroke-linejoin:round}
+.bola{stroke:var(--fondo);stroke-width:2;fill-opacity:.85} .bola.mas{fill:var(--serie1)} .bola.menos{fill:var(--serie2)} .bola.elegida{fill-opacity:1;stroke:var(--texto)} .bola.apagada{fill-opacity:.3} .nombre-bola.apagada{opacity:.45}
+.cola{fill:none;stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round;opacity:.4} .cola.mas{stroke:var(--serie1)} .cola.menos{stroke:var(--serie2)} .cola.elegida{opacity:1;stroke-width:2}
+.fuerza .globo div:last-child{margin-top:3px;color:var(--accion)}
+.tiempo-fuerza{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;margin-top:10px} .tiempo-fuerza .enlace{min-width:158px;text-align:left;min-height:36px} .tiempo-fuerza input{flex:1 1 180px;width:auto;height:28px;padding:0;border:0;background:none;accent-color:var(--accion)} .tiempo-fuerza span{min-width:208px;font-size:14px;color:var(--medio)}
+.listas-fuerza{display:grid;gap:16px} .listas-fuerza>div{border-top:1px solid var(--linea);padding-top:10px} .listas-fuerza h4{font-size:16px;font-weight:600} .listas-fuerza h4 span{font-weight:400;color:var(--medio)} .listas-fuerza small{display:block;font-size:13px;color:var(--medio)} .listas-fuerza p{margin-top:4px}
+.listas-fuerza :is(a,button:not(.enlace)){background:none;border:0;padding:0;font:inherit;color:var(--accion);text-align:left} .listas-fuerza button:not(.enlace):hover{text-decoration:underline}
+#grandes .bloque-grandes{margin-top:32px} #grandes .progreso{color:var(--medio)}
+.tabla-directivos{width:100%} .tabla-directivos :is(th,td){padding:12px 0 12px 24px;text-align:left;vertical-align:top;white-space:normal} .tabla-directivos :is(th,td):first-child{padding-left:0} .tabla-directivos .n{text-align:right;white-space:nowrap} .tabla-directivos tbody th{font-weight:600;min-width:150px}
+.compra-d{max-width:84ch} .compra-d+.compra-d{margin-top:4px} .compra-d strong{font-weight:600!important} .quien-compro .enlace{margin-top:4px}
+#grandes .titulo-mapa h3{margin-bottom:0} .un-fondo{margin-top:10px} .un-fondo>p{max-width:78ch} .un-fondo .fecha-fondo{margin-top:6px} .un-fondo h4{font-size:17px;font-weight:600;margin-bottom:12px}
+.cambios-fondo{list-style:none;margin:0;padding:0} .cambios-fondo+h4{margin-top:24px} .cambios-fondo li{display:flex;justify-content:space-between;gap:16px;padding:7px 0;border-bottom:1px solid var(--linea)} .cambios-fondo small{display:block;font-size:13px;color:var(--medio)} .cambios-fondo small.sim{display:inline} .un-fondo .reparto small{grid-column:auto} .cambios-fondo b{font-weight:600;white-space:nowrap}
+.avisos-w:not(:empty){margin-top:22px} .avisos-w h3{font-size:19px;font-weight:600;margin-bottom:6px} .avisos-w>p{max-width:78ch} .avisos-w:not(:empty)+.barra-watch{margin-top:30px}
+.lista-avisos{list-style:none;margin:0;padding:0;columns:2 420px;column-gap:56px} .lista-avisos>li{display:grid;grid-template-columns:minmax(120px,190px) minmax(0,1fr);gap:16px;padding:8px 0;border-bottom:1px solid var(--linea);break-inside:avoid} .lista-avisos>li>a{font-weight:600;align-self:start} .lista-avisos ul{list-style:none;margin:0;padding:0}
+header nav a:has(.punto-aviso){position:relative} .punto-aviso::before{content:"";position:absolute;top:7px;right:5px;width:7px;height:7px;border-radius:50%;background:var(--accion)}
+@media (max-width:860px){.partes{flex-wrap:wrap;gap:0 22px} .partes a{white-space:nowrap}}
+@media (max-width:1100px){.cuerpo-fuerza{grid-template-columns:minmax(0,1fr)} .listas-fuerza{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 28px}}
+@media (max-width:760px){
+  .listas-fuerza{grid-template-columns:minmax(0,1fr)} .listas-fuerza p{line-height:1.9} .tiempo-fuerza .enlace{min-height:44px} .tiempo-fuerza input{height:44px;flex-basis:100%;order:3}
+  .sectores-clima thead,.tabla-directivos thead{display:none} .sectores-clima,.tabla-directivos,.sectores-clima tbody,.tabla-directivos tbody{display:block}
+  .sectores-clima tr{display:grid;grid-template-columns:1fr auto;gap:2px 14px;padding:12px 0;border-bottom:1px solid var(--linea)} .sectores-clima :is(th,td){display:block;padding:0!important;border:0;width:auto!important;text-align:left}
+  .sectores-clima :is(.contra,.grandes-sector){grid-column:1/-1} .sectores-clima th{grid-column:1/-1} .sectores-clima .n{color:var(--medio)} .sectores-clima .n::before{content:attr(data-t) " "}
+  .tabla-directivos tr{display:grid;grid-template-columns:1fr auto;gap:4px 14px;padding:14px 0;border-bottom:1px solid var(--linea)} .tabla-directivos :is(th,td){display:block;padding:0!important;border:0} .tabla-directivos .quien-compro{grid-column:1/-1} .tabla-directivos td:last-child{display:none}
+  .lista-avisos{columns:1} .lista-avisos>li{grid-template-columns:minmax(0,1fr);gap:2px}
+}

@@ -1,0 +1,17 @@
+{
+ "leeme": "Lo usa fondos.py. El número es el que la SEC le da a cada uno (CIK). La descripción va corta y con hechos que no cambian seguido. «etf» tiene el CUSIP de los fondos cotizados más comunes, comparados con el precio de Yahoo al 30/9/2026: sus nombres en el formulario no alcanzan para reconocerlos. Pershing Square no está: desde junio de 2026 no presenta su propia cartera.",
+ "etf": {"78462F103": "SPY", "464287200": "IVV", "922908363": "VOO", "464286400": "EWZ", "464286772": "EWY", "46434G103": "IEMG", "78463V107": "GLD"},
+ "fondos": [
+  {"id": 1067983, "nombre": "Berkshire Hathaway", "que": "La empresa que armó Warren Buffett. Compra pocas acciones y suele quedárselas muchos años."},
+  {"id": 1350694, "nombre": "Bridgewater", "que": "Fundado por Ray Dalio, es uno de los fondos más grandes del mundo. Reparte entre cientos de acciones según cómo ve la economía."},
+  {"id": 1536411, "nombre": "Duquesne", "que": "La oficina que maneja la plata de la familia de Stanley Druckenmiller. Cambia de posiciones seguido."},
+  {"id": 1656456, "nombre": "Appaloosa", "que": "El fondo de David Tepper. Tiene pocas posiciones, y grandes."},
+  {"id": 1040273, "nombre": "Third Point", "que": "El fondo de Daniel Loeb. A veces compra una parte de una empresa para pedirle cambios."},
+  {"id": 1061768, "nombre": "Baupost", "que": "El fondo de Seth Klarman. Busca empresas que cree que valen más de lo que cuestan."},
+  {"id": 1029160, "nombre": "Soros", "que": "La firma que maneja la plata de George Soros y su fundación."},
+  {"id": 1167483, "nombre": "Tiger Global", "que": "Fundado por Chase Coleman. Se concentra en empresas de tecnología."},
+  {"id": 1135730, "nombre": "Coatue", "que": "Fundado por Philippe Laffont. También se concentra en tecnología."},
+  {"id": 1709323, "nombre": "Himalaya Capital", "que": "El fondo de Li Lu. Tiene menos de diez posiciones y las mantiene por años."},
+  {"id": 1697748, "nombre": "ARK", "que": "La firma de Cathie Wood. Compra empresas de tecnologías nuevas, a través de fondos que cotizan en bolsa."}
+ ]
+}

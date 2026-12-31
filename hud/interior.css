@@ -1,0 +1,14 @@
+/* Fondos por dentro: la solapa «Por dentro» de la ficha de un fondo. */
+.interior h3{font-size:17px;font-weight:600;margin-bottom:8px}
+.interior section+section{margin-top:32px}
+.interior section>p{line-height:1.5;max-width:62ch}.interior section>.chico{margin-top:8px}.interior section>.aviso{margin-top:12px}
+.interior tbody a{color:inherit;font-weight:600;text-decoration:none}.interior tbody a:hover{color:var(--accion);text-decoration:underline}
+.interior tbody th{white-space:normal}
+.peso-f{display:block;height:6px;border-radius:3px;background:var(--elegido);overflow:hidden}.peso-f i{display:block;height:100%;border-radius:3px;background:var(--serie1)}
+.con-peso{display:inline-grid;grid-template-columns:minmax(60px,140px) 5ch;gap:12px;align-items:center}
+.barras-f{list-style:none;padding:0;display:grid;gap:10px;max-width:520px}
+.barras-f li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px}.barras-f b{font-weight:600}.barras-f .peso-f{grid-column:1/-1}
+.interior .sube{color:var(--sube)}.interior .baja{color:var(--baja)}
+.frase-dividendo~.interior{margin-top:28px}
+.interior~.aviso{margin-top:28px;max-width:92ch}
+@media (max-width:560px){.con-peso{grid-template-columns:5ch}.con-peso .peso-f{display:none}}

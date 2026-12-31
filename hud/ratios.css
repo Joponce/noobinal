@@ -1,0 +1,15 @@
+/* Ratios: la tabla de la ficha y las piezas que también usa Comparar. */
+.hoja-ratios{margin-top:20px}
+.grupo-t small{display:block;margin-top:2px;color:var(--medio);font-size:13px;font-weight:400;white-space:normal}
+.sin-numero{color:var(--bajo);font-size:13px}
+.sin-numero[title]{cursor:help}
+.hoja-ratios :is(td,thead th).hoy{font-weight:600;color:var(--texto)}
+.hoja-ratios td.hoy.sin-numero{font-weight:400;color:var(--bajo)}
+.hoja-ratios .su-sector{color:var(--medio)}
+@media (max-width:560px){
+  .hoja-ratios :is(th,td){padding-left:10px;font-size:14px}
+  .hoja-ratios .ratio th{white-space:normal;min-width:104px}
+  .hoja-ratios :is(th,td):first-child{position:sticky;left:0;background:var(--fondo);padding-left:0;z-index:1}
+  .hoja-ratios .grupo-t th{position:static}
+  .hoja-ratios .grupo-t th>*{position:sticky;left:0;width:fit-content;max-width:calc(100vw - 2*var(--margen))}
+}

@@ -1,0 +1,9 @@
+{"mostrar": ["^GSPC", "^IXIC", "^DJI", "^MERV", "^BVSP", "^STOXX50E", "^N225", "^HSI"],
+ "todos": [["^GSPC", "S&P 500"], ["^IXIC", "Nasdaq"], ["^NDX", "Nasdaq 100"], ["^DJI", "Dow Jones"], ["^RUT", "Russell 2000"],
+  ["^SOX", "Semiconductores (SOX)"], ["^VIX", "VIX (volatilidad)"], ["^MERV", "Merval"], ["^BVSP", "Bovespa"], ["^MXX", "IPC de México"],
+  ["^GSPTSE", "TSX de Canadá"], ["^STOXX50E", "Euro Stoxx 50"], ["^STOXX", "Stoxx Europe 600"], ["^GDAXI", "DAX de Alemania"],
+  ["^FCHI", "CAC 40 de Francia"], ["^IBEX", "IBEX 35 de España"], ["FTSEMIB.MI", "FTSE MIB de Italia"], ["^FTSE", "FTSE 100 de Londres"],
+  ["^AEX", "AEX de Países Bajos"], ["^BFX", "BEL 20 de Bélgica"], ["^SSMI", "SMI de Suiza"], ["^OMXS30", "OMX 30 de Estocolmo"],
+  ["^OMXC25", "OMX 25 de Copenhague"], ["^N225", "Nikkei 225"], ["^HSI", "Hang Seng"], ["000001.SS", "Shanghái Compuesto"],
+  ["000300.SS", "CSI 300 de China"], ["^KS11", "KOSPI de Corea"], ["^TWII", "Taiex de Taiwán"], ["^BSESN", "Sensex de India"],
+  ["^NSEI", "Nifty 50 de India"], ["^AXJO", "ASX 200 de Australia"]]}

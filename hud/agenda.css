@@ -1,0 +1,94 @@
+/* Agenda: el calendario manda; el detalle del día va a la derecha. Incluye la estrella de la watch list, común a todas. */
+.cab-agenda{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin-bottom:16px}
+#agenda .partes{margin-bottom:20px}
+.cab-agenda h2{font:650 30px/1.2 var(--letra-grande)}
+.mover{display:flex;align-items:center;gap:4px}
+.mover button:not(.enlace){background:none;border:1px solid var(--borde);border-radius:5px;width:36px;height:36px;display:grid;place-items:center}
+.mover button:not(.enlace):hover:enabled{background:var(--suave);border-color:var(--bajo)}
+.mover button:disabled{opacity:.4;cursor:default}
+.mover svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.mover .enlace{padding:8px}
+.elegir-quien{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin-left:auto}
+.cuerpo-agenda{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:36px;align-items:start}
+
+.calendario{width:100%;border-collapse:collapse;table-layout:fixed}
+.calendario th{font-weight:400;font-size:13px;color:var(--medio);text-align:left;padding:0 8px 6px}
+.calendario :is(th,td):nth-child(n+6){width:9%}
+.calendario td{border:1px solid var(--linea);height:124px;padding:0;vertical-align:top}
+.calendario .fuera{border-color:transparent}
+.dia{position:relative;display:flex;flex-direction:column;align-items:stretch;gap:3px;width:100%;height:100%;min-height:124px;padding:6px 7px 8px;background:none;border:0;text-align:left;font-size:13px;line-height:18px}
+.dia:hover{background:var(--suave)}
+.dia[aria-pressed=true]{background:var(--elegido)}
+.dia:focus-visible{outline-offset:-2px}
+.numero{align-self:flex-start;min-width:24px;height:24px;line-height:24px;margin:0 0 1px -3px;text-align:center;font-size:14px;color:var(--medio);border-radius:4px}
+.hoy .numero{background:var(--accion);color:var(--sobre-accion);font-weight:600}
+.dia>:is(.marca,.empresa){overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.marca{padding:1px 6px;border-radius:4px;border:1px solid transparent}
+.marca.fed-decision{background:var(--accion);color:var(--sobre-accion);font-weight:600}
+.marca:is(.fed-actas,.fed-estrategia){border-color:var(--accion);color:var(--accion)}
+.marca.dato{background:var(--elegido);color:var(--texto)}
+.dia[aria-pressed=true] .marca.dato{background:var(--fondo)}
+span.empresa{display:flex;align-items:center;gap:6px}
+.empresa>span{overflow:hidden;text-overflow:ellipsis}
+.empresa.mia{font-weight:600}
+.pasado .empresa:not(.mia){color:var(--medio)}
+.punto{flex:none;width:7px;height:7px;border-radius:50%;border:1.5px solid var(--bajo)}
+.punto.firme{background:var(--accion);border-color:var(--accion)}
+.otras{color:var(--medio)} .cuenta{display:none}
+.claves-agenda{display:flex;flex-wrap:wrap;gap:4px 22px;margin-top:12px;font-size:13px;color:var(--medio)}
+.claves-agenda span{display:inline-flex;align-items:center;gap:7px}
+.claves-chicas{display:none}
+.claves-agenda strong{font-weight:600;color:var(--texto)}
+#agenda .nota-noticias{margin-top:12px}
+.aviso-agenda{margin:-4px 0 14px;font-weight:600}
+
+.detalle-agenda{position:sticky;top:calc(var(--alto-barra) + 16px);max-height:calc(100vh - var(--alto-barra) - 32px);overflow-y:auto;scrollbar-width:thin;scroll-margin-top:16px;padding:2px 8px 8px 2px}
+.cab-detalle{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin-bottom:10px}
+.cab-detalle h3{font:650 20px/1.25 var(--letra-grande)}
+.cab-detalle span{color:var(--medio)}
+.cab-detalle .enlace{flex-basis:100%;text-align:left}
+.suceso{padding:12px 14px;border-radius:6px;background:var(--suave);margin-bottom:10px}
+.suceso.fuerte{background:var(--elegido)}
+.suceso h4{font-size:15px;font-weight:600;line-height:1.35}
+.suceso p{color:var(--medio);font-size:14px;margin-top:3px}
+.suceso a{display:inline-block;font-size:14px;margin-top:6px}
+.cab-grupo{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:14px;font-weight:600;color:var(--medio);padding:16px 0 6px;border-bottom:1px solid var(--linea)}
+.cab-grupo small{font-size:13px;font-weight:400;text-align:right}
+.presentan{list-style:none;padding:0}
+.presentan li{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--linea)}
+.presentan small{display:block;font-size:13px;color:var(--medio)}
+.quien-presenta a{color:inherit;text-decoration:none;font-weight:600}
+.quien-presenta a:hover{color:var(--accion);text-decoration:underline}
+.ganancia{text-align:right}
+.proximo{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--linea);padding:11px 8px;margin-inline:-6px 0}
+.proximo:hover{background:var(--suave)}
+.proximo:focus-visible{outline-offset:-2px}
+.cuando{color:var(--medio)} .proximo small{color:var(--medio);font-size:13px;line-height:21px}
+.que{grid-column:1/-1;display:grid;gap:1px} .que strong{font-weight:600}
+.nada{color:var(--medio);font-size:14px;padding:12px 0}
+
+/* ---------- estrella de la watch list ---------- */
+.seguir{display:inline-flex;align-items:center;gap:6px}
+.seguir:not(.enlace){background:none;border:0;border-radius:4px;width:28px;height:28px;justify-content:center;color:var(--bajo)}
+.seguir:not(.enlace):hover:enabled{background:var(--elegido);color:var(--accion)}
+.seguir svg{width:16px;height:16px;fill:transparent;transition:fill .16s ease;stroke:currentColor;stroke-width:1.3;stroke-linejoin:round}
+.seguir[aria-pressed=true]{color:var(--accion)} .seguir[aria-pressed=true] svg{fill:currentColor}
+.seguir:disabled{cursor:default} .seguir.enlace:disabled:hover{text-decoration:none}
+
+@media (max-width:1500px){.cuerpo-agenda{grid-template-columns:minmax(0,1fr) 340px;gap:26px}}
+@media (max-width:1180px){
+  .cuerpo-agenda{grid-template-columns:minmax(0,1fr)}
+  .detalle-agenda{position:static;max-height:none;overflow:visible;padding-right:2px}
+  .elegir-quien{margin-left:0;flex-basis:100%}
+}
+@media (max-width:760px){
+  /* sin lugar para los nombres: la Fed y los datos quedan como barras, y los balances, como cantidad */
+  .calendario :is(th,td):nth-child(n){width:auto} .calendario th{padding-inline:2px;text-align:center}
+  .calendario td{height:66px} .dia{min-height:66px;align-items:center;padding:4px 3px 5px;gap:3px}
+  .numero{align-self:center;margin:0} span.empresa,.otras{display:none!important}
+  .marca{width:100%;height:6px;min-height:6px;padding:0;font-size:0;border-radius:3px}
+  .marca:is(.fed-actas,.fed-estrategia){border-width:1.5px} .marca.dato{background:var(--borde)}
+  .cuenta{display:block;color:var(--medio)} .claves-agenda{display:none}
+  .claves-chicas{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:12px;font-size:13px;color:var(--medio)} .claves-chicas span{display:inline-flex;align-items:center;gap:7px} .claves-chicas .marca{width:18px}
+  .presentan li{grid-template-columns:40px minmax(0,1fr) auto} .seguir:not(.enlace){width:40px;height:40px} .mover button:not(.enlace){width:42px;height:42px}
+}

@@ -1,0 +1,41 @@
+/* Edición de columnas e índices, y la franja de índices. Los controles comunes están en base.css. */
+.sin-empresas{color:var(--medio);padding:14px 0}
+.editor{padding-top:12px}
+.agregar{position:relative}
+.region .editor ol{display:block;margin-top:8px}
+.editable{display:grid;grid-template-columns:14px minmax(0,1fr) auto;gap:8px;align-items:center;border-bottom:1px solid var(--linea);min-height:38px;cursor:grab}
+.editable::before{content:"";width:8px;height:14px;background:radial-gradient(circle,var(--bajo) 1.2px,transparent 1.5px) 0 0/4px 5px}
+.editable .nombre{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.editable small{color:var(--bajo);font-size:13px;margin-left:8px}
+.editable .botones{display:flex}
+.editable button{background:none;border:0;border-radius:4px;width:30px;height:30px;color:var(--medio);display:grid;place-items:center}
+.editable button:hover{background:var(--elegido);color:var(--texto)}
+.editable button:disabled{opacity:.3;cursor:default;background:none}
+.editable button svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:1.7}
+.editable.moviendo{opacity:.4}
+.cierre{display:flex;align-items:center;gap:14px;padding-top:12px;font-size:13px;color:var(--medio)}
+.cierre .cuenta{margin-left:auto;white-space:nowrap}
+.falla{color:var(--baja);font-size:14px;padding-top:6px}
+.falla:empty{display:none}
+
+#indices{display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px;position:relative;padding:12px var(--margen);border-bottom:1px solid var(--linea)}
+.tira{flex:1;min-width:0;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:20px}
+#aviso-merval{flex:1 0 100%;order:1;max-width:none;margin:0} #aviso-merval strong{color:var(--texto)}
+.celda-indice{display:flex;align-items:flex-start;gap:8px;min-width:0}
+.indice{color:inherit;text-decoration:none;min-width:0;display:block}
+a.indice:hover .quien span{color:var(--texto);text-decoration:underline}
+.indice .quien{display:flex;gap:6px;align-items:baseline;font-size:13px;color:var(--medio)}
+.indice .quien span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.indice small{color:var(--bajo);white-space:nowrap}
+.indice .valor{display:flex;flex-wrap:wrap;gap:0 8px;align-items:baseline;white-space:nowrap}
+.indice strong{font-weight:600}
+.indice .var{font-size:13px}
+.indice.sube .var{color:var(--sube)}.indice.baja .var{color:var(--baja)}
+.indice .var b{display:none} /* el signo y el color ya lo dicen */
+#indices .panel{position:absolute;z-index:8;top:calc(100% + 6px);right:var(--margen);width:min(380px,calc(100% - 2*var(--margen)));background:var(--fondo);border:1px solid var(--linea);border-radius:6px;box-shadow:var(--sombra);padding:6px 16px 16px}
+#indices .panel ol{max-height:320px;overflow-y:auto;scrollbar-width:thin}
+@media (max-width:1180px){
+  #indices{align-items:flex-start}.tira{grid-auto-flow:row;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px 20px}
+  .editable{min-height:46px}.editable button{width:40px;height:40px}
+}
+@media (max-width:560px){#indices{flex-direction:column;flex-wrap:nowrap;gap:6px}#aviso-merval{flex:none;margin-top:6px}.tira{width:100%}}

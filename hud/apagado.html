@@ -1,0 +1,9 @@
+<!DOCTYPE html>
+<html lang="es-AR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Noobinal</title>
+<style>:root{color-scheme:light dark;--fondo:#fff;--texto:#1f1b25;--medio:#5a5463;--accion:#1f1b25;--sobre:#fff;--borde:#b3aebb;--mal:#bb2d27}@media(prefers-color-scheme:dark){:root{--fondo:#1b181f;--texto:#f1eff4;--medio:#bab4c3;--accion:#ffcf4d;--sobre:#1b181f;--borde:#5f5869;--mal:#ff8d84}}*{box-sizing:border-box;margin:0}body{background:var(--fondo);color:var(--texto);font:400 17px/1.55 "Segoe UI",system-ui,sans-serif;max-width:30rem;margin:0 auto;padding:12vh 24px 40px}img{width:64px;height:64px;border-radius:14px}h1{font-size:26px;line-height:1.25;margin:20px 0 10px}p{color:var(--medio);margin-bottom:14px}</style></head>
+<body><h1>Noobinal está apagado</h1>
+<p id="que">Abrilo con su ícono y esta pantalla sigue sola.</p>
+<script>
+if (!["127.0.0.1", "localhost"].includes(location.hostname)) document.getElementById("que").textContent = "No encontramos tu computadora. Fijate que esté prendida, con Noobinal abierto y conectada a internet. Esta pantalla sigue sola cuando la encuentre.";
+setInterval(() => fetch("/manifest.webmanifest", {cache: "no-store"}).then(r => { if (r.ok) location.reload(); }, () => {}), 3000);
+</script></body></html>

@@ -1,0 +1,17 @@
+/* Avisos de precio: la ventana para cargar uno, la lista en Watch list y el cartel que aparece cuando llega. */
+#aviso-precio{position:fixed;inset:0;margin:auto;width:min(420px,calc(100vw - 32px));height:fit-content;max-height:calc(100dvh - 32px);overflow-y:auto;padding:24px;border:1px solid var(--linea);border-radius:8px;background:var(--fondo);color:var(--texto);box-shadow:var(--sombra);transform:scale(.96)}
+#aviso-precio::backdrop{background:#15111a59}
+#aviso-precio,#aviso-precio::backdrop{opacity:0;transition:opacity .16s var(--sale),transform .16s var(--sale),overlay .16s allow-discrete,display .16s allow-discrete}
+#aviso-precio[open]{transform:none}#aviso-precio[open],#aviso-precio[open]::backdrop{opacity:1;transition-duration:.2s}
+#aviso-precio:not([open]),#aviso-precio:not([open])::backdrop{pointer-events:none}
+@starting-style{#aviso-precio[open]{opacity:0;transform:scale(.96)} #aviso-precio[open]::backdrop{opacity:0}}
+#aviso-precio form{display:grid;gap:12px}#aviso-precio h2{font:650 23px/1.25 var(--letra-grande);outline:0}
+#aviso-precio .campo>span{display:block;font-size:14px;color:var(--medio);margin-bottom:5px}
+#aviso-precio .chico{color:var(--medio);font-size:14px}#aviso-precio :is(p:empty){display:none}#aviso-precio .falla{color:var(--baja);font-weight:600;padding:0}
+#aviso-precio .botones{display:flex;gap:20px;align-items:center;margin-top:4px}
+.precios-w{margin-top:28px}.precios-w h3{font-size:17px;font-weight:600;margin-bottom:4px}
+.mis-avisos{list-style:none;padding:0;max-width:760px}.mis-avisos li{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;padding:10px 0;border-bottom:1px solid var(--linea)}
+.mis-avisos a{display:block;color:inherit;font-weight:600;text-decoration:none}.mis-avisos a:hover{color:var(--accion);text-decoration:underline}.mis-avisos span{color:var(--medio);font-size:14px}.mis-avisos .enlace{padding:0}
+#llegaron{position:fixed;z-index:25;right:20px;bottom:20px;width:min(420px,calc(100vw - 32px));max-height:60dvh;overflow-y:auto;display:grid;gap:14px;justify-items:start;padding:18px 20px;border:1px solid var(--borde);border-radius:8px;background:var(--fondo);box-shadow:var(--sombra)}
+#llegaron ul{list-style:none;padding:0;display:grid;gap:10px}#llegaron a{font-weight:600}#llegaron small{display:block;font-size:14px;color:var(--medio)}
+@media (max-width:560px){#llegaron{right:16px;bottom:16px}.mis-avisos .enlace{min-height:44px}}

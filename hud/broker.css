@@ -1,0 +1,67 @@
+/* Cuenta de IOL y ventana de la orden. */
+/* segunda franja de la pizarra: el fondo llega a los bordes sin ensanchar la página */
+.partes{display:flex;gap:28px;flex-basis:100%;margin-top:-24px;background:var(--fondo);border-image:conic-gradient(var(--fondo) 0 0) fill 0//0 100vw}
+.partes a{position:relative;padding:11px 0 12px;color:var(--medio);text-decoration:none}
+.partes a:hover{color:var(--texto)}
+.partes a[aria-current]{color:var(--texto);font-weight:600}
+.partes a[aria-current]::after{content:"";position:absolute;inset:auto 0 0;height:4px;background:var(--marca);transform-origin:0 50%}
+.opciones-cuenta{display:flex;gap:22px;order:3;align-self:flex-start}
+#cuenta .totales{order:2;flex:1 1 auto;align-items:flex-start}
+#cuenta>h2{font:650 20px/1.3 var(--letra-grande);margin-top:36px}
+#cuenta .caja-tabla{margin-top:10px}
+#cuenta :is(th,td){padding:10px 16px 10px 0;text-align:left;vertical-align:top}
+#cuenta .n{text-align:right;padding-left:12px}
+#cuenta .n + td:not(.n,.acciones),#cuenta .n + th:not(.n){padding-left:20px}
+#cuenta td strong{font-weight:600}
+#cuenta td small{display:block;font-size:13px;color:var(--medio)}
+#cuenta td.sube{color:var(--sube)}#cuenta td.baja{color:var(--baja)}
+#cuenta .acciones{text-align:right;padding-right:0}
+#cuenta .vacia{margin:12px 0 0}
+#cuenta .aviso{margin-top:24px;max-width:78ch}
+.chico{font-size:14px;color:var(--medio)}
+
+.ingreso{max-width:430px;margin-top:28px;display:grid;gap:14px;justify-items:start}
+.ingreso h2{font:650 26px/1.2 var(--letra-grande)}
+.campo{display:block;width:100%}.campo>span{display:block;font-size:14px;color:var(--medio);margin-bottom:5px}
+:is(.ingreso,.modo,#orden-iol) .falla{padding:0}:is(.ingreso,.modo,#orden-iol) .falla:empty{display:none}
+
+.modo{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 18px;align-items:center;margin-top:28px;padding:16px 18px;background:var(--suave);border-radius:8px}
+.modo>p{max-width:75ch}.modo p .enlace{padding:0}
+.modo>:is(.chico,.falla,.tope){grid-column:1/-1}
+.tope{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:end}.tope .campo{width:270px}.tope .enlace{min-height:38px}
+
+#orden-iol{margin:auto;width:min(460px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow-y:auto;padding:24px;border:1px solid var(--linea);border-radius:8px;background:var(--fondo);color:var(--texto);box-shadow:var(--sombra)}
+#orden-iol::backdrop{background:#15111a80}
+#orden-iol{position:fixed;inset:0;height:fit-content;transform:scale(.96)}
+#orden-iol,#orden-iol::backdrop{opacity:0;transition:opacity .2s var(--sale),transform .2s var(--sale),overlay .2s allow-discrete,display .2s allow-discrete}
+#orden-iol[open]{transform:none}
+#orden-iol[open],#orden-iol[open]::backdrop{opacity:1;transition-duration:.25s}
+#orden-iol:not([open]),#orden-iol:not([open])::backdrop{pointer-events:none} /* mientras se va ya no se puede confirmar */
+@starting-style{#orden-iol[open]{opacity:0;transform:scale(.96)} #orden-iol[open]::backdrop{opacity:0}}
+#orden-iol,#orden-iol form{gap:14px}
+#orden-iol[open],#orden-iol form{display:grid}
+#orden-iol h2{font:650 23px/1.25 var(--letra-grande);outline:0}
+#orden-iol .cargando{padding:12px 0}
+#orden-iol .grupo{display:flex}#orden-iol .grupo button{flex:1}
+#orden-iol .botones{display:flex;gap:20px;align-items:center;margin-top:4px}
+#orden-iol .chico .enlace{padding:0}
+.lema{padding:9px 12px;border-radius:5px;background:var(--elegido);font-size:14px}
+#orden-iol dl{display:grid;grid-template-columns:auto minmax(0,1fr);row-gap:7px}
+#orden-iol dt{color:var(--medio);padding-right:18px}#orden-iol dd{text-align:right}
+#orden-iol .suma{border-top:1px solid var(--linea);padding-top:9px;margin-top:3px;color:var(--texto);font-weight:650}
+#orden-iol dd.suma{font-size:18px}
+.avisos{padding-left:18px;display:grid;gap:6px;font-size:14px}
+.comprar-vender{display:flex;gap:8px;align-items:center}
+.secundario{background:none;border:1px solid var(--borde);color:var(--texto);border-radius:5px;min-height:38px;padding:0 18px;font-weight:600}
+.secundario:hover{background:var(--elegido)}
+
+@media (max-width:760px){
+  .modo{grid-template-columns:minmax(0,1fr);justify-items:start}
+  #cuenta thead{display:block}#cuenta thead tr{display:flex;flex-wrap:wrap;gap:6px 16px;padding:0 0 12px}#cuenta thead th{padding:0!important;border:0}#cuenta thead th:not(:has(.termino)){display:none} /* quedan solo como explicación */
+  #cuenta tr{display:grid;grid-template-columns:1fr 1fr;gap:4px 14px;padding:14px 0;border-bottom:1px solid var(--linea)}
+  #cuenta td{padding:0!important;border:0;white-space:normal}
+  #cuenta td:not(.acciones){text-align:left}#cuenta td[data-n]:not([data-n=""])::before{content:attr(data-n) " ";color:var(--medio);font-weight:400}
+  #cuenta :is(.empresa,.acciones){grid-column:1/-1;text-align:left;max-width:none}
+  #cuenta .acciones .enlace{margin:0 22px 0 0;min-height:44px;font-size:15px}
+  .opciones-cuenta .enlace{min-height:44px}
+}

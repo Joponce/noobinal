@@ -1,0 +1,39 @@
+{
+ "_": "Futuros de la sección Derivados. f: por cuánto se multiplica el precio de la fuente para mostrarlo en `unidad`. tam: cuántas de esas unidades trae un contrato. raiz, bolsa y meses arman los símbolos de cada vencimiento en Yahoo (CL + F + 27 + .NYM). Tamaños: reglas de cada contrato en CME, ICE y A3.",
+ "grupos": [
+  {"nombre": "Argentina", "a3": true, "filas": [
+   {"s": "DLR", "nombre": "Dólar", "producto": "DLR", "prefijo": "DLR", "moneda": "ARS", "unidad": "por dólar", "tam": 1000, "contrato": "1.000 dólares", "que": "El precio que hoy se acuerda en pesos para el dólar mayorista a fin de cada mes. Es la referencia para saber cuánto espera el mercado que suba el dólar."},
+   {"s": "SOJ.ROS", "nombre": "Soja de Rosario", "producto": "SOJ Dolar MATba", "prefijo": "SOJ.ROS/", "moneda": "USD", "unidad": "por tonelada", "tam": 100, "contrato": "100 toneladas", "que": "La soja que se entrega en los puertos de Rosario. Vale menos que en Chicago, sobre todo por las retenciones."},
+   {"s": "MAI.ROS", "nombre": "Maíz de Rosario", "producto": "MAI Dolar MATba", "prefijo": "MAI.ROS/", "moneda": "USD", "unidad": "por tonelada", "tam": 100, "contrato": "100 toneladas", "que": "El maíz que se entrega en los puertos de Rosario."},
+   {"s": "TRI.ROS", "nombre": "Trigo de Rosario", "producto": "TRI Dolar MATba", "prefijo": "TRI.ROS/", "moneda": "USD", "unidad": "por tonelada", "tam": 100, "contrato": "100 toneladas", "que": "El trigo que se entrega en los puertos de Rosario."}]},
+  {"nombre": "Bolsas", "filas": [
+   {"s": "ES=F", "nombre": "S&P 500", "raiz": "ES", "bolsa": "CME", "meses": "HMUZ", "unidad": "puntos", "tam": 50, "contrato": "50 dólares por cada punto del índice", "que": "Las 500 empresas más grandes de Estados Unidos. Opera casi las 24 horas, así que muestra cómo viene la bolsa antes de que abra."},
+   {"s": "NQ=F", "nombre": "Nasdaq 100", "raiz": "NQ", "bolsa": "CME", "meses": "HMUZ", "unidad": "puntos", "tam": 20, "contrato": "20 dólares por cada punto del índice", "que": "Las 100 empresas más grandes del Nasdaq, casi todas de tecnología. Opera también de noche."},
+   {"s": "YM=F", "nombre": "Dow Jones", "raiz": "YM", "bolsa": "CBT", "meses": "HMUZ", "unidad": "puntos", "tam": 5, "contrato": "5 dólares por cada punto del índice", "que": "Treinta empresas grandes y conocidas de Estados Unidos. Opera también de noche."},
+   {"s": "RTY=F", "nombre": "Russell 2000", "raiz": "RTY", "bolsa": "CME", "meses": "HMUZ", "unidad": "puntos", "tam": 50, "contrato": "50 dólares por cada punto del índice", "que": "Unas 2.000 empresas chicas de Estados Unidos."},
+   {"s": "NKD=F", "nombre": "Nikkei 225, en dólares", "raiz": "NKD", "bolsa": "CME", "meses": "HMUZ", "unidad": "puntos", "tam": 5, "contrato": "5 dólares por cada punto del índice", "que": "Las empresas más conocidas de la bolsa de Tokio."}]},
+  {"nombre": "Energía", "filas": [
+   {"s": "CL=F", "nombre": "Petróleo WTI", "raiz": "CL", "bolsa": "NYM", "meses": "FGHJKMNQUVXZ", "unidad": "por barril", "tam": 1000, "contrato": "1.000 barriles", "que": "El petróleo de referencia en Estados Unidos."},
+   {"s": "BZ=F", "nombre": "Petróleo Brent", "raiz": "BZ", "bolsa": "NYM", "meses": "FGHJKMNQUVXZ", "unidad": "por barril", "tam": 1000, "contrato": "1.000 barriles", "que": "El petróleo de referencia en el resto del mundo. Es el que se usa en la Argentina para Vaca Muerta."},
+   {"s": "NG=F", "nombre": "Gas natural", "raiz": "NG", "bolsa": "NYM", "meses": "FGHJKMNQUVXZ", "unidad": "por millón de BTU", "tam": 10000, "contrato": "10.000 millones de BTU", "que": "El gas de Estados Unidos. Sube con el frío, porque se usa para calefacción, y es de los que más se mueven."},
+   {"s": "RB=F", "nombre": "Nafta", "raiz": "RB", "bolsa": "NYM", "meses": "FGHJKMNQUVXZ", "unidad": "por galón", "tam": 42000, "contrato": "42.000 galones, unos 159.000 litros", "que": "La nafta al por mayor en Estados Unidos."}]},
+  {"nombre": "Metales", "filas": [
+   {"s": "GC=F", "nombre": "Oro", "raiz": "GC", "bolsa": "CMX", "meses": "GJMQVZ", "unidad": "por onza", "tam": 100, "contrato": "100 onzas, unos 3,1 kilos", "que": "Suele buscarse cuando hay miedo o inflación."},
+   {"s": "SI=F", "nombre": "Plata", "raiz": "SI", "bolsa": "CMX", "meses": "HKNUZ", "unidad": "por onza", "tam": 5000, "contrato": "5.000 onzas, unos 156 kilos", "que": "Se usa como inversión y también en la industria. Suele moverse más que el oro."},
+   {"s": "HG=F", "nombre": "Cobre", "raiz": "HG", "bolsa": "CMX", "meses": "HKNUZ", "unidad": "por libra", "tam": 25000, "contrato": "25.000 libras, unas 11 toneladas", "que": "Está en los cables, las casas y los autos: suele subir cuando se espera que la economía crezca."},
+   {"s": "PL=F", "nombre": "Platino", "raiz": "PL", "bolsa": "NYM", "meses": "FJNV", "unidad": "por onza", "tam": 50, "contrato": "50 onzas, unos 1,6 kilos", "que": "Se usa sobre todo en los escapes de los autos y en joyería."}]},
+  {"nombre": "Granos y alimentos", "filas": [
+   {"s": "ZS=F", "nombre": "Soja de Chicago", "raiz": "ZS", "bolsa": "CBT", "meses": "FHKNQUX", "f": 0.367437, "unidad": "por tonelada", "tam": 136.078, "contrato": "5.000 bushels, unas 136 toneladas", "que": "El precio que mira todo el mundo para la soja, el principal producto que exporta la Argentina."},
+   {"s": "ZM=F", "nombre": "Harina de soja", "raiz": "ZM", "bolsa": "CBT", "meses": "FHKNQUVZ", "f": 1.102311, "unidad": "por tonelada", "tam": 90.7185, "contrato": "100 toneladas cortas, unas 91 toneladas", "que": "Alimento para animales. La Argentina es de los mayores exportadores del mundo."},
+   {"s": "ZL=F", "nombre": "Aceite de soja", "raiz": "ZL", "bolsa": "CBT", "meses": "FHKNQUVZ", "f": 22.04623, "unidad": "por tonelada", "tam": 27.2155, "contrato": "60.000 libras, unas 27 toneladas", "que": "Se usa para cocinar y para hacer biodiésel."},
+   {"s": "ZC=F", "nombre": "Maíz de Chicago", "raiz": "ZC", "bolsa": "CBT", "meses": "HKNUZ", "f": 0.393683, "unidad": "por tonelada", "tam": 127.006, "contrato": "5.000 bushels, unas 127 toneladas", "que": "Alimento para animales y materia prima del bioetanol."},
+   {"s": "ZW=F", "nombre": "Trigo de Chicago", "raiz": "ZW", "bolsa": "CBT", "meses": "HKNUZ", "f": 0.367437, "unidad": "por tonelada", "tam": 136.078, "contrato": "5.000 bushels, unas 136 toneladas", "que": "El trigo que marca el precio en el mundo."},
+   {"s": "KC=F", "nombre": "Café", "raiz": "KC", "bolsa": "NYB", "meses": "HKNUZ", "f": 0.01, "unidad": "por libra", "tam": 37500, "contrato": "37.500 libras, unas 17 toneladas", "que": "Café arábica. Depende mucho del clima en Brasil."},
+   {"s": "SB=F", "nombre": "Azúcar", "raiz": "SB", "bolsa": "NYB", "meses": "HKNV", "f": 0.01, "unidad": "por libra", "tam": 112000, "contrato": "112.000 libras, unas 51 toneladas", "dec": 4, "que": "Azúcar sin refinar. Brasil es el mayor productor."}]},
+  {"nombre": "Monedas y cripto", "filas": [
+   {"s": "6E=F", "nombre": "Euro", "raiz": "6E", "bolsa": "CME", "meses": "HMUZ", "unidad": "por euro", "tam": 125000, "contrato": "125.000 euros", "dec": 4, "que": "Cuántos dólares vale un euro."},
+   {"s": "6L=F", "nombre": "Real", "raiz": "6L", "bolsa": "CME", "meses": "FGHJKMNQUVXZ", "unidad": "por real", "tam": 100000, "contrato": "100.000 reales", "dec": 4, "que": "Cuántos dólares vale un real de Brasil, el principal socio comercial de la Argentina."},
+   {"s": "BTC=F", "nombre": "Bitcoin", "raiz": "BTC", "bolsa": "CME", "meses": "FGHJKMNQUVXZ", "unidad": "por bitcoin", "tam": 5, "contrato": "5 bitcoins", "que": "Permite apostar al precio del bitcoin sin tenerlo."},
+   {"s": "ETH=F", "nombre": "Ether", "raiz": "ETH", "bolsa": "CME", "meses": "FGHJKMNQUVXZ", "unidad": "por ether", "tam": 50, "contrato": "50 ethers", "que": "Lo mismo, con la criptomoneda de la red Ethereum."}]}
+ ]
+}

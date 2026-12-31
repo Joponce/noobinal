@@ -1,0 +1,25 @@
+/* Economía por país: la misma disposición que Bonos (bonos.css), países a la izquierda y el elegido a la derecha. */
+:is(#economia,#bonos)>.partes{grid-column:1/-1;margin-bottom:-14px}
+#economia{display:grid;grid-template-columns:320px minmax(0,1fr);gap:44px;align-items:start}
+#economia .un-pais{grid-template-columns:minmax(0,1fr) auto}
+#economia .chico{font-size:13px}
+#economia .nada{color:var(--medio);padding:14px 0}
+#paises-eco{list-style:none;padding:0 6px 0 0;overflow-y:auto;scrollbar-width:thin;min-height:0}
+#pais-eco{min-width:0;max-width:1080px}
+#pais-eco h3{font-size:17px;font-weight:600}
+#pais-eco .ref{max-width:21ch;line-height:1.4}
+#pais-eco section{margin-top:36px}
+#pais-eco section>p{margin:4px 0 14px;max-width:70ch;line-height:1.5}
+#pais-eco section>.chico{margin:8px 0 0}
+.graficos-eco{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px}
+.un-grafico{display:flex;flex-direction:column}
+.un-grafico .lienzo{margin-top:auto}
+.ar-eco .barraop{margin-bottom:8px}
+.anios-eco .estimado{color:var(--medio)}
+.anios-eco th small{display:block;font-size:13px}
+.anios-eco tbody th{font-weight:400;text-align:left;padding-left:0}
+.anios-eco thead th,.anios-eco thead td{vertical-align:top}
+#pais-eco .aviso{margin-top:28px;font-size:13px;max-width:78ch;line-height:1.5}
+@media (max-width:1180px){#economia{grid-template-columns:270px minmax(0,1fr);gap:28px}.graficos-eco{gap:0 32px}}
+@media (max-width:900px){#economia{display:block}:is(#economia,#bonos)>.partes{margin-bottom:22px}}
+@media (max-width:700px){.graficos-eco{grid-template-columns:minmax(0,1fr)}.ar-eco .grupo{overflow-x:auto;scrollbar-width:none}.ar-eco .grupo button{flex:none!important;padding:0 12px!important}#pais-eco .ref{max-width:none;flex:1 1 40%}.anios-eco :is(th,td){font-size:14px;padding-left:12px}}

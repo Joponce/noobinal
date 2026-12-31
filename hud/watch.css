@@ -1,0 +1,29 @@
+/* Watch list: una tabla como la de Portafolio, con una barra que muestra dónde está el precio dentro del año. */
+:is(.cab-watch,.cab-derivados) h2{font:650 30px/1.2 var(--letra-grande)}
+.barra-watch{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 24px;margin-top:16px}
+.barra-watch .agregar{position:relative;flex:0 1 420px;min-width:min(100%,260px)}
+#watchlist .falla{color:var(--baja);font-weight:600;margin-top:12px}
+#watchlist .caja-tabla{margin-top:20px}
+#watchlist :is(th,td){padding:10px 16px 10px 0;text-align:left;vertical-align:top}
+#watchlist .n{text-align:right;padding-left:12px}
+#watchlist .n+:not(.n){padding-left:28px}
+#watchlist td small{display:block;font-size:13px;color:var(--medio)}
+#watchlist td b{display:none}
+#watchlist td.sube{color:var(--sube)}#watchlist td.baja{color:var(--baja)}
+#watchlist .empresa{max-width:320px}
+#watchlist .acciones{text-align:right;padding-right:0}
+.del-anio{width:210px}
+.via-w{height:6px;border-radius:3px;background:var(--elegido);position:relative;margin:8px 0 7px;min-width:130px}
+.via-w i{position:absolute;top:50%;width:12px;height:12px;border-radius:50%;background:var(--accion);border:2px solid var(--fondo);transform:translate(-50%,-50%)}
+.acciones-watch{display:flex;flex-wrap:wrap;gap:2px 22px;margin-top:14px}
+#watchlist .aviso{margin-top:18px;max-width:86ch}
+@media (max-width:760px){
+  #watchlist thead tr{display:flex;flex-wrap:wrap;gap:6px 16px;padding-bottom:12px} #watchlist thead{display:block} #watchlist thead th{padding:0!important;border:0} #watchlist thead th:not(:has(.termino)){display:none}
+  #watchlist tbody tr{display:grid;grid-template-columns:1fr auto;gap:4px 14px;padding:14px 0;border-bottom:1px solid var(--linea)}
+  #watchlist td{display:block;width:auto;padding:0!important;border:0;text-align:left!important;white-space:normal}
+  #watchlist td:nth-child(2){text-align:right!important}
+  #watchlist td:nth-child(3)::before{content:"Hoy ";color:var(--medio)} #watchlist td:nth-child(4){text-align:right!important} #watchlist td:nth-child(4)::before{content:"En un año ";color:var(--medio)}
+  #watchlist .del-anio{grid-column:1/-1} #watchlist .balance-w:not(:empty)::before{content:"Balance ";color:var(--medio)} #watchlist .balance-w :is(span,small){display:inline;margin-right:6px}
+  #watchlist .acciones{text-align:right!important} #watchlist .acciones .enlace{margin:0;min-height:44px}
+  .barra-watch .agregar{flex-basis:100%}
+}
