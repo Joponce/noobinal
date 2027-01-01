@@ -847,6 +847,7 @@ ARCHIVOS |= SUELTOS
 
 class Pagina(BaseHTTPRequestHandler):
     es_celular = False
+    es_app = False  # la app de Android, que tiene el programa adentro: android/app/src/main/python/telefono.py
 
     def log_message(self, *a):
         pass
@@ -878,7 +879,7 @@ class Pagina(BaseHTTPRequestHandler):
             cuerpo = (AQUI / nombre).read_bytes()
             if url.path == "/":
                 if self.es_celular:
-                    cuerpo = cuerpo.replace(b"<html ", b"<html data-celular ", 1)
+                    cuerpo = cuerpo.replace(b"<html ", b"<html data-celular data-app " if self.es_app else b"<html data-celular ", 1)
                 else:
                     ventanas["se_fue"] = 0  # se abrió o se volvió a cargar una ventana
             self.responder(200, tipo, cuerpo)
@@ -902,7 +903,8 @@ class Pagina(BaseHTTPRequestHandler):
         try:
             largo = int(self.headers.get("Content-Length", 0))
             hacer = {"/api/columnas": personalizar, "/api/portafolio": cambiar_cartera, "/api/watch": cambiar_watch, "/api/alertas": cambiar_alertas,
-                     **({} if self.es_celular else {"/api/celular": cambiar_celular, "/api/cerrar": ventana_cerrada, "/api/correo": sec.guardar_correo})}.get(self.path)
+                     **({} if self.es_celular else {"/api/celular": cambiar_celular, "/api/cerrar": ventana_cerrada}),
+                     **({} if self.es_celular and not self.es_app else {"/api/correo": sec.guardar_correo})}.get(self.path)
             if not hacer or not 0 < largo < 20000:
                 raise ValueError("Pedido no válido")
             datos = hacer(json.loads(self.rfile.read(largo))) or datos

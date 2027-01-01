@@ -78,8 +78,8 @@ return ver => { if (ver === abierta) return; abierta = ver; caja.hidden = !ver; 
 // El correo que pide la SEC. Lo usan esta pantalla y la solapa Documentos cuando no hay ninguno cargado.
 function pedirCorreo(listo) {
   const f = crear("form", "correo-sec"), que = crear("p"), falla = crear("p", "falla"), fila = crear("div", "fila-correo"), l = crear("label", "", "Tu correo"), i = crear("input"), b = crear("button", "principal", "Guardar");
-  que.append("Para ver todo lo que se presenta ante la SEC hace falta un ", termino("correo de contacto", "correo-sec"), ". Queda guardado en esta computadora y solo se le manda a la SEC.");
-  if (EN_CELULAR) { que.append(" Se carga desde la computadora."); f.append(que); return f; }
+  que.append("Para ver todo lo que se presenta ante la SEC hace falta un ", termino("correo de contacto", "correo-sec"), ". Queda guardado en " + TU_APARATO + " y solo se le manda a la SEC.");
+  if (EN_CELULAR && !EN_APP) { que.append(" Se carga desde la computadora."); f.append(que); return f; }
   i.type = "email"; i.required = true; i.maxLength = 120; i.autocomplete = "email"; i.id = "correo-sec-" + Math.random().toString(36).slice(2); l.htmlFor = i.id; falla.setAttribute("role", "alert");
   fila.append(l, i, b); f.append(que, fila, falla);
   f.onsubmit = async e => {

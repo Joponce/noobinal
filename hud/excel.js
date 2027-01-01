@@ -94,8 +94,12 @@ const hojas = () => {
 boton.onclick = () => {
   try {
     const l = hojas(); if (!l.length) { dice.textContent = "Todavía no hay ninguna tabla para bajar."; return; }
-    const a = crear("a"), titulo = seccion() ? document.title.replace(" | Noobinal", "") : "Mercados"; a.href = URL.createObjectURL(armar(l)); a.download = `Noobinal, ${titulo.replace(/[<>:"\/\\|?*¿]/g, "").trim()}, ${new Date().toLocaleDateString("en-CA")}.xlsx`;
-    document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 60000); dice.textContent = `Listo: ${l.length === 1 ? "una hoja" : l.length + " hojas"}. Buscalo en tus descargas.`;
+    const libro = armar(l), titulo = seccion() ? document.title.replace(" | Noobinal", "") : "Mercados", archivo = `Noobinal, ${titulo.replace(/[<>:"\/\\|?*¿]/g, "").trim()}, ${new Date().toLocaleDateString("en-CA")}.xlsx`;
+    if (window.NoobinalApp?.guardar) { // en la app de Android no hay descargas: la persona elige dónde guardarlo
+      const r = new FileReader(); r.onload = () => { NoobinalApp.guardar(archivo, r.result.split(",")[1]); dice.textContent = "Elegí dónde guardarlo."; }; r.onerror = () => { dice.textContent = "No se pudo armar el archivo."; };
+      r.readAsDataURL(libro); return;
+    }
+    const a = crear("a"); a.href = URL.createObjectURL(libro); a.download = archivo; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 60000); dice.textContent = `Listo: ${l.length === 1 ? "una hoja" : l.length + " hojas"}. Buscalo en tus descargas.`;
   } catch (e) { console.error(e); dice.textContent = "No se pudo armar el archivo."; }
 };
 return {hojas, armar};

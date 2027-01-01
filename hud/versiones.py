@@ -30,6 +30,7 @@ AVISO = "https://raw.githubusercontent.com/{}/main/version.json"
 PAQUETE = "https://codeload.github.com/{}/zip/refs/heads/main"
 PUERTO = 8770
 TOPE = 60_000_000
+CASCARA = None  # en la app de Android, telefono.py pone acá qué número de app es
 
 
 def leer(archivo):
@@ -137,13 +138,19 @@ def restaurar():
 def cambiar(proyecto):
     vieja = leer(VERSION)
     aviso = json.loads(bajar(AVISO.format(proyecto), 5))
+    if CASCARA is not None:  # la parte de Android no se cambia desde acá: si lo nuevo necesita otra, hay que instalarla
+        corta = aviso.get("app_minima", 1) > CASCARA
+        if corta != bool(leer(ESTADO).get("app_corta")):
+            anotar(app_corta=corta)
+        if corta:
+            return False
     if aviso["numero"] <= vieja.get("numero", 0) or aviso["numero"] == leer(ESTADO).get("saltear"):
         return False
     nueva, archivos = abrir_paquete(bajar(PAQUETE.format(proyecto), 60))
     if nueva["numero"] <= vieja.get("numero", 0) or nueva["numero"] == leer(ESTADO).get("saltear"):
         return False  # GitHub tarda unos minutos en dar lo último
     pide = archivos.get("requirements.txt", b"")
-    if hashlib.sha256(pide).hexdigest() != vieja.get("archivos", {}).get("requirements.txt"):
+    if CASCARA is None and hashlib.sha256(pide).hexdigest() != vieja.get("archivos", {}).get("requirements.txt"):
         librerias(pide)
     guardar_anterior(vieja)
     try:
@@ -221,4 +228,5 @@ def ver():
     if not INSTALACION.is_file():
         return {"version": None}
     v, e = leer(VERSION), leer(ESTADO)
-    return {"version": v.get("fecha"), "novedades": v.get("novedades", []), "recien": bool(e.get("recien")) and e["recien"] == v.get("numero"), "falla": e.get("falla")}
+    return {"version": v.get("fecha"), "novedades": v.get("novedades", []), "recien": bool(e.get("recien")) and e["recien"] == v.get("numero"), "falla": e.get("falla"),
+            "app": f"https://github.com/{leer(INSTALACION).get('proyecto')}/releases/latest" if e.get("app_corta") else None}

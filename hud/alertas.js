@@ -41,7 +41,7 @@ function pedir(x) { // x: {s, nombre}
     if (enWindows() === "default") Notification.requestPermission().then(() => { if (lugar?.isConnected) pintar(lugar); }).catch(() => {}); // el navegador pregunta; sin permiso queda el cartel de la pantalla
     const mal = await mandar({agregar: {s: x.s, nombre: x.nombre, precio: leerNumero(inp.value)}}); if (mal) { falla.textContent = mal + "."; b.disabled = false; return; } caja.close();
   };
-  const a = crear("div"); a.append(h, p(x.nombre)); f.append(a, precio, l, dice, p(EN_CELULAR ? "Lo vas a ver con Noobinal abierto en la pantalla del celular o de la computadora." : "Solo funciona con Noobinal abierto, aunque esté minimizado. No compra ni vende nada.", "chico"), falla, pie);
+  const a = crear("div"); a.append(h, p(x.nombre)); f.append(a, precio, l, dice, p(EN_APP ? "Solo funciona con la app abierta en la pantalla. No compra ni vende nada." : EN_CELULAR ? "Lo vas a ver con Noobinal abierto en la pantalla del celular o de la computadora." : "Solo funciona con Noobinal abierto, aunque esté minimizado. No compra ni vende nada.", "chico"), falla, pie);
   caja.replaceChildren(f); poner(); mirar(); caja.showModal(); inp.focus();
 }
 

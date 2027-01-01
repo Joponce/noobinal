@@ -23,7 +23,8 @@ addEventListener("load", () => { try { if (!window.recargando) sessionStorage.re
 <meta name="theme-color" content="#25212b">
 <script>
 const EN_CELULAR = "celular" in document.documentElement.dataset; // lo pone servidor.py cuando la página se pide desde el celular
-const SIN_HUD = EN_CELULAR ? "No encontramos tu computadora. Fijate que esté prendida, con Noobinal abierto y en la misma red" : "Noobinal se apagó. Volvé a abrirlo";
+const EN_APP = "app" in document.documentElement.dataset, TU_APARATO = EN_APP ? "tu celular" : "tu computadora"; // la app de Android tiene todo adentro: no hay computadora
+const SIN_HUD = EN_APP ? "Noobinal se cortó. Cerrá la app del todo y volvé a abrirla" : EN_CELULAR ? "No encontramos tu computadora. Fijate que esté prendida, con Noobinal abierto y en la misma red" : "Noobinal se apagó. Volvé a abrirlo";
 </script>
 <link rel="stylesheet" href="/base.css">
 <script>document.documentElement.dataset.tema = (() => { try { return localStorage.getItem("hud-tema"); } catch {} })() || "claro";</script>
@@ -348,6 +349,7 @@ fetch("/api/version").then(r => r.json()).then(v => {
   const d = $("#version"), s = d.firstChild, dia = new Date(v.version + "T12:00:00Z").toLocaleDateString("es-AR", {timeZone: "UTC"});
   s.textContent = v.recien ? `Noobinal se actualizó: qué cambió en la versión del ${dia}` : `Versión del ${dia}`; if (v.falla) s.textContent += ". " + v.falla;
   d.lastChild.replaceChildren(...v.novedades.map(n => crear("li", "", n))); d.lastChild.hidden = !v.novedades.length; d.hidden = false;
+  if (v.app) { const a = crear("a", "", "Bajar la app nueva"); a.href = v.app; s.textContent = "Hay mejoras que necesitan la app nueva"; d.lastChild.before(a); d.open = true; }
 }).catch(() => {});
 
 // ---------- arranque ----------
