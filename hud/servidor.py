@@ -35,6 +35,7 @@ from datetime import date, datetime, timedelta, timezone
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, urlsplit
+from zoneinfo import ZoneInfo
 
 import requests
 
@@ -237,12 +238,39 @@ def precio_rapido(s, precio, t, via, pct=None):
     actualizar(s, p=precio * escala.get(s, 1), pct=pct, t=t, via=via, ext=None)
 
 
+# Solo lo que cotiza en Nueva York tiene precio fuera de hora en Yahoo; lo dice en cada cotización
+extendidas = set()
+NUEVA_YORK = ZoneInfo("America/New_York")
+
+
+def fuera_de_hora(s, opciones):
+    """El último precio con la bolsa cerrada, contra el cierre. `opciones`: [(hora, precio)].
+    Lo anterior al cierre no cuenta: al cerrar, Yahoo todavía informa lo de antes de abrir."""
+    b, viejo = base.get(s), filas[s].get("ext")
+    if not b or not b["p"]:
+        return viejo
+    k = escala.get(s, 1)
+    if viejo:
+        opciones = opciones + [(viejo["t"], viejo["p"] / k)]
+    t, p = max((o for o in opciones if o[0] and o[1] and o[0] > b["t"]), default=(0, 0))
+    if not t:
+        return None
+    return {"p": p * k, "pct": (p / b["p"] - 1) * 100, "t": t, "cuando": momento(t)}
+
+
+def momento(t):
+    """pre, post o noche, según la hora de Nueva York"""
+    d = datetime.fromtimestamp(t, NUEVA_YORK)
+    h = d.hour + d.minute / 60
+    return "pre" if 4 <= h < 9.5 else "post" if 9.5 <= h < 20 else "noche"
+
+
 def leer_yahoo():
     cboe = en_cboe(TODOS)
     pedir, resultado = [s for s in [*TODOS, *cboe] if s != MERVAL and not propios.es(s)], []
     for i in range(0, len(pedir), 200):
         r = YfData().get_raw_json("https://query1.finance.yahoo.com/v7/finance/quote",
-                                  params={"symbols": ",".join(pedir[i:i + 200])})
+                                  params={"symbols": ",".join(pedir[i:i + 200]), "overnightPrice": "true"})
         resultado += r["quoteResponse"]["result"]
     if not resultado:
         raise RuntimeError("Yahoo no devolvió cotizaciones")
@@ -269,8 +297,9 @@ def leer_yahoo():
                            "t": t, "via": "yahoo"}
         elif oficial or t >= filas[s].get("t", 0):  # no pisar un precio más nuevo de otra fuente
             campos |= {"p": precio, "pct": q.get("regularMarketChangePercent"), "t": t, "via": "yahoo"}
-        if campos["estado"] == "REGULAR":
-            campos["ext"] = None
+        (extendidas.add if q.get("hasPrePostMarketData") and not es_arg(s) else extendidas.discard)(s)
+        campos["ext"] = None if campos["estado"] == "REGULAR" or s not in extendidas else fuera_de_hora(
+            s, [(q.get(m + "MarketTime"), q.get(m + "MarketPrice")) for m in ("pre", "post", "overnight")])
         actualizar(s, **campos)
     for q in resultado:  # después de la bolsa principal, que es la referencia
         s = cboe.get(q.get("symbol"))
@@ -454,8 +483,8 @@ def al_llegar(m):
     if m.get("market_hours", 0) == 1:
         if t >= filas[s].get("t", 0):
             actualizar(s, p=precio, pct=pct, t=t, ext=None, via="yahoo")
-    elif filas[s].get("estado") != "REGULAR":
-        actualizar(s, ext={"p": precio, "pct": pct})  # fuera de hora: va aparte del cierre
+    elif filas[s].get("estado") != "REGULAR" and s in extendidas:  # va aparte del cierre
+        actualizar(s, ext=fuera_de_hora(s, [(t, m["price"])]))
 
 
 ws_actual = None

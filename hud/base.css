@@ -171,6 +171,21 @@ header nav a[aria-current=page]{color:var(--texto);font-weight:600;box-shadow:in
 .fila .nombre a::after{content:"";position:absolute;inset:0 -8px}
 .fila:has(a:focus-visible){outline:2px solid var(--accion);outline-offset:-2px;border-radius:4px}
 .fila a:focus-visible{outline:0}
+/* precio fuera de hora: debajo del cierre si la columna es angosta y al lado si hay lugar */
+.luna{width:12px;height:12px;flex:none;fill:currentColor;color:var(--medio);align-self:center}
+.noche{display:flex;align-items:baseline;gap:5px;font:500 13px/1.35 var(--letra-grande);color:var(--medio);white-space:nowrap}
+.noche .sube{color:var(--sube)}.noche .baja{color:var(--baja)}
+td small.noche{display:flex!important;justify-content:flex-end}.vivo .noche{flex-wrap:wrap;font:inherit;margin-top:5px;gap:2px 6px}.vivo .precio-noche{font:600 18px/1.3 var(--letra-grande);color:var(--texto)}.vivo .precio-noche+span{font-weight:600}.vivo .luna{width:15px;height:15px}
+.region{container-type:inline-size}
+.fila-titulos .titulo-noche{display:none;text-align:left}.titulo-noche .luna{margin-right:5px;vertical-align:-1px}
+.con-noche .titulo-noche{display:block}.con-noche .fila-titulos{grid-template-columns:auto minmax(0,1fr) 76px}
+.fila.de-noche{row-gap:0;padding-block:5px 6px}.fila.de-noche .chapa{grid-row:1/3;grid-column:3;margin-block:-5px -6px}
+.fila>.noche{grid-row:2;grid-column:1/3;justify-self:end}
+@container (min-width:500px){
+  .con-noche .fila-titulos{grid-template-columns:minmax(0,1fr) 76px 150px}.con-noche .titulo-noche{order:1;text-align:right}
+  .con-noche .fila{grid-template-columns:minmax(0,1fr) auto 76px 150px}
+  .fila.de-noche{padding-block:0}.fila.de-noche .chapa{grid-row:1;margin-block:0}.fila>.noche{grid-row:1;grid-column:4}
+}
 .precio{text-align:right;font:600 16px/1.3 var(--letra-grande);white-space:nowrap}
 .precio i{font:400 12px var(--letra);color:var(--bajo);margin-right:4px}
 .chapa{--color:var(--borde);justify-self:end;width:76px;align-self:stretch;display:grid;place-items:center;font:500 15px/1 var(--letra-grande);white-space:nowrap;transition:background-color .5s ease;

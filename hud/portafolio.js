@@ -115,7 +115,7 @@ function actualizar(solo) {
     if (!f || f.p == null) { x.precio.replaceChildren(crear("small", "", f?.falta || "buscando…")); continue; }
     if (clase !== "parte") {
       const pr = crear("strong"); pr.append(...mover.viva("compra " + c.s, precioDe(f.p, c)));
-      x.precio.replaceChildren(pr, crear("small", "", f.nota ?? (f.estado === "REGULAR" ? "" : "mercado cerrado")));
+      x.precio.replaceChildren(pr, crear("small", "", f.nota ?? (f.estado === "REGULAR" ? "" : "mercado cerrado")), ...nocheEnTabla(f, "compra"));
       const d = cambioDia(c, f); x.diaria.className = "n " + color(f.pct);
       x.diaria.replaceChildren(flecha(f.pct), signo(f.pct ?? 0), crear("small", "", c.cantidad ? conSigno(d, m) : ""));
     }

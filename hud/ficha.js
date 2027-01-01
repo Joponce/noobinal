@@ -67,8 +67,9 @@ function pintarPrecio(f) {
   g.append(crear("i", "", sim(f.moneda)), ...mover.viva("ficha " + f.s, num(f.p)));
   const c = crear("div", "cambio"), s = crear("strong", "", signo(pct));
   c.append(crear("b", "", pct > 0 ? "▲ " : pct < 0 ? "▼ " : ""), s, " ", ...(abierta ? [termino("hoy", "variacion"), ", mercado abierto" + (f.via === "cboe" ? ", precio de Cboe Europe" : "")] : ["en la ", termino("última rueda", "rueda"), ", mercado cerrado"]));
-  if (f.ext && !abierta) c.append(". ", termino("Fuera de hora", "fuera-de-hora"), `: ${num(f.ext.p)} (${signo(f.ext.pct)})`);
-  v.replaceChildren(g, c);
+  const x = deNoche(f), n = noche(f, "ficha"); // con la luna, debajo del cierre
+  if (n) { n.querySelector(".solo-lector").remove(); n.append(termino(CUANDO[x.cuando], "fuera-de-hora"), crear("span", "", horaNoche(x))); }
+  v.replaceChildren(g, c, ...(n ? [n] : []));
 }
 document.addEventListener("precio", e => { if (ficha) pintarPrecio(e.detail); });
 

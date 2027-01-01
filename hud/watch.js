@@ -57,7 +57,7 @@ function precio(f) {
   if (d?.p == null) { f.p.replaceChildren(crear("small", "", d?.falta || "buscando…")); f.v.replaceChildren(); f.rango.replaceChildren(); return; }
   const m = enPuntos(x) ? "" : (MONEDA[d.moneda] || d.moneda || "") + " ", dec = SIN_CENTAVOS.includes(d.moneda) ? 0 : 2, chico = d.p < 10 && !enPuntos(x) && (x.s.endsWith("=F") || esFci(x.s)) ? 4 : 2, pct = d.pct ?? 0;
   const pr = crear("strong"); pr.append(...mover.viva("watch " + x.s, m + num(d.p, dec, chico)));
-  f.p.replaceChildren(pr, crear("small", "", d.nota ?? (d.estado === "REGULAR" ? "" : "mercado cerrado")));
+  f.p.replaceChildren(pr, crear("small", "", d.nota ?? (d.estado === "REGULAR" ? "" : "mercado cerrado")), ...nocheEnTabla(d, "watch"));
   f.v.className = "n " + color(pct); f.v.replaceChildren(flecha(pct), signo(pct));
   if (x.min == null) { f.rango.replaceChildren(); return; }
   const alto = Math.max(x.max, d.p), bajo = Math.min(x.min, d.p), via = crear("div", "via-w"), punto = crear("i"), cae = (1 - d.p / alto) * 100;
