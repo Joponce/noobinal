@@ -10,7 +10,7 @@ function recibir(d) {
   lista = d.avisos; if (lugar?.isConnected && !explica.apretado()) pintar(lugar); cartel();
   for (const a of lista) if (a.llego && !a.visto && !avisados.has(a.id)) {
     avisados.add(a.id); if (enWindows() !== "granted" || document.hasFocus()) continue;
-    try { const n = new Notification(`${a.nombre} llegó a ${M(a.a, a)}`, {body: frase(a), tag: a.id, icon: "/icono-192.png?v=2"}); n.onclick = () => { focus(); location.hash = "#" + encodeURIComponent(a.s); n.close(); }; } catch {} // Android no los admite así
+    try { const n = new Notification(`${a.nombre} llegó a ${M(a.a, a)}`, {body: frase(a), tag: a.id, icon: "/icono-192.png?v=3"}); n.onclick = () => { focus(); location.hash = "#" + encodeURIComponent(a.s); n.close(); }; } catch {} // Android no los admite así
   }
 }
 const frase = a => `Pediste que te avise si ${a.lado === "sube" ? "subía" : "bajaba"} a ${M(a.precio, a)}.`;

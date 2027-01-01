@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Noobinal</title>
-<link rel="icon" type="image/png" sizes="48x48" href="/icono-48.png?v=2">
-<link rel="icon" type="image/png" sizes="192x192" href="/icono-192.png?v=2">
+<link rel="icon" type="image/png" sizes="48x48" href="/icono-48.png?v=3">
+<link rel="icon" type="image/png" sizes="192x192" href="/icono-192.png?v=3">
 <script>
 // si un archivo de la página no llega, se vuelve a cargar sola, hasta tres veces, en vez de quedar a medias
 addEventListener("error", e => {
@@ -18,7 +18,7 @@ addEventListener("error", e => {
 addEventListener("load", () => { try { if (!window.recargando) sessionStorage.removeItem("hud-recargas"); } catch {} });
 </script>
 <link rel="manifest" href="/manifest.webmanifest">
-<link rel="apple-touch-icon" href="/icono-180.png?v=2">
+<link rel="apple-touch-icon" href="/icono-180.png?v=3">
 <meta name="apple-mobile-web-app-title" content="Noobinal">
 <meta name="theme-color" content="#25212b">
 <script>
@@ -64,7 +64,7 @@ if (!location.protocol.startsWith("http")) {
 }
 </script>
 <header>
-  <h1><a href="#"><img src="/icono-48.png?v=2" alt="" width="34" height="34">Noobinal</a><span id="aviso-carga" class="solo-lector" role="status"></span></h1>
+  <h1><a href="#"><img src="/icono-48.png?v=3" alt="" width="34" height="34">Noobinal</a><span id="aviso-carga" class="solo-lector" role="status"></span></h1>
   <nav aria-label="Secciones"><a href="#" id="irMercados" aria-current="page">Mercados</a><a href="#watchlist" id="irWatch">Watch list</a><a href="#movidas" id="irMovidas">Qué se mueve</a><a href="#noticias" id="irNoticias">Noticias</a><a href="#agenda" id="irAgenda">Agenda</a><a href="#comparar" id="irComparar">Comparar</a><a href="#economia" id="irBonos">Economía y bonos</a><a href="#derivados" id="irDerivados">Derivados</a><a href="#portafolio" id="irPortafolio">Portafolio</a></nav>
   <form id="buscador" role="search" autocomplete="off">
     <input id="busca" type="search" placeholder="Empresas, ETF, fondos o bonos" aria-label="Buscar una empresa, un ETF, un fondo o un bono por nombre o símbolo" role="combobox" aria-expanded="false" aria-controls="hallazgos">
