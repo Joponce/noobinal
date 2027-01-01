@@ -43,6 +43,7 @@ import yfinance as yf
 from yfinance.data import YfData
 
 import versiones
+import afuera
 import agenda
 import alertas
 import analisis
@@ -152,7 +153,21 @@ def en_pantalla():
 mias = leer_mias()
 ver_columnas = 0
 extras = []  # empresas buscadas, de la más vieja a la más nueva
-TODOS = en_pantalla()  # símbolos que se siguen ahora; se reemplaza entera, no se modifica
+HIJAS = {}   # acción de Nueva York -> las de otras bolsas que muestran su precio fuera de hora
+
+
+def con_nueva_york(simbolos):
+    """Los símbolos pedidos más las acciones de Nueva York que hacen falta para el precio fuera de hora."""
+    global HIJAS
+    h = {}
+    for s in simbolos:
+        if m := afuera.en_nueva_york(s):
+            h.setdefault(m, []).append(s)
+    HIJAS = h
+    return list(dict.fromkeys([*simbolos, *h]))
+
+
+TODOS = con_nueva_york(en_pantalla())  # símbolos que se siguen ahora; se reemplaza entera, no se modifica
 
 # Cboe usa el símbolo de la bolsa principal más una letra: ASML.AS es ASMLA.XD y SHEL.L es SHELL.XC.
 # Copenhague, Estocolmo y Helsinki no están: Yahoo ya las da en tiempo real.
@@ -196,7 +211,21 @@ def actualizar(simbolo, **campos):
         fila.update(campos)
         version += 1
         ver_fila[simbolo] = version
+        if "ext" in campos or "estado" in campos:
+            for h in HIJAS.get(simbolo, ()):
+                desde_nueva_york(h, simbolo)
         cond.notify_all()
+
+
+def desde_nueva_york(s, madre):
+    """Le pone a una acción de otra bolsa el precio fuera de hora de la de Nueva York, con el cierre de allá."""
+    f = filas.get(madre) or {}
+    ny = {**f["ext"], "s": madre, "cierre": f.get("p"), "del": f.get("t")} if f.get("ext") else None
+    if not ny and f.get("p") and f.get("estado") != "REGULAR" and madre in extendidas:
+        ny = {"s": madre, "nada": True}  # cerró y todavía nadie operó: la pantalla lo dice, para que no parezca que falta
+    if s in filas and filas[s].get("ny") != ny:
+        filas[s]["ny"] = ny
+        ver_fila[s] = version
 
 
 def marcar(fuente, error=""):
@@ -240,22 +269,23 @@ def precio_rapido(s, precio, t, via, pct=None):
 
 # Solo lo que cotiza en Nueva York tiene precio fuera de hora en Yahoo; lo dice en cada cotización
 extendidas = set()
+en_nextrade = set()  # las coreanas que operan en Nextrade, la otra bolsa de allá, antes y después de la rueda
 NUEVA_YORK = ZoneInfo("America/New_York")
 
 
 def fuera_de_hora(s, opciones):
-    """El último precio con la bolsa cerrada, contra el cierre. `opciones`: [(hora, precio)].
+    """El último precio con la bolsa cerrada, contra el cierre. `opciones`: [(hora, precio, momento si no es Nueva York)].
     Lo anterior al cierre no cuenta: al cerrar, Yahoo todavía informa lo de antes de abrir."""
     b, viejo = base.get(s), filas[s].get("ext")
     if not b or not b["p"]:
         return viejo
     k = escala.get(s, 1)
     if viejo:
-        opciones = opciones + [(viejo["t"], viejo["p"] / k)]
-    t, p = max((o for o in opciones if o[0] and o[1] and o[0] > b["t"]), default=(0, 0))
+        opciones = opciones + [(viejo["t"], viejo["p"] / k, viejo["cuando"])]
+    t, p, *cuando = max((o for o in opciones if o[0] and o[1] and o[0] > b["t"]), key=lambda o: o[0], default=(0, 0))
     if not t:
         return None
-    return {"p": p * k, "pct": (p / b["p"] - 1) * 100, "t": t, "cuando": momento(t)}
+    return {"p": p * k, "pct": (p / b["p"] - 1) * 100, "t": t, "cuando": cuando[0] if cuando else momento(t)}
 
 
 def momento(t):
@@ -284,6 +314,10 @@ def leer_yahoo():
         campos = {"estado": q.get("marketState", ""), "moneda": fichas.ENTERA.get(moneda, moneda),
                   "zona": q.get("exchangeTimezoneName")}
         t = q.get("regularMarketTime") or 0
+        if es_arg(s):
+            campos["t"] = t
+        if es_arg(s) and (campos["estado"] == "PRE" or time.time() - t < 1800 and datetime.now(merval.ARGENTINA).hour < 18):
+            campos["estado"] = "REGULAR"  # Yahoo cree que BYMA opera de 11 a 17, pero desde el 2/11/2026 va de 10:30 a 18
         if campos["estado"] == "REGULAR":
             abierta[s] = time.time()
         base[s] = {"p": q["regularMarketPrice"], "cierre": q.get("regularMarketPreviousClose"), "t": t,
@@ -298,7 +332,7 @@ def leer_yahoo():
         elif oficial or t >= filas[s].get("t", 0):  # no pisar un precio más nuevo de otra fuente
             campos |= {"p": precio, "pct": q.get("regularMarketChangePercent"), "t": t, "via": "yahoo"}
         (extendidas.add if q.get("hasPrePostMarketData") and not es_arg(s) else extendidas.discard)(s)
-        campos["ext"] = None if campos["estado"] == "REGULAR" or s not in extendidas else fuera_de_hora(
+        campos["ext"] = None if campos["estado"] == "REGULAR" or s not in extendidas | en_nextrade else fuera_de_hora(
             s, [(q.get(m + "MarketTime"), q.get(m + "MarketPrice")) for m in ("pre", "post", "overnight")])
         actualizar(s, **campos)
     for q in resultado:  # después de la bolsa principal, que es la referencia
@@ -343,7 +377,31 @@ def leer_tencent():
         raise RuntimeError("Tencent no devolvió cotizaciones")
 
 
+COREA = ZoneInfo("Asia/Seoul")
+nextrade = {"cuando": 0, "vistas": set()}
+
+
+def leer_nextrade():
+    """Con Corea cerrada, lo que se opera en Nextrade: de 8:00 a 8:50 y de 15:30 a 20:00 de allá."""
+    coreanas = {s.split(".")[0]: s for s in TODOS if s.endswith((".KS", ".KQ")) and s in base and filas[s].get("estado") != "REGULAR"}
+    ahora = datetime.now(COREA)
+    opera = ahora.weekday() < 5 and ("08:00" <= f"{ahora:%H:%M}" < "09:00" or "15:30" <= f"{ahora:%H:%M}" < "20:10")
+    if not coreanas or set(coreanas) <= nextrade["vistas"] and time.time() - nextrade["cuando"] < (60 if opera else 1800):
+        return
+    nextrade.update(cuando=time.time(), vistas=set(coreanas))
+    r = sesion["naver"].get("https://polling.finance.naver.com/api/realtime/domestic/stock/" + ",".join(coreanas), timeout=10)
+    r.raise_for_status()
+    for x in r.json().get("datas") or []:
+        s, o = coreanas.get(x["itemCode"]), x.get("overMarketPriceInfo") or {}
+        cuando = {"PRE_MARKET": "pre", "AFTER_MARKET": "post"}.get(o.get("tradingSessionType"))
+        if s and cuando and o.get("overPrice") and o.get("localTradedAt"):
+            en_nextrade.add(s)
+            t = int(datetime.fromisoformat(o["localTradedAt"]).timestamp())
+            actualizar(s, ext=fuera_de_hora(s, [(t, float(o["overPrice"].replace(",", "")), cuando)]))
+
+
 def leer_naver():
+    leer_nextrade()
     pedir = {"KOSPI" if s == KOSPI else s.split(".")[0]: s for s in abiertas(DE_NAVER)}
     if not pedir:
         return None
@@ -520,12 +578,15 @@ def cambiar_seguidos():
     global TODOS, version
     with cond:
         antes = set(TODOS)
-        ahora = list(dict.fromkeys(en_pantalla() + extras))
+        ahora = con_nueva_york(list(dict.fromkeys(en_pantalla() + extras)))
         nuevos = [s for s in ahora if s not in antes]
         version += 1
         for s in nuevos:
             filas.setdefault(s, {"s": s})
             ver_fila[s] = version  # para que las páginas abiertas reciban su último precio
+        for m, hijas in HIJAS.items():
+            for s in hijas:
+                desde_nueva_york(s, m)
         TODOS = ahora
         cond.notify_all()
     antes, ahora = set(a_transmitir(antes)), set(a_transmitir(ahora))

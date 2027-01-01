@@ -68,7 +68,12 @@ function pintarPrecio(f) {
   const c = crear("div", "cambio"), s = crear("strong", "", signo(pct));
   c.append(crear("b", "", pct > 0 ? "▲ " : pct < 0 ? "▼ " : ""), s, " ", ...(abierta ? [termino("hoy", "variacion"), ", mercado abierto" + (f.via === "cboe" ? ", precio de Cboe Europe" : "")] : ["en la ", termino("última rueda", "rueda"), ", mercado cerrado"]));
   const x = deNoche(f), n = noche(f, "ficha"); // con la luna, debajo del cierre
-  if (n) { n.querySelector(".solo-lector").remove(); n.append(termino(CUANDO[x.cuando], "fuera-de-hora"), crear("span", "", horaNoche(x))); }
+  if (n && !x) n.replaceChildren(luna(), crear("span", "", "Todavía sin operaciones"), termino(`en Nueva York (${f.ny.s})`, "en-nueva-york"), crear("span", "", "con la bolsa cerrada"));
+  else if (n) { n.querySelector(".solo-lector").remove(); n.append(termino(enNY(x), x.s ? "en-nueva-york" : "fuera-de-hora"), crear("span", "", horaNoche(x))); }
+  // lo que daría acá el mismo movimiento: vale si las dos bolsas cerraron el mismo día, y casi a la misma hora solo cierra Buenos Aires
+  const dia = t => new Date(t * 1000).toLocaleDateString("en-CA", {timeZone: "America/Argentina/Buenos_Aires"}), ba = x?.s && f.s.endsWith(".BA") && f.t && x.del;
+  if (ba && dia(f.t) === dia(x.del) && Math.abs(x.pct) >= .005) { const e = crear("span", "aca-daria"); e.append(`Si acá se moviera igual, pasaría de ${sim(f.moneda)} ${num(f.p, 0)} a unos ${sim(f.moneda)} ${num(f.p * (1 + x.pct / 100), 0, f.p < 100 ? 2 : 0)}. Es una cuenta, no un precio.`); n.append(e); }
+  else if (ba && dia(f.t) < dia(x.del)) n.append(crear("span", "aca-daria", `Nueva York operó después del último precio de acá: el ${dia(x.del).slice(8)}/${dia(x.del).slice(5, 7)} cerró a US$ ${num(x.cierre)}.`));
   v.replaceChildren(g, c, ...(n ? [n] : []));
 }
 document.addEventListener("precio", e => { if (ficha) pintarPrecio(e.detail); });

@@ -230,7 +230,7 @@ function armarRegiones() {
 function listar(r, lista) {
   if (!lista.length) return [crear("p", "sin-empresas", "Esta columna no tiene empresas. Agregalas con «Editar».")];
   const ol = crear("ol"), cab = crear("div", "fila-titulos"); cab.append(conTermino("span", "", "Precio"), conTermino("span", "", "En el día", "variacion"));
-  const t3 = conTermino("span", "titulo-noche", "Fuera de hora", "fuera-de-hora"); t3.prepend(luna()); cab.prepend(t3);
+  const t3 = crear("span", "titulo-noche"); t3.append(luna()); cab.prepend(t3);
   for (const [simb, nombre] of lista) {
     const li = crear("li", "fila"), n = crear("div", "nombre"), t = crear("a", "", nombre);
     t.href = "#" + encodeURIComponent(simb); n.append(t);
@@ -252,9 +252,13 @@ function enPausa(f) {
   const h = new Date().toLocaleTimeString("en-GB", {timeZone: f.zona, hour: "2-digit", minute: "2-digit"});
   return h >= p[0] && h < p[1];
 }
-// El precio con la bolsa de Nueva York cerrada, siempre con la luna. Lo usan también la ficha, la Watch list y el Portafolio
+// El precio con la bolsa cerrada, siempre con la luna. Lo usan también la ficha, la Watch list y el Portafolio. Si la bolsa no
+// opera fuera de hora, es el de su acción de Nueva York (`ny`), en dólares
 const CUANDO = {pre: "Antes de la apertura", post: "Después del cierre", noche: "Durante la noche"};
-const deNoche = f => f?.estado !== "REGULAR" && f?.ext?.cuando ? f.ext : null;
+const deNoche = f => f?.estado === "REGULAR" ? null : f?.ext?.cuando ? f.ext : f?.ny?.cuando ? f.ny : null;
+const sinOperar = f => f?.estado !== "REGULAR" && !f?.ext && f?.ny?.nada ? f.ny : null;
+const enNY = x => x.s ? `En Nueva York (${x.s}), ${CUANDO[x.cuando].toLowerCase()}` : CUANDO[x.cuando];
+const cifraNoche = (f, x) => (x.s ? "US$ " : "") + num(x.p, !x.s && SIN_CENTAVOS.includes(f.moneda) ? 0 : 2);
 function horaNoche(x) {
   const op = {timeZone: "America/Argentina/Buenos_Aires"}, d = new Date(x.t * 1000), dia = d.toLocaleDateString("es-AR", {...op, day: "numeric", month: "numeric"});
   return (dia === new Date().toLocaleDateString("es-AR", {...op, day: "numeric", month: "numeric"}) ? "" : "el " + dia + " ") + "a las " + d.toLocaleTimeString("es-AR", {...op, hour12: false, hour: "2-digit", minute: "2-digit"});
@@ -265,25 +269,27 @@ function luna() {
   p.setAttribute("d", "M6.2 1.6a6.6 6.6 0 1 0 8.2 8.2A5.6 5.6 0 0 1 6.2 1.6z"); e.append(p); return e;
 }
 function noche(f, lugar, tag = "div") {
-  const x = deNoche(f); if (!x) return null;
+  const x = deNoche(f), no = sinOperar(f);
+  if (no) { const e = crear(tag, "noche"); e.append(luna(), crear("span", "", "sin operaciones")); return e; }
+  if (!x) return null;
   const e = crear(tag, "noche"), v = crear("span", "precio-noche"), pct = Math.abs(x.pct) < .005 ? 0 : x.pct;
-  v.append(...mover.viva(lugar + " noche " + f.s, num(x.p)));
-  e.append(luna(), crear("span", "solo-lector", CUANDO[x.cuando] + ": "), v, crear("span", pct > 0 ? "sube" : pct < 0 ? "baja" : "", signo(pct)));
+  v.append(...mover.viva(lugar + " noche " + f.s, cifraNoche(f, x)));
+  e.append(luna(), crear("span", "solo-lector", enNY(x) + ": "), v, crear("span", pct > 0 ? "sube" : pct < 0 ? "baja" : "", signo(pct)));
   return e;
 }
 // en las tablas va debajo del precio; en el Excel, en su propia columna
 function nocheEnTabla(f, lugar) {
-  const e = noche(f, lugar, "small"); if (!e) return [];
-  e.dataset.columna = "Fuera de hora"; e.dataset.valor = `${MONEDA[f.moneda] || f.moneda} ${num(f.ext.p)}`; e.title = `${CUANDO[f.ext.cuando]}, ${horaNoche(f.ext)}`; return [e];
+  const e = deNoche(f) && noche(f, lugar, "small"); if (!e) return [];
+  const x = deNoche(f); e.dataset.columna = "Fuera de hora"; e.dataset.valor = (x.s ? "" : (MONEDA[f.moneda] || f.moneda) + " ") + cifraNoche(f, x); e.title = `${enNY(x)}, ${horaNoche(x)}`; return [e];
 }
 function pintarNodo(n, f, antes) {
-  const pct = f.pct ?? 0, x = deNoche(f);
+  const pct = f.pct ?? 0, x = deNoche(f), no = sinOperar(f);
   const otra = {cboe: ". Precio de Cboe Europe: puede diferir apenas del de la bolsa principal", tencent: ". Fuente: Tencent", naver: ". Fuente: Naver"}[f.via] || "";
   n.li.title = [n.quien,
     f.via === "data912" ? "Precio de data912, con cerca de 1 minuto de atraso" : f.t ? (f.via === "naver" ? "Última consulta: " : "Última operación: ") + new Date(f.t * 1000).toLocaleString("es-AR", {timeZone: "America/Argentina/Buenos_Aires", hour12: false, day: "numeric", month: "numeric", hour: "2-digit", minute: "2-digit", second: "2-digit"}) + otra : "",
-    x ? `${CUANDO[x.cuando]}, ${horaNoche(x)}: ${num(x.p)} (${signo(x.pct)} contra el cierre)` : ""].filter(Boolean).join("\n");
-  n.li.className = "fila " + (pct > 0 ? "sube" : pct < 0 ? "baja" : "") + (x ? " de-noche" : "");
-  const firma = x ? x.p + "/" + x.pct : ""; // el precio fuera de hora, a la derecha o debajo según el ancho de la columna
+    x ? `${enNY(x)}, ${horaNoche(x)}: ${cifraNoche(f, x)} (${signo(x.pct)} contra el cierre${x.s ? " de allá" : ""})` : no ? `En Nueva York (${no.s}) todavía no se operó con la bolsa cerrada` : ""].filter(Boolean).join("\n");
+  n.li.className = "fila " + (pct > 0 ? "sube" : pct < 0 ? "baja" : "") + (x || no ? " de-noche" : "");
+  const firma = x ? x.p + "/" + x.pct : no ? "nada" : ""; // el precio fuera de hora, a la derecha o debajo según el ancho de la columna
   if (firma !== (n.firma ?? "")) { const e = noche(f, "fila " + n.r); n.x?.remove(); n.x = e; if (e) n.li.append(e); n.firma = firma; }
   const p = num(f.p, SIN_CENTAVOS.includes(f.moneda) ? 0 : 2);
   if (p !== n.escrito) { n.p.replaceChildren(crear("i", "", MONEDA[f.moneda] || f.moneda), ...(antes != null && n.escrito ? mover.cifras(n.escrito, p, f.p > antes) : [p])); n.escrito = p; }
@@ -305,7 +311,9 @@ function pintarCabeceras() {
       const e = ab.map(f => f.via === "data912" ? 60 : ahora - (f.t || 0)).sort((a, b) => a - b)[ab.length >> 2];
       atraso = ab.filter(enPausa).length > ab.length / 2 ? ", en la pausa del mediodía" : e < 45 ? ", en vivo" : e < 7200 ? `, ${Math.max(1, Math.round(e / 60))} min de atraso` : ", esperando precios";
     }
-    sec.classList.toggle("abierto", ab.length > 0); sec.classList.toggle("con-noche", fs.some(deNoche));
+    sec.classList.toggle("abierto", ab.length > 0); 
+    const lunas = fs.map(f => deNoche(f) || sinOperar(f)).filter(Boolean), solo = lunas.length && lunas.every(x => x.s), t3 = sec.querySelector(".titulo-noche"), va = solo ? "En Nueva York" : "Fuera de hora"; sec.classList.toggle("con-noche", lunas.length > 0);
+    if (t3 && lunas.length && t3.dataset.v !== va) { t3.dataset.v = va; t3.replaceChildren(luna(), termino(va, solo ? "en-nueva-york" : "fuera-de-hora")); }
     est.textContent = (!ab.length ? "Cerrado" : ab.length === fs.length ? "Abierto" : `Abiertas ${ab.length} de ${fs.length}`) + atraso;
   }
 }
