@@ -24,6 +24,7 @@ function armar(cont, cab, d) {
     f.append("En los últimos doce meses ", fuerte(d.doce >= 0 ? `ganó ${num(d.doce, 1, 1)}%` : `perdió ${num(-d.doce, 1, 1)}%`), ` ${mon}.`);
     if (d.inflacion) f.append(" La inflación de los doce meses hasta " + dia(d.inflacion.hasta + "-15", {month: "long"}) + " fue de ", fuerte(num(d.inflacion.p, 1, 1) + "%"), d.doce >= d.inflacion.p ? ": le ganó." : ": quien lo tuvo perdió poder de compra.");
   } else f.append("Este fondo todavía no tiene doce meses de historia."); if (hace) f.append(" " + hace);
+  const otro = d.venta ? p(`Se vende como «${d.venta}». En el registro oficial se llama «${d.oficial}».`, "chico") : null;
   const dos = crear("div", "dos"), izq = crear("div"), der = crear("div"), a = crear("section", "comparacion"), filas = [["Este mes", "mes"], ["En " + dia(d.fecha, {year: "numeric"}), "anio"], ["En doce meses", "doce"]].filter(([, k]) => d[k] != null);
   a.append(conTermino("h3", "", "Cuánto ganó", "gano-fondo"));
   if (filas.length) a.append(DIV.tabla([["Plazo"], ["Este fondo"], ...(d.medio.doce != null || d.medio.mes != null ? [["El del medio", "medio-fondos"]] : [])], filas.map(([t, k]) => [t, crear("span", d[k] > 0 ? "sube" : d[k] < 0 ? "baja" : "", pc(d[k])), ...(d.medio.doce != null || d.medio.mes != null ? [d.medio[k] == null ? "—" : pc(d.medio[k])] : [])])),
@@ -38,7 +39,7 @@ function armar(cont, cab, d) {
   if (d.entrar > 0 || d.salir > 0) s.append(p([d.entrar > 0 ? `Cobra ${num(d.entrar, 2, 2)}% al entrar` : "", d.salir > 0 ? `${d.entrar > 0 ? "c" : "C"}obra ${num(d.salir, 2, 2)}% al salir` : ""].filter(Boolean).join(" y ") + ".", "chico")); der.append(s);
   const o = crear("section"), retiro = d.plazo == null || d.plazo > 90 ? null : d.plazo === 0 ? "En el día" : d.plazo === 1 ? "Al día hábil siguiente" : `A los ${num(d.plazo, 0, 0)} días hábiles`;
   o.append(conTermino("h3", "", "El fondo", "fondo-comun"), lista([["Cobrás al retirar", retiro, "rescate"], ["Compra mínima", d.minimo > 1 ? M(d.m) + num(d.minimo, 0, 0) : null], ["Plata que maneja", plataGrande(d.patrimonio, d.m === "USB" ? "USD" : d.m), "patrimonio-fondo"], ["Invierte en", REGION[d.region]], ["Pensado para", PLAZO[d.horizonte]], ["Calificación", d.nota && d.nota !== "NA" ? d.nota : null, "nota-fondo"], ["Lo administra", d.gerente], ["Guarda la plata", d.depositaria, "depositaria"]])); der.append(o);
-  dos.append(izq, der); h.append(f, ...(vieja ? [p(`Atención: el último valor informado es del ${dia(d.fecha)}.`, "chico")] : []), dos, p("Datos de la planilla diaria de la Cámara Argentina de Fondos (CAFCI), que no dice qué compró cada fondo: eso lo publica quien lo administra. Es informativo, no una recomendación de compra o venta.", "aviso"));
+  dos.append(izq, der); h.append(f, ...(otro ? [otro] : []), ...(vieja ? [p(`Atención: el último valor informado es del ${dia(d.fecha)}.`, "chico")] : []), dos, p("Datos de la planilla diaria de la Cámara Argentina de Fondos (CAFCI), que no dice qué compró cada fondo: eso lo publica quien lo administra. Es informativo, no una recomendación de compra o venta.", "aviso"));
   cont.replaceChildren(cab, h); document.title = d.n + " | Noobinal";
 }
 return {pintar};

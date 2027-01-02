@@ -137,8 +137,11 @@ def armar(d):
         raise ValueError("Elegí una empresa, un bono o un fondo de la lista")
     cantidad, precio, dia = numero(d.get("cantidad"), "La cantidad"), numero(d.get("precio"), "El precio"), None
     monto = numero(d.get("monto"), "La plata que pusiste")
-    if cantidad and monto:
-        raise ValueError("Poné las cuotapartes o la plata, no las dos")
+    calculado = bool(cantidad and monto)
+    if calculado:  # de un fondo se sabe cuánto se puso y cuántas cuotapartes son: de ahí sale lo que costó cada una
+        if precio and abs(precio * cantidad * propios.por(s) / monto - 1) > .01:
+            raise ValueError("Esos tres datos no coinciden. Dejá vacío el valor de la cuotaparte y lo calculamos")
+        precio = monto / cantidad / propios.por(s)
     if d.get("fecha"):
         try:
             dia = date.fromisoformat(d["fecha"])
@@ -147,12 +150,16 @@ def armar(d):
         if dia > date.today():
             raise ValueError("La fecha de compra no puede ser futura")
     if not dia and not precio:
-        raise ValueError("Poné la fecha de compra, el precio o los dos")
+        raise ValueError("Poné las cuotapartes y la plata que pusiste, o la fecha de compra" if s.startswith("FCI:") else "Poné la fecha de compra, el precio o los dos")
     c = {"id": d.get("id") or uuid.uuid4().hex[:12], "s": s, "nombre": str(d.get("nombre") or s).strip()[:60],
          "cantidad": cantidad, "fecha": dia.isoformat() if dia else None, "precio": precio, "costo": precio,
          "dia": None, "cambios": [], "al": date.today().isoformat(), "f": 1}
+    if calculado:
+        return c
     if precio and propios.es(s):
         propios.revisar_precio(s, precio, dia)
+        if propios.es_el_de_ahora(s, precio, dia):
+            raise ValueError("Ese es el valor que tiene ahora, no el del día que compraste. Dejalo vacío y poné las cuotapartes y la plata que pusiste")
     if dia:
         try:
             h = cierre(s, dia)

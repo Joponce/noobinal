@@ -41,11 +41,13 @@ function globoEn(g, globo, W, x, ...n) { globo.replaceChildren(...n); globo.styl
 
 // ---------- futuros ----------
 let lista = null, elegido = leer("derivados-futuro", "DLR"), curva = null, errorF = "", errorC = "", nodosF = null;
+let buscado = ""; // el que se eligió en el buscador: si no llegó su precio hay que decirlo, no mostrar otro como si nada
+window.elegirFuturo = (s, nombre) => { elegido = s; buscado = nombre; parte = "futuros"; guardar("derivados-futuro", s); guardar("derivados-parte", parte); curva = null; errorC = ""; if (location.hash === "#derivados") { pintar(); traerCurva(); } else location.hash = "#derivados"; }; // desde el buscador
 const deLista = s => lista?.grupos.flatMap(g => g.filas).find(f => f.s === s);
 function pintarFuturos() {
   if (!lista) { nodosF = null; nodos.cuerpo.className = ""; nodos.cuerpo.replaceChildren(p(errorF || "Buscando los precios…", "cargando")); return; }
   if (!nodosF?.izq.isConnected) { nodosF = {izq: crear("div", "lista-futuros"), der: crear("section", "detalle-derivado")}; nodosF.der.tabIndex = -1; nodos.cuerpo.className = "dos-derivados"; nodos.cuerpo.replaceChildren(nodosF.izq, nodosF.der); }
-  if (!deLista(elegido)) elegido = lista.grupos.find(g => g.filas.length)?.filas[0].s;
+  if (deLista(elegido)) buscado = ""; else elegido = lista.grupos.find(g => g.filas.length)?.filas[0].s;
   const foco = nodosF.izq.contains(document.activeElement) ? document.activeElement.dataset.s : null;
   const partes = lista.grupos.filter(g => g.filas.length).map(g => {
     const s = crear("section"), t = crear("table"), cu = crear("tbody"), h = crear("tr"), th = crear("thead");
@@ -53,13 +55,13 @@ function pintarFuturos() {
     for (const f of g.filas) {
       const tr = crear("tr"), q = crear("th"), b = crear("button", "un-futuro", f.nombre), v = crear("td", "n " + color(f.pct)), pr = crear("td", "n");
       b.type = "button"; b.dataset.s = f.s; if (f.s === elegido) { b.setAttribute("aria-current", "true"); tr.className = "elegida-f"; }
-      b.onclick = () => { elegido = f.s; guardar("derivados-futuro", f.s); curva = null; errorC = ""; pintarFuturos(); traerCurva().then(() => { if (matchMedia("(max-width:1180px)").matches) { nodosF.der.scrollIntoView({block: "start"}); nodosF.der.focus({preventScroll: true}); } }); };
+      b.onclick = () => { elegido = f.s; buscado = ""; guardar("derivados-futuro", f.s); curva = null; errorC = ""; pintarFuturos(); traerCurva().then(() => { if (matchMedia("(max-width:1180px)").matches) { nodosF.der.scrollIntoView({block: "start"}); nodosF.der.focus({preventScroll: true}); } }); };
       q.scope = "row"; q.append(b); pr.append(crear("strong", "", precioF(f, f.p)), crear("small", "", unidad(f))); v.append(flecha(f.pct), f.pct == null ? "" : signo(f.pct)); tr.append(q, pr, v); cu.append(tr);
     }
     th.append(h); t.append(th, cu); s.append(t); return s;
   });
   const cierre = deLista("DLR")?.dia, nota = `Los de afuera son de Yahoo Finance, con unos 10 minutos de atraso.` + (cierre ? ` Los argentinos son de A3 Mercados: un precio por día, el del cierre del ${diaCorto(cierre)}.` : "") + " Los granos se muestran en dólares por tonelada.";
-  if (!explica.apretado()) nodosF.izq.replaceChildren(...(errorF ? [p(errorF, "falla")] : []), ...(lista.fallas.length ? [p(`No respondió ${lista.fallas.join(" ni ")}. Se vuelve a intentar solo.`, "falla")] : []), ...partes, p(nota, "aviso"));
+  if (!explica.apretado()) nodosF.izq.replaceChildren(...(errorF ? [p(errorF, "falla")] : []), ...(buscado ? [p(`Ahora no hay precio de ${buscado}: la fuente no responde. Probá más tarde.`, "falla")] : []), ...(lista.fallas.length ? [p(`No respondió ${lista.fallas.join(" ni ")}. Se vuelve a intentar solo.`, "falla")] : []), ...partes, p(nota, "aviso"));
   if (foco) nodosF.izq.querySelector(`[data-s="${CSS.escape(foco)}"]`)?.focus({preventScroll: true});
   pintarCurva();
 }

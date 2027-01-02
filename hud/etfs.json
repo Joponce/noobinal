@@ -1,457 +1,93 @@
 {
-"SPY": {
-"n": "S&P 500",
-"que": "Las 500 empresas más grandes de Estados Unidos.",
-"p": "s&p 500 sp500 estados unidos eeuu grandes indice"
-},
-"VOO": {
-"n": "S&P 500 (Vanguard)",
-"que": "Las 500 empresas más grandes de Estados Unidos, con un costo muy bajo.",
-"p": "s&p 500 sp500 estados unidos eeuu indice vanguard"
-},
-"IVV": {
-"n": "S&P 500 (iShares)",
-"que": "Las 500 empresas más grandes de Estados Unidos, con un costo muy bajo.",
-"p": "s&p 500 sp500 estados unidos eeuu indice ishares"
-},
-"RSP": {
-"n": "S&P 500, todas con el mismo peso",
-"que": "Las 500 empresas del S&P 500, con la misma plata en cada una: las gigantes pesan igual que las demás.",
-"p": "s&p 500 sp500 mismo peso equiponderado"
-},
-"QQQ": {
-"n": "Nasdaq 100",
-"que": "Las 100 empresas más grandes de la bolsa Nasdaq que no son financieras. Mucha tecnología.",
-"p": "nasdaq tecnologia estados unidos eeuu indice"
-},
-"DIA": {
-"n": "Dow Jones",
-"que": "Treinta empresas grandes y tradicionales de Estados Unidos.",
-"p": "dow jones estados unidos eeuu indice"
-},
-"IWM": {
-"n": "Russell 2000",
-"que": "Unas 2.000 empresas chicas de Estados Unidos.",
-"p": "russell empresas chicas pequeñas estados unidos eeuu indice"
-},
-"VTI": {
-"n": "Todas las acciones de Estados Unidos",
-"que": "Miles de empresas de Estados Unidos, grandes y chicas.",
-"p": "estados unidos eeuu total mercado"
-},
-"VT": {
-"n": "Acciones de todo el mundo",
-"que": "Miles de empresas de países ricos y emergentes, en un solo fondo.",
-"p": "mundo global todo el mundo mundial"
-},
-"ACWI": {
-"n": "Acciones de todo el mundo (iShares)",
-"que": "Empresas grandes y medianas de países ricos y emergentes.",
-"p": "mundo global mundial"
-},
-"VXUS": {
-"n": "El mundo sin Estados Unidos",
-"que": "Miles de empresas de todos los países menos Estados Unidos.",
-"p": "mundo sin estados unidos internacional"
-},
-"EFA": {
-"n": "Países ricos sin Estados Unidos",
-"que": "Empresas de Europa, Japón, Australia y otros países desarrollados.",
-"p": "europa japon desarrollados internacional"
-},
-"EEM": {
-"n": "Países emergentes",
-"que": "Empresas de China, Taiwán, India, Corea, Brasil y otros países emergentes.",
-"p": "emergentes china india brasil taiwan"
-},
-"VWO": {
-"n": "Países emergentes (Vanguard)",
-"que": "Miles de empresas de China, Taiwán, India, Brasil y otros países emergentes.",
-"p": "emergentes china india brasil taiwan"
-},
-"ARGT": {
-"n": "Argentina",
-"que": "Empresas argentinas que cotizan en Estados Unidos y otras con negocios en el país.",
-"p": "argentina"
-},
-"EWZ": {
-"n": "Brasil",
-"que": "Las empresas más grandes de Brasil.",
-"p": "brasil bovespa"
-},
-"EWW": {
-"n": "México",
-"que": "Las empresas más grandes de México.",
-"p": "mexico"
-},
-"ECH": {
-"n": "Chile",
-"que": "Las empresas más grandes de Chile.",
-"p": "chile"
-},
-"ILF": {
-"n": "América Latina",
-"que": "Las cuarenta empresas más grandes de América Latina, sobre todo de Brasil y México.",
-"p": "america latina latinoamerica brasil mexico"
-},
-"FXI": {
-"n": "China",
-"que": "Cincuenta empresas grandes de China que cotizan en Hong Kong.",
-"p": "china hong kong"
-},
-"MCHI": {
-"n": "China, más amplio",
-"que": "Cientos de empresas chinas, grandes y medianas.",
-"p": "china"
-},
-"KWEB": {
-"n": "Internet de China",
-"que": "Empresas chinas de internet, como Tencent y Alibaba.",
-"p": "china internet tecnologia"
-},
-"INDA": {
-"n": "India",
-"que": "Empresas grandes y medianas de la India.",
-"p": "india"
-},
-"EWJ": {
-"n": "Japón",
-"que": "Empresas grandes y medianas de Japón.",
-"p": "japon nikkei"
-},
-"EWY": {
-"n": "Corea del Sur",
-"que": "Empresas grandes y medianas de Corea del Sur, con mucho peso de Samsung.",
-"p": "corea del sur kospi"
-},
-"EWT": {
-"n": "Taiwán",
-"que": "Empresas de Taiwán, con mucho peso de TSMC.",
-"p": "taiwan chips"
-},
-"VGK": {
-"n": "Europa",
-"que": "Empresas grandes de Europa, con el Reino Unido y Suiza.",
-"p": "europa"
-},
-"EZU": {
-"n": "Zona euro",
-"que": "Empresas grandes de los países que usan el euro.",
-"p": "europa zona euro"
-},
-"EWG": {
-"n": "Alemania",
-"que": "Empresas grandes de Alemania.",
-"p": "alemania dax"
-},
-"EWU": {
-"n": "Reino Unido",
-"que": "Empresas grandes del Reino Unido.",
-"p": "reino unido inglaterra"
-},
-"EWP": {
-"n": "España",
-"que": "Empresas grandes de España.",
-"p": "españa ibex"
-},
-"EWQ": {
-"n": "Francia",
-"que": "Empresas grandes de Francia.",
-"p": "francia"
-},
-"XLK": {
-"n": "Tecnología",
-"que": "Las empresas de tecnología del S&P 500.",
-"p": "tecnologia sector"
-},
-"VGT": {
-"n": "Tecnología (Vanguard)",
-"que": "Cientos de empresas de tecnología de Estados Unidos, grandes y chicas.",
-"p": "tecnologia sector vanguard"
-},
-"SMH": {
-"n": "Chips",
-"que": "Las 25 empresas de chips más importantes que cotizan en Estados Unidos.",
-"p": "chips semiconductores tecnologia inteligencia artificial ia"
-},
-"SOXX": {
-"n": "Chips (iShares)",
-"que": "Treinta empresas de chips que cotizan en Estados Unidos.",
-"p": "chips semiconductores tecnologia inteligencia artificial ia"
-},
-"AIQ": {
-"n": "Inteligencia artificial",
-"que": "Empresas que desarrollan inteligencia artificial o la usan mucho.",
-"p": "inteligencia artificial ia tecnologia"
-},
-"BOTZ": {
-"n": "Robots e inteligencia artificial",
-"que": "Empresas que fabrican robots y máquinas automáticas.",
-"p": "robots robotica inteligencia artificial ia automatizacion"
-},
-"IGV": {
-"n": "Programas de computación",
-"que": "Empresas que hacen software.",
-"p": "software programas tecnologia"
-},
-"CIBR": {
-"n": "Ciberseguridad",
-"que": "Empresas que protegen computadoras y redes.",
-"p": "ciberseguridad seguridad informatica tecnologia"
-},
-"ARKK": {
-"n": "Innovación (ARK)",
-"que": "Unas pocas empresas jóvenes elegidas por la firma ARK. Se mueve mucho.",
-"p": "innovacion ark cathie wood"
-},
-"XLF": {
-"n": "Bancos y finanzas",
-"que": "Las empresas financieras del S&P 500: bancos, aseguradoras, tarjetas.",
-"p": "bancos finanzas financiero sector"
-},
-"KBE": {
-"n": "Bancos",
-"que": "Bancos de Estados Unidos, con pesos parecidos.",
-"p": "bancos"
-},
-"XLV": {
-"n": "Salud",
-"que": "Las empresas de salud del S&P 500.",
-"p": "salud farmaceuticas laboratorios sector"
-},
-"IBB": {
-"n": "Biotecnología",
-"que": "Empresas de biotecnología que cotizan en Nasdaq.",
-"p": "biotecnologia salud laboratorios"
-},
-"XLE": {
-"n": "Energía",
-"que": "Las empresas de petróleo y gas del S&P 500.",
-"p": "energia petroleo gas petroleras sector"
-},
-"XOP": {
-"n": "Petroleras que extraen",
-"que": "Empresas que buscan y extraen petróleo y gas en Estados Unidos.",
-"p": "petroleo gas petroleras energia"
-},
-"XLY": {
-"n": "Consumo no básico",
-"que": "Empresas del S&P 500 que venden lo que se puede postergar: autos, ropa, compras por internet.",
-"p": "consumo sector autos ropa"
-},
-"XLP": {
-"n": "Consumo básico",
-"que": "Empresas del S&P 500 que venden alimentos, bebidas y artículos del hogar.",
-"p": "consumo basico alimentos bebidas sector defensivo"
-},
-"XLI": {
-"n": "Industria",
-"que": "Las empresas industriales del S&P 500.",
-"p": "industria sector"
-},
-"XLU": {
-"n": "Luz, gas y agua",
-"que": "Las empresas de servicios públicos del S&P 500.",
-"p": "luz electricidad servicios publicos sector defensivo"
-},
-"XLB": {
-"n": "Materiales",
-"que": "Las empresas de químicos, minería y materiales del S&P 500.",
-"p": "materiales mineria quimicas sector"
-},
-"XLC": {
-"n": "Comunicaciones",
-"que": "Las empresas de comunicación del S&P 500, con mucho peso de Meta y Google.",
-"p": "comunicaciones medios sector"
-},
-"XLRE": {
-"n": "Inmuebles",
-"que": "Las empresas inmobiliarias del S&P 500.",
-"p": "inmuebles inmobiliario propiedades reit sector"
-},
-"VNQ": {
-"n": "Inmuebles (Vanguard)",
-"que": "Empresas de Estados Unidos que tienen y alquilan propiedades.",
-"p": "inmuebles inmobiliario propiedades reit alquileres"
-},
-"ITA": {
-"n": "Defensa y aviones",
-"que": "Empresas de Estados Unidos que fabrican aviones y armas.",
-"p": "defensa armas aviones aeroespacial"
-},
-"JETS": {
-"n": "Aerolíneas",
-"que": "Aerolíneas de todo el mundo, sobre todo de Estados Unidos.",
-"p": "aerolineas aviones viajes turismo"
-},
-"URA": {
-"n": "Uranio",
-"que": "Empresas que extraen uranio o trabajan con energía nuclear.",
-"p": "uranio nuclear energia mineria"
-},
-"LIT": {
-"n": "Litio y baterías",
-"que": "Empresas que extraen litio o fabrican baterías.",
-"p": "litio baterias autos electricos mineria"
-},
-"COPX": {
-"n": "Cobre",
-"que": "Empresas de todo el mundo que extraen cobre.",
-"p": "cobre mineria mineras"
-},
-"ICLN": {
-"n": "Energía limpia",
-"que": "Empresas de energía solar, eólica y otras renovables.",
-"p": "energia limpia solar eolica renovable"
-},
-"GDX": {
-"n": "Mineras de oro",
-"que": "Empresas que extraen oro. Se mueven más que el oro.",
-"p": "oro mineras mineria"
-},
-"GLD": {
-"n": "Oro",
-"que": "Tiene lingotes de oro: sigue el precio del metal.",
-"p": "oro metal lingotes"
-},
-"IAU": {
-"n": "Oro (iShares)",
-"que": "Tiene lingotes de oro y cobra menos que GLD.",
-"p": "oro metal lingotes"
-},
-"SLV": {
-"n": "Plata",
-"que": "Tiene lingotes de plata: sigue el precio del metal.",
-"p": "plata metal"
-},
-"USO": {
-"n": "Petróleo",
-"que": "Usa contratos a futuro de petróleo. A largo plazo suele alejarse del precio del barril.",
-"p": "petroleo crudo barril"
-},
-"DBC": {
-"n": "Materias primas",
-"que": "Contratos de petróleo, metales y granos, todo junto.",
-"p": "materias primas commodities granos soja petroleo"
-},
-"DBA": {
-"n": "Granos y alimentos",
-"que": "Contratos de soja, maíz, trigo, café, ganado y otros productos del campo.",
-"p": "granos soja maiz trigo campo agro alimentos"
-},
-"IBIT": {
-"n": "Bitcoin",
-"que": "Tiene bitcoins: sigue su precio.",
-"p": "bitcoin btc cripto criptomonedas"
-},
-"ETHA": {
-"n": "Ether",
-"que": "Tiene ether, la moneda de la red Ethereum: sigue su precio.",
-"p": "ether ethereum eth cripto criptomonedas"
-},
-"SCHD": {
-"n": "Empresas que pagan dividendos",
-"que": "Cien empresas de Estados Unidos que pagan dividendos hace años.",
-"p": "dividendos renta"
-},
-"VYM": {
-"n": "Dividendos altos",
-"que": "Cientos de empresas de Estados Unidos que pagan más dividendos que el promedio.",
-"p": "dividendos renta"
-},
-"VIG": {
-"n": "Dividendos que crecen",
-"que": "Empresas de Estados Unidos que aumentan su dividendo todos los años.",
-"p": "dividendos crecientes renta"
-},
-"VUG": {
-"n": "Empresas de crecimiento",
-"que": "Empresas grandes de Estados Unidos que crecen rápido y suelen ser caras.",
-"p": "crecimiento growth"
-},
-"VTV": {
-"n": "Empresas de valor",
-"que": "Empresas grandes de Estados Unidos que cotizan baratas para lo que ganan.",
-"p": "valor value"
-},
-"TLT": {
-"n": "Bonos largos de Estados Unidos",
-"que": "Bonos del Tesoro de Estados Unidos a más de 20 años. Se mueven mucho cuando cambian las tasas.",
-"p": "bonos tesoro treasury estados unidos eeuu largo plazo deuda"
-},
-"IEF": {
-"n": "Bonos de Estados Unidos a 7-10 años",
-"que": "Bonos del Tesoro de Estados Unidos de plazo medio.",
-"p": "bonos tesoro treasury estados unidos eeuu deuda"
-},
-"SHY": {
-"n": "Bonos cortos de Estados Unidos",
-"que": "Bonos del Tesoro de Estados Unidos que vencen en uno a tres años.",
-"p": "bonos tesoro treasury estados unidos eeuu corto plazo deuda"
-},
-"SGOV": {
-"n": "Letras de Estados Unidos",
-"que": "Letras del Tesoro de Estados Unidos de hasta tres meses. Casi no se mueve.",
-"p": "letras tesoro treasury bills estados unidos eeuu corto plazo efectivo"
-},
-"BIL": {
-"n": "Letras de Estados Unidos (SPDR)",
-"que": "Letras del Tesoro de Estados Unidos de uno a tres meses. Casi no se mueve.",
-"p": "letras tesoro treasury bills estados unidos eeuu corto plazo efectivo"
-},
-"TIP": {
-"n": "Bonos de Estados Unidos ajustados por inflación",
-"que": "Bonos del Tesoro que se ajustan por la inflación de Estados Unidos.",
-"p": "bonos inflacion tips tesoro estados unidos eeuu"
-},
-"BND": {
-"n": "Todos los bonos de Estados Unidos",
-"que": "Miles de bonos seguros del Estado y de empresas de Estados Unidos.",
-"p": "bonos estados unidos eeuu total deuda"
-},
-"AGG": {
-"n": "Todos los bonos de Estados Unidos (iShares)",
-"que": "Miles de bonos seguros del Estado y de empresas de Estados Unidos.",
-"p": "bonos estados unidos eeuu total deuda"
-},
-"LQD": {
-"n": "Bonos de empresas seguras",
-"que": "Bonos de empresas de Estados Unidos con buena calificación.",
-"p": "bonos empresas corporativos estados unidos eeuu"
-},
-"HYG": {
-"n": "Bonos de empresas de más riesgo",
-"que": "Bonos de empresas de Estados Unidos con baja calificación. Pagan más y tienen más riesgo.",
-"p": "bonos empresas corporativos basura alto rendimiento high yield estados unidos eeuu"
-},
-"EMB": {
-"n": "Bonos de países emergentes",
-"que": "Bonos en dólares de países emergentes, entre ellos la Argentina.",
-"p": "bonos emergentes paises deuda argentina"
-},
-"BNDX": {
-"n": "Bonos del mundo sin Estados Unidos",
-"que": "Bonos seguros de otros países, sobre todo de Europa y Japón.",
-"p": "bonos mundo internacional europa japon"
-},
-"SH": {
-"n": "S&P 500 al revés",
-"que": "Sube cuando el S&P 500 baja en el día. A más de un día, el resultado se desvía.",
-"p": "inverso baja s&p 500 short"
-},
-"SSO": {
-"n": "S&P 500 por dos",
-"que": "Busca mover el doble que el S&P 500 en el día. A más de un día, el resultado se desvía.",
-"p": "apalancado doble s&p 500"
-},
-"TQQQ": {
-"n": "Nasdaq 100 por tres",
-"que": "Busca mover el triple que el Nasdaq 100 en el día. A más de un día, el resultado se desvía y puede perder muchísimo.",
-"p": "apalancado triple nasdaq"
-},
-"SQQQ": {
-"n": "Nasdaq 100 al revés, por tres",
-"que": "Sube el triple de lo que baja el Nasdaq 100 en el día. A más de un día, suele perder.",
-"p": "inverso apalancado triple nasdaq baja short"
-}
+ "SPY": {"n": "S&P 500", "que": "Las 500 empresas más grandes de Estados Unidos.", "p": "s&p 500 sp500 estados unidos eeuu grandes indice", "g": "Índices de Estados Unidos y del mundo"},
+ "VOO": {"n": "S&P 500 (Vanguard)", "que": "Las 500 empresas más grandes de Estados Unidos, con un costo muy bajo.", "p": "s&p 500 sp500 estados unidos eeuu indice vanguard", "g": "Índices de Estados Unidos y del mundo"},
+ "IVV": {"n": "S&P 500 (iShares)", "que": "Las 500 empresas más grandes de Estados Unidos, con un costo muy bajo.", "p": "s&p 500 sp500 estados unidos eeuu indice ishares", "g": "Índices de Estados Unidos y del mundo"},
+ "RSP": {"n": "S&P 500, todas con el mismo peso", "que": "Las 500 empresas del S&P 500, con la misma plata en cada una: las gigantes pesan igual que las demás.", "p": "s&p 500 sp500 mismo peso equiponderado", "g": "Índices de Estados Unidos y del mundo"},
+ "QQQ": {"n": "Nasdaq 100", "que": "Las 100 empresas más grandes de la bolsa Nasdaq que no son financieras. Mucha tecnología.", "p": "nasdaq tecnologia estados unidos eeuu indice", "g": "Índices de Estados Unidos y del mundo"},
+ "DIA": {"n": "Dow Jones", "que": "Treinta empresas grandes y tradicionales de Estados Unidos.", "p": "dow jones estados unidos eeuu indice", "g": "Índices de Estados Unidos y del mundo"},
+ "IWM": {"n": "Russell 2000", "que": "Unas 2.000 empresas chicas de Estados Unidos.", "p": "russell empresas chicas pequeñas estados unidos eeuu indice", "g": "Índices de Estados Unidos y del mundo"},
+ "VTI": {"n": "Todas las acciones de Estados Unidos", "que": "Miles de empresas de Estados Unidos, grandes y chicas.", "p": "estados unidos eeuu total mercado", "g": "Índices de Estados Unidos y del mundo"},
+ "VT": {"n": "Acciones de todo el mundo", "que": "Miles de empresas de países ricos y emergentes, en un solo fondo.", "p": "mundo global todo el mundo mundial", "g": "Índices de Estados Unidos y del mundo"},
+ "ACWI": {"n": "Acciones de todo el mundo (iShares)", "que": "Empresas grandes y medianas de países ricos y emergentes.", "p": "mundo global mundial", "g": "Índices de Estados Unidos y del mundo"},
+ "VXUS": {"n": "El mundo sin Estados Unidos", "que": "Miles de empresas de todos los países menos Estados Unidos.", "p": "mundo sin estados unidos internacional", "g": "Índices de Estados Unidos y del mundo"},
+ "EFA": {"n": "Países ricos sin Estados Unidos", "que": "Empresas de Europa, Japón, Australia y otros países desarrollados.", "p": "europa japon desarrollados internacional", "g": "Índices de Estados Unidos y del mundo"},
+ "EEM": {"n": "Países emergentes", "que": "Empresas de China, Taiwán, India, Corea, Brasil y otros países emergentes.", "p": "emergentes china india brasil taiwan", "g": "Índices de Estados Unidos y del mundo"},
+ "VWO": {"n": "Países emergentes (Vanguard)", "que": "Miles de empresas de China, Taiwán, India, Brasil y otros países emergentes.", "p": "emergentes china india brasil taiwan", "g": "Índices de Estados Unidos y del mundo"},
+ "ARGT": {"n": "Argentina", "que": "Empresas argentinas que cotizan en Estados Unidos y otras con negocios en el país.", "p": "argentina", "g": "Países y regiones"},
+ "EWZ": {"n": "Brasil", "que": "Las empresas más grandes de Brasil.", "p": "brasil bovespa", "g": "Países y regiones"},
+ "EWW": {"n": "México", "que": "Las empresas más grandes de México.", "p": "mexico", "g": "Países y regiones"},
+ "ECH": {"n": "Chile", "que": "Las empresas más grandes de Chile.", "p": "chile", "g": "Países y regiones"},
+ "ILF": {"n": "América Latina", "que": "Las cuarenta empresas más grandes de América Latina, sobre todo de Brasil y México.", "p": "america latina latinoamerica brasil mexico", "g": "Países y regiones"},
+ "FXI": {"n": "China", "que": "Cincuenta empresas grandes de China que cotizan en Hong Kong.", "p": "china hong kong", "g": "Países y regiones"},
+ "MCHI": {"n": "China, más amplio", "que": "Cientos de empresas chinas, grandes y medianas.", "p": "china", "g": "Países y regiones"},
+ "KWEB": {"n": "Internet de China", "que": "Empresas chinas de internet, como Tencent y Alibaba.", "p": "china internet tecnologia", "g": "Países y regiones"},
+ "INDA": {"n": "India", "que": "Empresas grandes y medianas de la India.", "p": "india", "g": "Países y regiones"},
+ "EWJ": {"n": "Japón", "que": "Empresas grandes y medianas de Japón.", "p": "japon nikkei", "g": "Países y regiones"},
+ "EWY": {"n": "Corea del Sur", "que": "Empresas grandes y medianas de Corea del Sur, con mucho peso de Samsung.", "p": "corea del sur kospi", "g": "Países y regiones"},
+ "EWT": {"n": "Taiwán", "que": "Empresas de Taiwán, con mucho peso de TSMC.", "p": "taiwan chips", "g": "Países y regiones"},
+ "VGK": {"n": "Europa", "que": "Empresas grandes de Europa, con el Reino Unido y Suiza.", "p": "europa", "g": "Países y regiones"},
+ "EZU": {"n": "Zona euro", "que": "Empresas grandes de los países que usan el euro.", "p": "europa zona euro", "g": "Países y regiones"},
+ "EWG": {"n": "Alemania", "que": "Empresas grandes de Alemania.", "p": "alemania dax", "g": "Países y regiones"},
+ "EWU": {"n": "Reino Unido", "que": "Empresas grandes del Reino Unido.", "p": "reino unido inglaterra", "g": "Países y regiones"},
+ "EWP": {"n": "España", "que": "Empresas grandes de España.", "p": "españa ibex", "g": "Países y regiones"},
+ "EWQ": {"n": "Francia", "que": "Empresas grandes de Francia.", "p": "francia", "g": "Países y regiones"},
+ "XLK": {"n": "Tecnología", "que": "Las empresas de tecnología del S&P 500.", "p": "tecnologia sector", "g": "Tecnología"},
+ "VGT": {"n": "Tecnología (Vanguard)", "que": "Cientos de empresas de tecnología de Estados Unidos, grandes y chicas.", "p": "tecnologia sector vanguard", "g": "Tecnología"},
+ "SMH": {"n": "Chips", "que": "Las 25 empresas de chips más importantes que cotizan en Estados Unidos.", "p": "chips semiconductores tecnologia inteligencia artificial ia", "g": "Tecnología"},
+ "SOXX": {"n": "Chips (iShares)", "que": "Treinta empresas de chips que cotizan en Estados Unidos.", "p": "chips semiconductores tecnologia inteligencia artificial ia", "g": "Tecnología"},
+ "AIQ": {"n": "Inteligencia artificial", "que": "Empresas que desarrollan inteligencia artificial o la usan mucho.", "p": "inteligencia artificial ia tecnologia", "g": "Tecnología"},
+ "BOTZ": {"n": "Robots e inteligencia artificial", "que": "Empresas que fabrican robots y máquinas automáticas.", "p": "robots robotica inteligencia artificial ia automatizacion", "g": "Tecnología"},
+ "IGV": {"n": "Programas de computación", "que": "Empresas que hacen software.", "p": "software programas tecnologia", "g": "Tecnología"},
+ "CIBR": {"n": "Ciberseguridad", "que": "Empresas que protegen computadoras y redes.", "p": "ciberseguridad seguridad informatica tecnologia", "g": "Tecnología"},
+ "ARKK": {"n": "Innovación (ARK)", "que": "Unas pocas empresas jóvenes elegidas por la firma ARK. Se mueve mucho.", "p": "innovacion ark cathie wood", "g": "Tecnología"},
+ "XLF": {"n": "Bancos y finanzas", "que": "Las empresas financieras del S&P 500: bancos, aseguradoras, tarjetas.", "p": "bancos finanzas financiero sector", "g": "Otros sectores"},
+ "KBE": {"n": "Bancos", "que": "Bancos de Estados Unidos, con pesos parecidos.", "p": "bancos", "g": "Otros sectores"},
+ "XLV": {"n": "Salud", "que": "Las empresas de salud del S&P 500.", "p": "salud farmaceuticas laboratorios sector", "g": "Otros sectores"},
+ "IBB": {"n": "Biotecnología", "que": "Empresas de biotecnología que cotizan en Nasdaq.", "p": "biotecnologia salud laboratorios", "g": "Otros sectores"},
+ "XLE": {"n": "Energía", "que": "Las empresas de petróleo y gas del S&P 500.", "p": "energia petroleo gas petroleras sector", "g": "Otros sectores"},
+ "XOP": {"n": "Petroleras que extraen", "que": "Empresas que buscan y extraen petróleo y gas en Estados Unidos.", "p": "petroleo gas petroleras energia", "g": "Otros sectores"},
+ "XLY": {"n": "Consumo no básico", "que": "Empresas del S&P 500 que venden lo que se puede postergar: autos, ropa, compras por internet.", "p": "consumo sector autos ropa", "g": "Otros sectores"},
+ "XLP": {"n": "Consumo básico", "que": "Empresas del S&P 500 que venden alimentos, bebidas y artículos del hogar.", "p": "consumo basico alimentos bebidas sector defensivo", "g": "Otros sectores"},
+ "XLI": {"n": "Industria", "que": "Las empresas industriales del S&P 500.", "p": "industria sector", "g": "Otros sectores"},
+ "XLU": {"n": "Luz, gas y agua", "que": "Las empresas de servicios públicos del S&P 500.", "p": "luz electricidad servicios publicos sector defensivo", "g": "Otros sectores"},
+ "XLB": {"n": "Materiales", "que": "Las empresas de químicos, minería y materiales del S&P 500.", "p": "materiales mineria quimicas sector", "g": "Otros sectores"},
+ "XLC": {"n": "Comunicaciones", "que": "Las empresas de comunicación del S&P 500, con mucho peso de Meta y Google.", "p": "comunicaciones medios sector", "g": "Otros sectores"},
+ "XLRE": {"n": "Inmuebles", "que": "Las empresas inmobiliarias del S&P 500.", "p": "inmuebles inmobiliario propiedades reit sector", "g": "Otros sectores"},
+ "VNQ": {"n": "Inmuebles (Vanguard)", "que": "Empresas de Estados Unidos que tienen y alquilan propiedades.", "p": "inmuebles inmobiliario propiedades reit alquileres", "g": "Otros sectores"},
+ "ITA": {"n": "Defensa y aviones", "que": "Empresas de Estados Unidos que fabrican aviones y armas.", "p": "defensa armas aviones aeroespacial", "g": "Otros sectores"},
+ "JETS": {"n": "Aerolíneas", "que": "Aerolíneas de todo el mundo, sobre todo de Estados Unidos.", "p": "aerolineas aviones viajes turismo", "g": "Otros sectores"},
+ "URA": {"n": "Uranio", "que": "Empresas que extraen uranio o trabajan con energía nuclear.", "p": "uranio nuclear energia mineria", "g": "Otros sectores"},
+ "LIT": {"n": "Litio y baterías", "que": "Empresas que extraen litio o fabrican baterías.", "p": "litio baterias autos electricos mineria", "g": "Otros sectores"},
+ "COPX": {"n": "Cobre", "que": "Empresas de todo el mundo que extraen cobre.", "p": "cobre mineria mineras", "g": "Otros sectores"},
+ "ICLN": {"n": "Energía limpia", "que": "Empresas de energía solar, eólica y otras renovables.", "p": "energia limpia solar eolica renovable", "g": "Otros sectores"},
+ "GDX": {"n": "Mineras de oro", "que": "Empresas que extraen oro. Se mueven más que el oro.", "p": "oro mineras mineria", "g": "Otros sectores"},
+ "GLD": {"n": "Oro", "que": "Tiene lingotes de oro: sigue el precio del metal.", "p": "oro metal lingotes", "g": "Oro, petróleo y otras materias primas"},
+ "IAU": {"n": "Oro (iShares)", "que": "Tiene lingotes de oro y cobra menos que GLD.", "p": "oro metal lingotes", "g": "Oro, petróleo y otras materias primas"},
+ "SLV": {"n": "Plata", "que": "Tiene lingotes de plata: sigue el precio del metal.", "p": "plata metal", "g": "Oro, petróleo y otras materias primas"},
+ "USO": {"n": "Petróleo", "que": "Usa contratos a futuro de petróleo. A largo plazo suele alejarse del precio del barril.", "p": "petroleo crudo barril", "g": "Oro, petróleo y otras materias primas"},
+ "DBC": {"n": "Materias primas", "que": "Contratos de petróleo, metales y granos, todo junto.", "p": "materias primas commodities granos soja petroleo", "g": "Oro, petróleo y otras materias primas"},
+ "DBA": {"n": "Granos y alimentos", "que": "Contratos de soja, maíz, trigo, café, ganado y otros productos del campo.", "p": "granos soja maiz trigo campo agro alimentos", "g": "Oro, petróleo y otras materias primas"},
+ "IBIT": {"n": "Bitcoin", "que": "Tiene bitcoins: sigue su precio.", "p": "bitcoin btc cripto criptomonedas", "g": "Criptomonedas"},
+ "ETHA": {"n": "Ether", "que": "Tiene ether, la moneda de la red Ethereum: sigue su precio.", "p": "ether ethereum eth cripto criptomonedas", "g": "Criptomonedas"},
+ "SCHD": {"n": "Empresas que pagan dividendos", "que": "Cien empresas de Estados Unidos que pagan dividendos hace años.", "p": "dividendos renta", "g": "Dividendos, crecimiento y valor"},
+ "VYM": {"n": "Dividendos altos", "que": "Cientos de empresas de Estados Unidos que pagan más dividendos que el promedio.", "p": "dividendos renta", "g": "Dividendos, crecimiento y valor"},
+ "VIG": {"n": "Dividendos que crecen", "que": "Empresas de Estados Unidos que aumentan su dividendo todos los años.", "p": "dividendos crecientes renta", "g": "Dividendos, crecimiento y valor"},
+ "VUG": {"n": "Empresas de crecimiento", "que": "Empresas grandes de Estados Unidos que crecen rápido y suelen ser caras.", "p": "crecimiento growth", "g": "Dividendos, crecimiento y valor"},
+ "VTV": {"n": "Empresas de valor", "que": "Empresas grandes de Estados Unidos que cotizan baratas para lo que ganan.", "p": "valor value", "g": "Dividendos, crecimiento y valor"},
+ "TLT": {"n": "Bonos largos de Estados Unidos", "que": "Bonos del Tesoro de Estados Unidos a más de 20 años. Se mueven mucho cuando cambian las tasas.", "p": "bonos tesoro treasury estados unidos eeuu largo plazo deuda", "g": "Bonos"},
+ "IEF": {"n": "Bonos de Estados Unidos a 7-10 años", "que": "Bonos del Tesoro de Estados Unidos de plazo medio.", "p": "bonos tesoro treasury estados unidos eeuu deuda", "g": "Bonos"},
+ "SHY": {"n": "Bonos cortos de Estados Unidos", "que": "Bonos del Tesoro de Estados Unidos que vencen en uno a tres años.", "p": "bonos tesoro treasury estados unidos eeuu corto plazo deuda", "g": "Bonos"},
+ "SGOV": {"n": "Letras de Estados Unidos", "que": "Letras del Tesoro de Estados Unidos de hasta tres meses. Casi no se mueve.", "p": "letras tesoro treasury bills estados unidos eeuu corto plazo efectivo", "g": "Bonos"},
+ "BIL": {"n": "Letras de Estados Unidos (SPDR)", "que": "Letras del Tesoro de Estados Unidos de uno a tres meses. Casi no se mueve.", "p": "letras tesoro treasury bills estados unidos eeuu corto plazo efectivo", "g": "Bonos"},
+ "TIP": {"n": "Bonos de Estados Unidos ajustados por inflación", "que": "Bonos del Tesoro que se ajustan por la inflación de Estados Unidos.", "p": "bonos inflacion tips tesoro estados unidos eeuu", "g": "Bonos"},
+ "BND": {"n": "Todos los bonos de Estados Unidos", "que": "Miles de bonos seguros del Estado y de empresas de Estados Unidos.", "p": "bonos estados unidos eeuu total deuda", "g": "Bonos"},
+ "AGG": {"n": "Todos los bonos de Estados Unidos (iShares)", "que": "Miles de bonos seguros del Estado y de empresas de Estados Unidos.", "p": "bonos estados unidos eeuu total deuda", "g": "Bonos"},
+ "LQD": {"n": "Bonos de empresas seguras", "que": "Bonos de empresas de Estados Unidos con buena calificación.", "p": "bonos empresas corporativos estados unidos eeuu", "g": "Bonos"},
+ "HYG": {"n": "Bonos de empresas de más riesgo", "que": "Bonos de empresas de Estados Unidos con baja calificación. Pagan más y tienen más riesgo.", "p": "bonos empresas corporativos basura alto rendimiento high yield estados unidos eeuu", "g": "Bonos"},
+ "EMB": {"n": "Bonos de países emergentes", "que": "Bonos en dólares de países emergentes, entre ellos la Argentina.", "p": "bonos emergentes paises deuda argentina", "g": "Bonos"},
+ "BNDX": {"n": "Bonos del mundo sin Estados Unidos", "que": "Bonos seguros de otros países, sobre todo de Europa y Japón.", "p": "bonos mundo internacional europa japon", "g": "Bonos"},
+ "SH": {"n": "S&P 500 al revés", "que": "Sube cuando el S&P 500 baja en el día. A más de un día, el resultado se desvía.", "p": "inverso baja s&p 500 short", "g": "Al revés y multiplicados"},
+ "SSO": {"n": "S&P 500 por dos", "que": "Busca mover el doble que el S&P 500 en el día. A más de un día, el resultado se desvía.", "p": "apalancado doble s&p 500", "g": "Al revés y multiplicados"},
+ "TQQQ": {"n": "Nasdaq 100 por tres", "que": "Busca mover el triple que el Nasdaq 100 en el día. A más de un día, el resultado se desvía y puede perder muchísimo.", "p": "apalancado triple nasdaq", "g": "Al revés y multiplicados"},
+ "SQQQ": {"n": "Nasdaq 100 al revés, por tres", "que": "Sube el triple de lo que baja el Nasdaq 100 en el día. A más de un día, suele perder.", "p": "inverso apalancado triple nasdaq baja short", "g": "Al revés y multiplicados"}
 }

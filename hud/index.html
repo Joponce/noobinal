@@ -68,11 +68,11 @@ if (!location.protocol.startsWith("http")) {
   <h1><a href="#"><img src="/icono-48.png?v=3" alt="" width="34" height="34">Noobinal</a><span id="aviso-carga" class="solo-lector" role="status"></span></h1>
   <nav aria-label="Secciones"><a href="#" id="irMercados" aria-current="page">Mercados</a><a href="#watchlist" id="irWatch">Watch list</a><a href="#movidas" id="irMovidas">Qué se mueve</a><a href="#noticias" id="irNoticias">Noticias</a><a href="#agenda" id="irAgenda">Agenda</a><a href="#comparar" id="irComparar">Comparar</a><a href="#economia" id="irBonos">Economía y bonos</a><a href="#derivados" id="irDerivados">Derivados</a><a href="#portafolio" id="irPortafolio">Portafolio</a></nav>
   <form id="buscador" role="search" autocomplete="off">
-    <input id="busca" type="search" placeholder="Empresas, ETF, fondos o bonos" aria-label="Buscar una empresa, un ETF, un fondo o un bono por nombre o símbolo" role="combobox" aria-expanded="false" aria-controls="hallazgos">
-    <div id="panel-busca" class="sugerencias panel-busca" hidden><div id="tipos-busca" class="grupo" role="group" aria-label="Qué buscar"></div><ul id="hallazgos" role="listbox" aria-label="Resultados"></ul></div>
+    <input id="busca" type="search" placeholder="Empresas, fondos, bonos o commodities" aria-label="Buscar una empresa, un ETF, un fondo, un bono o un commodity por nombre o símbolo" role="combobox" aria-expanded="false" aria-controls="hallazgos">
+    <div id="panel-busca" class="sugerencias panel-busca" hidden><div id="tipos-busca" class="grupo" role="group" aria-label="Qué buscar"></div><div id="partes-busca" role="group" aria-label="Qué parte ver" hidden></div><ul id="hallazgos" role="listbox" aria-label="Resultados"></ul></div>
   </form>
   <span id="reloj"></span>
-  <a id="irCelular" href="#celular" title="Usar en el celular" aria-label="Usar en el celular"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="5.5" y="2" width="9" height="16" rx="2"/><path d="M9 15.2h2"/></svg></a>
+  <a id="irCelular" href="#google" title="Tu cuenta y tu celular" aria-label="Tu cuenta y tu celular"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="6.6" r="3.6"/><path d="M3.2 17.5a6.8 6.8 0 0 1 13.6 0"/></svg></a>
   <button id="tema" type="button"><svg class="luna" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 12.2A7 7 0 0 1 7.8 3.5a7 7 0 1 0 8.7 8.7z"/></svg><svg class="sol" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.4"/><path d="M10 2v1.6M10 16.4V18M2 10h1.6M16.4 10H18M4.3 4.3l1.2 1.2M14.5 14.5l1.2 1.2M4.3 15.7l1.2-1.2M14.5 5.5l1.2-1.2"/></svg></button>
 </header>
 
@@ -119,6 +119,7 @@ if (!location.protocol.startsWith("http")) {
 <article id="watchlist" hidden></article>
 <article id="derivados" hidden></article>
 <article id="celular" hidden></article>
+<article id="nube" hidden></article>
 <article id="ficha" hidden></article>
 <div id="bajar" hidden></div>
 <footer id="pie"><details><summary>Conectando con las fuentes de precios…</summary><ul></ul><p id="sobre-fuentes"></p></details><details id="version" hidden><summary></summary><ul></ul></details><span>Fuentes gratuitas no oficiales. Solo informativo: no es recomendación de compra o venta.</span></footer>
@@ -409,6 +410,7 @@ ev.addEventListener("fuentes", e => { ultimo = Date.now(); pintarFuentes(JSON.pa
 <script src="/monedas.js"></script>
 <script src="/salidas.js"></script>
 <script src="/celular.js"></script>
+<script src="/nube.js"></script>
 <script src="/bono.js"></script>
 <script src="/fci.js"></script>
 <script src="/ficha.js"></script>

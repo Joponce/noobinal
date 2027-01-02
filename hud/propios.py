@@ -220,7 +220,7 @@ def cierre(s, dia):
         x = fondo(s)
         if not x:
             raise LookupError("Ese fondo ya no figura en la planilla. Poné vos el valor")
-        d, p, m, nombre = "", None, moneda(x), x["n"].lower()
+        d, p, m, nombre = "", None, moneda(x), x["oficial"].lower()
         if x["fecha"] and dia.isoformat() >= x["fecha"]:
             d, p = x["fecha"], x["valor"]
         elif dia >= date(2024, 1, 1):
@@ -232,7 +232,7 @@ def cierre(s, dia):
                 if p:
                     break
         if not p:
-            raise LookupError("No encontramos el valor de este fondo en esa fecha. Poné vos el valor que figura en tu comprobante")
+            raise LookupError("No encontramos cuánto valía este fondo ese día. Poné las cuotapartes y la plata que pusiste, y lo calculamos")
     return {"dia": d, "moneda": m, "hoy": p, "entonces": p, "factor": 1, "cambios": []}
 
 
@@ -248,6 +248,12 @@ def revisar_precio(s, precio, dia):
         raise ValueError(f"El precio va por cada 100 de deuda, y ese parece por cada 1. ¿Quisiste poner {poner(precio * 100)}?")
     if not es_bono(s) and 500 < veces < 2000:
         raise ValueError(f"Ese parece el valor de 1.000 cuotapartes. El de una sola es {poner(precio / 1000)}")
+
+
+def es_el_de_ahora(s, precio, dia):
+    """Si cargaron como precio de compra lo que el fondo vale ahora: la ganancia daría siempre cero."""
+    x = None if es_bono(s) or not dia else fondo(s)
+    return bool(x and x["fecha"] and abs(precio / x["valor"] - 1) < 5e-5 and abs(x["mes"] or 0) > .3 and (date.fromisoformat(x["fecha"]) - dia).days >= 5)
 
 
 def cobrado(s, desde):
@@ -302,6 +308,8 @@ def buscar(q):
     import buscador  # recién acá: buscador usa los mismos módulos
     palabras = [w for w in re.split(r"[\s,;/]+", buscador.plano(q)) if w]
     pide = next((buscador.PIDE[w] for w in palabras if w in buscador.PIDE), None)
+    sueltas, clase = fci.sin_clase(palabras)
+    del_fondo = [w for w in sueltas if w not in buscador.PIDE and w not in buscador.SOBRAN]
     utiles = [w for w in palabras if w not in buscador.PIDE and w not in buscador.SOBRAN]
     if not utiles and (pide not in ("bonos", "fci") or palabras == ["on"]):
         return [], []
@@ -310,7 +318,7 @@ def buscar(q):
     for tipo, f in (("bonos", buscador.los_bonos), ("fci", buscador.los_fci)):
         if pide and pide != tipo:
             continue
-        for p, x in f(utiles):
+        for p, x in f(del_fondo or utiles) if tipo == "fci" else f(utiles):
             if x["s"]:  # con el nombre de una empresa se busca antes su acción que sus bonos
                 de_empresa = tipo == "bonos" and x["s"] not in bonos.fichas and p < 95
                 (fuertes if pide == tipo or p >= 63 and not de_empresa else otros).append((p, tipo, x))
@@ -320,7 +328,7 @@ def buscar(q):
         for _, tipo, x in sorted(l, key=lambda x: -x[0])[:cuantos]:
             if tipo == "fci":
                 cs = clases(x["s"])
-                mia = next((c for c in cs if c[1].lower() == "clase a"), None) or next((c for c in cs if c[0] == "FCI:" + x["s"]), ["FCI:" + x["s"], "", x["nombre"]])  # la A suele ser la de las personas
+                mia = next((c for c in cs if c[1].lower() == f"clase {clase or 'A'}".lower()), None) or next((c for c in cs if c[0] == "FCI:" + x["s"]), ["FCI:" + x["s"], "", x["nombre"]])  # la A suele ser la de las personas
                 salida.append({"s": mia[0], "nombre": x["nombre"], "completo": mia[2], "clases": cs, "bolsa": "fondo común" + (", " + x["detalle"] if x["detalle"] else ""), "local": True, "entero": True})
                 continue
             ms = monedas(x["s"])

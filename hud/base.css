@@ -217,8 +217,8 @@ footer ul{list-style:none;padding:8px 0 4px;display:flex;flex-wrap:wrap;gap:4px 
 #bajar{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px;padding:0 var(--margen) 20px;width:100%;max-width:1760px;margin-inline:auto;font-size:14px;color:var(--medio)}#bajar[hidden]{display:none}#bajar .enlace{padding:8px 0}
 
 /* las otras secciones ocultan lo de Mercados */
-:is(.en-monedas,.en-salidas,.en-ficha,.en-cartera,.en-analisis,.en-cuenta,.en-bonos,.en-economia,.en-dividendos,.en-invertido,.en-noticias,.en-agenda,.en-movidas,.en-mapa,.en-volumen,.en-clima,.en-grandes,.en-celular,.en-cortos,.en-filtros,.en-comparar,.en-watch,.en-derivados) :is(#cambio,#indices,#regiones,.barra-empresas){display:none}
-:is(#monedas,#salidas,#portafolio,#analisis,#cuenta,#bonos,#economia,#dividendos,#invertido,#noticias,#agenda,#movidas,#mapa,#volumen,#clima,#grandes,#celular,#cortos,#filtros,#comparar,#watchlist,#derivados,#ficha){scroll-margin-top:200px;padding:24px var(--margen) 32px;width:100%;max-width:1760px;margin-inline:auto}
+:is(.en-monedas,.en-salidas,.en-ficha,.en-cartera,.en-analisis,.en-cuenta,.en-bonos,.en-economia,.en-dividendos,.en-invertido,.en-noticias,.en-agenda,.en-movidas,.en-mapa,.en-volumen,.en-clima,.en-grandes,.en-celular,.en-nube,.en-cortos,.en-filtros,.en-comparar,.en-watch,.en-derivados) :is(#cambio,#indices,#regiones,.barra-empresas){display:none}
+:is(#monedas,#salidas,#portafolio,#analisis,#cuenta,#bonos,#economia,#dividendos,#invertido,#noticias,#agenda,#movidas,#mapa,#volumen,#clima,#grandes,#celular,#nube,#cortos,#filtros,#comparar,#watchlist,#derivados,#ficha){scroll-margin-top:200px;padding:24px var(--margen) 32px;width:100%;max-width:1760px;margin-inline:auto}
 
 @media (max-width:1500px){
   :root{--margen:20px} #regiones{gap:28px} #cambio{gap:24px;grid-template-columns:280px minmax(0,1fr)}

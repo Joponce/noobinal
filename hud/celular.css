@@ -2,9 +2,9 @@
 #irCelular{color:inherit;width:38px;height:38px;display:grid;place-items:center;flex:none;border-radius:5px;margin-left:-14px;margin-right:-12px}
 #irCelular:hover{background:color-mix(in srgb,var(--fondo) 45%,transparent)} #irCelular[aria-current]{background:var(--fondo)}
 #irCelular svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-[data-celular] #irCelular{display:none}
-#celular>*{max-width:820px} #celular h3{font:650 20px/1.3 var(--letra-grande);margin-bottom:8px} #celular section{margin-top:32px} #celular p+p{margin-top:8px}
-#celular>.principal{margin:20px 0 16px} #celular>.enlace{margin-top:16px} #celular>.aviso{margin-top:28px} #celular .falla{color:var(--baja);font-weight:600;margin-top:14px} #celular .listo{font-weight:600;margin-top:16px}
+[data-celular]:not([data-app]) #irCelular{display:none}
+:is(#celular,#nube)>*{max-width:820px} :is(#celular,#nube) h3{font:650 20px/1.3 var(--letra-grande);margin-bottom:8px} :is(#celular,#nube) section{margin-top:32px} :is(#celular,#nube) p+p{margin-top:8px}
+:is(#celular,#nube)>.principal{margin:20px 0 16px} :is(#celular,#nube)>.enlace{margin-top:16px} :is(#celular,#nube)>.aviso{margin-top:28px} :is(#celular,#nube) .falla{color:var(--baja);font-weight:600;margin-top:14px} :is(#celular,#nube) .listo{font-weight:600;margin-top:16px}
 .vincular{display:flex;gap:32px;align-items:flex-start} .vincular>div{min-width:0} .qr{flex:none;width:230px;height:230px;background:#fff;border:1px solid var(--linea);border-radius:6px} .qr path{fill:#1f1b25}
 .vincular ol{margin:0;padding-left:22px;display:grid;gap:8px} .vincular .aviso{margin-top:14px} .codigo-celular{font:650 19px/1.2 ui-monospace,Consolas,monospace;letter-spacing:1px;white-space:nowrap}
 .aparatos{list-style:none;margin:0;padding:0} .aparatos li{display:grid;grid-template-columns:1fr auto;gap:0 20px;padding:12px 0;border-bottom:1px solid var(--linea)} .aparatos span{font-weight:600} .aparatos small{grid-row:2;color:var(--medio);font-size:14px} .aparatos .enlace{grid-row:1/3;grid-column:2;align-self:center}
@@ -12,3 +12,6 @@
 @media (min-width:1241px) and (max-width:1460px){#irCelular{margin-left:0}}
 @media (max-width:1240px){#irCelular{margin:0}}
 @media (max-width:640px){.vincular{flex-direction:column}}
+#nube .cab-movidas+p:not(.aviso){margin-top:18px} #nube .conectado{font-size:18px} .conectado svg{width:22px;height:22px;margin:0 8px -4px 0;fill:none;stroke:var(--sube);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:20}
+.recien-conectado svg{animation:tilde .45s .12s var(--sale) backwards} @keyframes tilde{from{stroke-dashoffset:20}}
+@media (max-width:420px){header:has(#irCelular){column-gap:4px} #reloj{font-size:13px} #tema{margin-right:-8px}}

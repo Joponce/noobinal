@@ -1,0 +1,19 @@
+{
+ "fuente": "https://balanz.com/inversiones/fondos/rentabilidades-fci/",
+ "revisado": "2027-01-02",
+ "nota": "Nombre en la planilla de CAFCI, sin la clase, y nombre con el que lo muestra quien lo vende. Cargado a mano: se comprobó que el valor del día coincidiera.",
+ "nombres": {
+  "Balanz Institucional": "Inflation Linked",
+  "Balanz Capital Renta Fija": "Dólar Linked",
+  "Balanz Capital Ahorro": "Ahorro Corto Plazo",
+  "Balanz Retorno Total": "Renta Mixta",
+  "Balanz Ahorro en Dólares": "Corporativo",
+  "Balanz Capital Renta Fija en Dólares": "Soberano",
+  "Balanz Capital Sudamericano": "Latam sin Argentina",
+  "Balanz Capital Estrategia I USD": "Dólar Corto Plazo",
+  "Balanz Performance III": "ONs",
+  "Balanz Credito Privado": "Crédito Privado Corto Plazo",
+  "Balanz Renta Variable Global": "Global",
+  "Balanz Money Market USD": "Money Market en Dólares"
+ }
+}

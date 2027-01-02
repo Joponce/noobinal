@@ -16,9 +16,12 @@
 .panel-busca #hallazgos{list-style:none;padding:0;margin-top:8px;max-height:min(62vh,520px);overflow-y:auto}
 #tipos-busca{display:flex}#tipos-busca button{flex:1 1 auto;padding-inline:8px;font-size:14px}
 .sugerencias .grupo-busca,.sugerencias .grupo-busca:hover{color:var(--texto);font-weight:600;padding-top:12px}
+.panel-busca .fijo,.panel-busca .fijo:hover{position:sticky;top:0;z-index:1;background:var(--fondo);border-radius:0;padding-top:8px;padding-bottom:5px}
+#partes-busca{display:flex;flex-wrap:wrap;gap:2px 16px;padding:10px 10px 0}#partes-busca[hidden]{display:none}#partes-busca button{background:none;border:0;padding:3px 0;font-size:14px;color:var(--medio);box-shadow:inset 0 -2px transparent}#partes-busca button:hover{color:var(--texto)}#partes-busca button[aria-pressed=true]{color:var(--texto);font-weight:600;box-shadow:inset 0 -2px var(--marca)}
 .mas-busca{color:var(--accion)}
 #pais-bonos .caja-tabla :is(th,td):last-child{padding-right:5px}
 #pais-bonos th a.a-la-ficha{color:inherit;text-decoration:none}#pais-bonos th a.a-la-ficha:hover{color:var(--accion);text-decoration:underline}
 @media (max-width:1240px){.panel-busca{left:0;width:100%}}
-@media (max-width:560px){.panel-busca #hallazgos{max-height:50vh}#tipos-busca{flex-wrap:wrap}#tipos-busca button{font-size:13px;padding-inline:6px}.panel-busca li{grid-template-columns:minmax(0,1fr);gap:1px}.panel-busca li span:first-child{white-space:normal}}
+@media (max-width:560px){.panel-busca #hallazgos{max-height:50vh}#tipos-busca button{font-size:12.5px;padding-inline:3px;white-space:nowrap}.panel-busca li{grid-template-columns:minmax(0,1fr);gap:1px}.panel-busca li span:first-child{white-space:normal}}
+@media (max-width:350px){#tipos-busca{flex-wrap:wrap}}
 #ficha .bono .lienzo+.aviso{margin:8px 0 26px;max-width:72ch}

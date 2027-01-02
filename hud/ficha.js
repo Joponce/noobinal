@@ -207,9 +207,10 @@ function dibujar(lienzo, d) {
     const j = Math.round(k / marcas * (d.length - 1)), t = f(d[j][0]); if (t === previa) continue; previa = t;
     g.append(svg("text", {x: x(j), y: alto - 2, "text-anchor": k === 0 ? "start" : k === marcas ? "end" : "middle"}, t));
   }
+  const rumbo = k => k ? Math.sign(c[k] - c[k - 1]) : 0; // contra el precio anterior: pinta el volumen
   const base = H + sep + HV, an = Math.max(1, Math.min(24, w / d.length - (w / d.length > 4 ? 2 : .4)));
   g.append(svg("text", {x: 0, y: H + sep - 8}, "Volumen"), svg("text", {x: w + 8, y: H + sep + 6}, mv >= 1e6 ? num(mv / 1e6, 0, 0) + " M" : num(mv / 1e3, 0, 0) + " mil"));
-  d.forEach((q, k) => { const hv = q[2] / mv * HV; if (hv) g.append(svg("rect", {x: Math.max(0, Math.min(w - an, x(k) - an / 2)), y: base - hv, width: an, height: hv, fill: "var(--volumen)"})); });
+  d.forEach((q, k) => { const hv = q[2] / mv * HV; if (hv) g.append(svg("rect", {x: Math.max(0, Math.min(w - an, x(k) - an / 2)), y: base - hv, width: an, height: hv, fill: `var(--${{"1": "sube", "-1": "baja"}[rumbo(k)] || "volumen"})`, opacity: rumbo(k) ? .75 : 1})); });
   g.append(svg("line", {x1: 0, x2: w, y1: base, y2: base, stroke: "var(--borde)"}));
   g.append(svg("path", {d: "M" + d.map((q, k) => x(k).toFixed(1) + "," + y(q[1]).toFixed(1)).join("L"), fill: "none", stroke: "var(--serie1)", "stroke-width": 2, "stroke-linejoin": "round"}));
   const cruz = svg("line", {y1: 0, y2: base, class: "cruz"}), punto = svg("circle", {r: 5, fill: "var(--serie1)", stroke: "var(--fondo)", "stroke-width": 2, visibility: "hidden"}), globo = crear("div", "globo");
@@ -217,14 +218,14 @@ function dibujar(lienzo, d) {
   const mostrar = e => {
     const r = g.getBoundingClientRect(), k = Math.max(0, Math.min(d.length - 1, Math.round((e.clientX - r.left) / r.width * W / w * (d.length - 1)))), q = d[k], t = new Date(q[0] * 1000);
     cruz.setAttribute("x1", x(k)); cruz.setAttribute("x2", x(k)); punto.setAttribute("cx", x(k)); punto.setAttribute("cy", y(q[1]));
-    globo.replaceChildren(crear("strong", "", plata(q[1], ficha.info.currency)), t.toLocaleDateString("es-AR", {timeZone: zona, day: "numeric", month: "short", year: "numeric"}) + (intra || corto ? " " + hora(t) : largo ? " (semana)" : ""), crear("br"), "Volumen " + grande(q[2]));
+    globo.replaceChildren(crear("strong", "", plata(q[1], ficha.info.currency)), t.toLocaleDateString("es-AR", {timeZone: zona, day: "numeric", month: "short", year: "numeric"}) + (intra || corto ? " " + hora(t) : largo ? " (semana)" : ""), crear("br"), ...(k ? [crear("span", rumbo(k) > 0 ? "sube" : rumbo(k) < 0 ? "baja" : "", signo((q[1] / c[k - 1] - 1) * 100)), crear("br")] : []), "Volumen " + grande(q[2]));
     globo.style.left = Math.max(0, Math.min(W - globo.offsetWidth, x(k) + (x(k) > w / 2 ? -globo.offsetWidth - 14 : 14))) + "px";
     for (const n of [cruz, punto, globo]) n.style.visibility = "visible";
   };
   g.addEventListener("pointermove", mostrar); g.addEventListener("pointerdown", mostrar);
   g.addEventListener("pointerleave", () => { for (const n of [cruz, punto, globo]) n.style.visibility = "hidden"; });
   const cambio = (c.at(-1) / c[0] - 1) * 100;
-  lienzo.replaceChildren(g, globo, parrafo(`En el período: ${signo(cambio)}, de ${num(c[0])} a ${num(c.at(-1))}. No incluye dividendos.`, "aviso"));
+  lienzo.replaceChildren(g, globo, parrafo(`En el período: ${signo(cambio)}, de ${num(c[0])} a ${num(c.at(-1))}. No incluye dividendos.${mv > 1 ? " El volumen va en verde si el precio subió y en rojo si bajó." : ""}`, "aviso"));
 }
 
 // ---------- ¿vale lo que cuesta? ----------
@@ -519,7 +520,7 @@ document.addEventListener("click", () => { if (!actual) alturas[desde] = scrollY
 // dirección: [clase del cuerpo, quién la muestra, botón del menú, título de la pestaña]
 const SECCIONES = {"#watchlist": ["en-watch", verWatch, "irWatch", "Watch list"], "#movidas": ["en-movidas", verMovidas, "irMovidas", "Qué se mueve"], "#mapa": ["en-mapa", verMapa, "irMovidas", "Mapa de calor"], "#volumen": ["en-volumen", verVolumen, "irMovidas", "Volumen inusual"], "#clima": ["en-clima", verClima, "irMovidas", "Clima del mercado"], "#grandes": ["en-grandes", verGrandes, "irMovidas", "Directivos y fondos"], "#cortos": ["en-cortos", verCortos, "irMovidas", "Apuestas a la baja"], "#filtros": ["en-filtros", verFiltros, "irComparar", "Buscar con filtros"], "#noticias": ["en-noticias", verNoticias, "irNoticias", "Noticias"],
   "#agenda": ["en-agenda", verAgenda, "irAgenda", "Agenda"], "#salidas": ["en-salidas", verSalidas, "irAgenda", "Salidas a la bolsa"], "#monedas": ["en-monedas", verMonedas, "irBonos", "Monedas del mundo"], "#comparar": ["en-comparar", comparar.ver, "irComparar", "Comparar empresas"], "#bonos": ["en-bonos", verBonos, "irBonos", "Bonos"], "#economia": ["en-economia", verEconomia, "irBonos", "Economía por país"], "#invertido": ["en-invertido", verInvertido, "irComparar", "¿Y si hubiera invertido?"],
-  "#derivados": ["en-derivados", verDerivados, "irDerivados", "Derivados"], "#portafolio": ["en-cartera", verPortafolio, "irPortafolio", "Portafolio"], "#analisis": ["en-analisis", verAnalisis, "irPortafolio", "Análisis de tu cartera"], "#dividendos": ["en-dividendos", verDividendos, "irPortafolio", "Dividendos de tu cartera"], "#iol": ["en-cuenta", verCuenta, "irPortafolio", "Cuenta de IOL"], "#celular": ["en-celular", verCelular, "irCelular", "Usar en el celular"]};
+  "#derivados": ["en-derivados", verDerivados, "irDerivados", "Derivados"], "#portafolio": ["en-cartera", verPortafolio, "irPortafolio", "Portafolio"], "#analisis": ["en-analisis", verAnalisis, "irPortafolio", "Análisis de tu cartera"], "#dividendos": ["en-dividendos", verDividendos, "irPortafolio", "Dividendos de tu cartera"], "#iol": ["en-cuenta", verCuenta, "irPortafolio", "Cuenta de IOL"], "#celular": ["en-celular", verCelular, "irCelular", "Usar en el celular"], "#google": ["en-nube", verNube, "irCelular", "Cuenta de Google"]};
 async function navegar() {
   const seccion = SECCIONES[location.hash], s = seccion ? "" : decodeURIComponent(location.hash.slice(1)).toUpperCase();
   if (!s) desde = location.hash || "#"; // para volver de la ficha al lugar de donde se vino

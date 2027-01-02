@@ -37,6 +37,14 @@ def leer():
 
 elegidas = leer()
 
+
+def guardar(nuevas):
+    global elegidas
+    temporal = ARCHIVO.with_suffix(".tmp")
+    temporal.write_text(json.dumps({"instrumentos": nuevas}, ensure_ascii=False, indent=1), encoding="utf-8")
+    temporal.replace(ARCHIVO)
+    elegidas = nuevas
+
 # CEDEAR cuyo símbolo en Buenos Aires no es el de la acción original
 OTRO = {"BRKB": "BRK-B", "DISN": "DIS", "NOKA": "NOK", "KOFM": "KOF", "XROX": "XRX", "TEN": "TS", "TXR": "TX", "TRVV": "TRV", "WBO": "WB",
         "BNG": "BG", "BBV": "BBVA", "BAYN": "BAYN.DE", "BA.C": "BAC", "PKS": "PKX", "BPA11": "BPAC11.SA", "AKO.B": "AKO-B", "ADGO": "AGRO"}
@@ -93,7 +101,6 @@ def sumar(s, nombre):
 def cambiar(d):
     """{"agregar": [[símbolo, nombre]], "quitar": [símbolo], "exacto": si se quita solo ese o también su CEDEAR,
     "orden": [símbolos], para devolver a su lugar lo que se quitó}"""
-    global elegidas
     with candado:
         cual = (lambda s: s) if d.get("exacto") else original
         sacar = {cual(s) for s in d.get("quitar") or []}
@@ -107,12 +114,9 @@ def cambiar(d):
                 nuevas.append([s, str(n).strip()[:60] or s])
         if lugar := {s: i for i, s in enumerate(d.get("orden") or [])}:
             nuevas.sort(key=lambda x: lugar.get(x[0], len(lugar)))
-        if len(nuevas) > TOPE:
+        if len(nuevas) > max(TOPE, len(elegidas)):  # al juntar dos aparatos puede haber más: que se pueda ir sacando
             raise ValueError(f"En la watch list entran hasta {TOPE}")
-        temporal = ARCHIVO.with_suffix(".tmp")
-        temporal.write_text(json.dumps({"instrumentos": nuevas}, ensure_ascii=False, indent=1), encoding="utf-8")
-        temporal.replace(ARCHIVO)
-        elegidas = nuevas
+        guardar(nuevas)
 
 
 # ---------- reconocerlas en un titular ----------

@@ -1,5 +1,5 @@
 // Portafolio: compras cargadas a mano y cuánto variaron. Usa las ayudas de index.html y el buscador de columnas.js.
-const {verPortafolio, cargarCompra, leerNumero} = (() => {
+const {verPortafolio, repasarPortafolio, cargarCompra, leerNumero} = (() => {
 const cont = $("#portafolio");
 let compras = null, enDolar = {}, hoy = "", form = null, borrada = null, sumada = "", nodosC = [], error = "";
 // form: {id, empresa: {s, nombre, moneda}, cantidad, fecha, precio, cierre}
@@ -36,6 +36,7 @@ async function verPortafolio(si) {
   try { recibir(await pedir("/api/portafolio")); error = ""; } catch (e) { if (!compras) { cont.replaceChildren(crear("p", "cargando", e.message + ".")); return; } }
   if (!cont.hidden) pintar();
 }
+const repasarPortafolio = () => { if (!cont.hidden && !form?.empresa && !explica.apretado()) verPortafolio(true); }; // cambió desde otro aparato; con una compra a medio cargar, espera
 function cargarCompra(empresa) { form = {empresa}; }
 
 // ---------- pantalla ----------
@@ -53,7 +54,7 @@ function pintar() {
     d.onclick = () => guardarCompra({agregar: borrada}); p.append(d); p.setAttribute("role", "status"); partes.push(p);
   }
   partes.push(compras.length ? tabla() : crear("p", "vacia", "Todavía no cargaste ninguna compra. Elegí una empresa, un bono o un fondo y poné la fecha, el precio o los dos: acá vas a ver cuánto varió desde entonces."));
-  partes.push(crear("p", "aviso", "Las variaciones no incluyen comisiones, impuestos, dividendos ni lo que pagó cada bono, y en pesos no descuentan la inflación. Tus compras se guardan en la carpeta de Noobinal, en mi_portafolio.json. Cada instrumento que cargás se suma solo a tu watch list."));
+  partes.push(crear("p", "aviso", "Las variaciones no incluyen comisiones, impuestos, dividendos ni lo que pagó cada bono, y en pesos no descuentan la inflación. " + (EN_APP ? "Tus compras se guardan en este celular" : "Tus compras se guardan en la carpeta de Noobinal, en mi_portafolio.json") + " y, si conectás la cuenta de Google, también en tu Drive. Cada instrumento que cargás se suma solo a tu watch list."));
   cont.replaceChildren(...partes); actualizar();
 }
 
@@ -183,13 +184,18 @@ function formulario() {
     alElegir: async x => {
       form.empresa = {s: x.s, nombre: x.completo || x.nombre, clases: x.clases, moneda: datos[x.s]?.moneda || (x.s.endsWith(".BA") ? "ARS" : x.monedas?.find(q => q[0] === x.s)?.[1] || ""), monedas: x.monedas}; form.monto = ""; error = ""; pintar(); cont.querySelector("#cantidad").focus();
     }}));
-  const cant = texto("cantidad", "opcional"), fecha = crear("input"), precio = texto("precio", "opcional"); cant.id = "cantidad";
+  const cant = texto("cantidad", e && esFci(e.s) ? "cuántas son" : "opcional"), fecha = crear("input"), precio = texto("precio", "opcional"); cant.id = "cantidad";
   fecha.type = "date"; fecha.max = hoy; fecha.min = "1990-01-01"; fecha.value = form.fecha || "";
   const m = e?.moneda || datos[e?.s]?.moneda, pre = crear("div", "con-moneda"); pre.append(crear("i", "", moneda(m)), precio);
-  const pago = crear("div", "campo"); const bono = e && esBono(e.s), fondo = e && esFci(e.s), queprecio = bono ? "Precio, por cada 100 de deuda" : fondo ? "Valor de cada cuotaparte" : "Precio de compra, por acción"; precio.setAttribute("aria-label", queprecio); pago.append(conTermino("span", "", queprecio, bono ? "precio-bono" : fondo ? "cuotaparte" : "compra"), pre); // no es <label>: el botón de la explicación le sacaría el campo
+  const pago = crear("div", "campo"); const bono = e && esBono(e.s), fondo = e && esFci(e.s), queprecio = bono ? "Precio, por cada 100 de deuda" : fondo ? "Valor de la cuotaparte al comprar" : "Precio de compra, por acción"; precio.setAttribute("aria-label", queprecio); pago.append(conTermino("span", "", queprecio, bono ? "precio-bono" : fondo ? "cuotaparte" : "compra"), pre); // no es <label>: el botón de la explicación le sacaría el campo
   const pista = crear("p", "pista");
   const verPista = async () => {
-    const mio = ++turno, base = `Poné la fecha, el ${fondo ? "valor" : "precio"} o los dos. Con la fecha sola se usa el ${fondo ? "valor" : "cierre"} de ese día.`;
+    const mio = ++turno, base = fondo ? "Poné las cuotapartes y la plata que pusiste: con eso sale cuánto ganaste. Si te falta una de las dos, poné la fecha y buscamos cuánto valía ese día." : "Poné la fecha, el precio o los dos. Con la fecha sola se usa el cierre de ese día.";
+    const ahora = datos[form.empresa?.s]?.p, tuyas = leerNumero(cant.value), puesta = leerNumero(monto.value), pagada = leerNumero(precio.value), corta = n => moneda(m) + " " + num(n, 2, n < 10 ? 4 : 2);
+    if (fondo && tuyas > 0 && puesta > 0) {
+      const r = (ahora * tuyas / puesta - 1) * 100; pista.textContent = `Pagaste ${corta(puesta / tuyas)} por cada cuotaparte.` + (ahora ? ` Ahora vale ${corta(ahora)}: vas ${r < 0 ? "perdiendo" : "ganando"} ${num(Math.abs(r), 1, 1)}%.` : ""); return;
+    }
+    if (fondo && pagada > 0 && Math.abs(pagada / ahora - 1) < 5e-5 && fecha.value && new Date(hoy) - new Date(fecha.value) > 6 * 864e5) { pista.textContent = `Ojo: ${corta(pagada)} es lo que vale ahora, no lo que valía el día que compraste. Poné la plata que pusiste y lo calculamos.`; return; }
     if (!form.empresa || !fecha.value || fecha.value.length !== 10 || fecha.value < fecha.min) { pista.textContent = base; return; }
     pista.textContent = "Buscando el precio de ese día…";
     try {
@@ -206,7 +212,7 @@ function formulario() {
   const falla = crear("p", "falla", error && punto(error)); falla.setAttribute("role", "alert");
   const cuanto = crear("div", "campo"), nombreCant = bono ? "Valor nominal que tenés" : "Cuotapartes que tenés"; cant.setAttribute("aria-label", nombreCant);
   if (bono || fondo) cuanto.append(conTermino("span", "", nombreCant, bono ? "valor-nominal" : "cuotaparte"), cant);
-  const monto = texto("monto", "si no sabés cuántas son"), preM = crear("div", "con-moneda"); preM.append(crear("i", "", moneda(m)), monto);
+  const monto = texto("monto", "lo que invertiste"), preM = crear("div", "con-moneda"); preM.append(crear("i", "", moneda(m)), monto);
   let conQue = null; if (bono || fondo) f.classList.add("con-mas");
   if (bono && e.monedas?.length > 1 && !form.id) { // el mismo bono se compra con pesos o con dólares, y el precio es otro
     const g = crear("div", "grupo"); g.setAttribute("role", "group"); g.setAttribute("aria-label", "Con qué lo compraste");
@@ -218,12 +224,16 @@ function formulario() {
     s.onchange = () => { form.empresa = {...e, s: s.value, nombre: e.clases.find(x => x[0] === s.value)[2]}; form.precio = ""; error = ""; pintar(); cont.querySelector(".con-que select")?.focus(); };
     conQue = crear("div", "campo con-que"); conQue.append(conTermino("span", "", "Clase", "clases-fondo"), s);
   }
-  f.append(quien, ...(conQue ? [conQue] : []), bono || fondo ? cuanto : campo("Cantidad que tenés hoy", cant), ...(fondo && !form.id ? [campo("O la plata que pusiste", preM)] : []), campo("Fecha de compra", fecha), pago, botones, pista, falla);
+  f.append(quien, ...(conQue ? [conQue] : []), bono || fondo ? cuanto : campo("Cantidad que tenés hoy", cant), ...(fondo ? [campo("Plata que pusiste", preM)] : []), campo("Fecha de compra", fecha), pago, botones, pista, falla);
+  if (fondo) for (const i of [cant, monto, precio]) i.addEventListener("input", () => { // con las cuotapartes y la plata, el valor sale solo
+    if (i !== cant && i.value.trim() && cant.value.trim()) { const otro = i === monto ? precio : monto; otro.value = ""; form[i === monto ? "precio" : "monto"] = ""; }
+    clearTimeout(fecha.espera); fecha.espera = setTimeout(verPista, 350);
+  });
   f.onkeydown = ev => { if (ev.key === "Escape" && compras.length) { ev.stopPropagation(); no.click(); } };
   f.onsubmit = async ev => {
-    ev.preventDefault(); const c = leerNumero(cant.value), p = leerNumero(precio.value), plataPuesta = fondo && !form.id ? leerNumero(monto.value) : null;
-    const mal = !form.empresa ? "Elegí una empresa, un bono o un fondo de la lista" : Number.isNaN(plataPuesta) || plataPuesta <= 0 && plataPuesta !== null ? "La plata que pusiste tiene que ser un número mayor que cero" : c && plataPuesta ? "Poné las cuotapartes o la plata, no las dos" : Number.isNaN(c) || c <= 0 && c !== null ? "La cantidad tiene que ser un número mayor que cero" : Number.isNaN(p) || p <= 0 && p !== null ? "El precio tiene que ser un número mayor que cero"
-      : fecha.validity.badInput || fecha.value > hoy ? "Revisá la fecha: no puede ser futura" : !fecha.value && p == null ? "Poné la fecha de compra, el precio o los dos" : "";
+    ev.preventDefault(); const c = leerNumero(cant.value), p = leerNumero(precio.value), plataPuesta = fondo ? leerNumero(monto.value) : null;
+    const mal = !form.empresa ? "Elegí una empresa, un bono o un fondo de la lista" : Number.isNaN(plataPuesta) || plataPuesta <= 0 && plataPuesta !== null ? "La plata que pusiste tiene que ser un número mayor que cero" : Number.isNaN(c) || c <= 0 && c !== null ? "La cantidad tiene que ser un número mayor que cero" : Number.isNaN(p) || p <= 0 && p !== null ? "El precio tiene que ser un número mayor que cero"
+      : fecha.validity.badInput || fecha.value > hoy ? "Revisá la fecha: no puede ser futura" : !fecha.value && p == null && !(c && plataPuesta) ? (fondo ? "Poné las cuotapartes y la plata que pusiste, o la fecha de compra" : "Poné la fecha de compra, el precio o los dos") : "";
     if (mal) { falla.textContent = mal + "."; return; }
     ok.disabled = true; ok.textContent = "Guardando…"; falla.textContent = "";
     const compra = {id: form.id, s: form.empresa.s, nombre: form.empresa.nombre, cantidad: c, fecha: fecha.value || null, precio: p, monto: plataPuesta};
@@ -235,5 +245,5 @@ async function guardarCompra(cuerpo) {
   try { recibir(await pedir("/api/portafolio", cuerpo)); form = null; borrada = null; error = ""; pintar(); cont.querySelector(".cab-cartera button")?.focus(); return true; }
   catch (e) { error = e.message; return false; }
 }
-return {verPortafolio, cargarCompra, leerNumero};
+return {verPortafolio, repasarPortafolio, cargarCompra, leerNumero};
 })();

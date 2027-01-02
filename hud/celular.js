@@ -28,7 +28,7 @@ function lista() {
 function pintar(seguro) {
   if (!seguro && explica.apretado()) return; const v = JSON.stringify([info, error, recien]); if (v === cartel) return; cartel = v;
   const foco = caja.contains(document.activeElement) ? document.activeElement.dataset.foco : null, cab = crear("div", "cab-movidas"), n = [cab];
-  cab.append(crear("h2", "", "Usar en el celular"), p("Vas a ver lo mismo que acá, con tu watch list y tu portafolio. Los datos los sigue buscando esta computadora, así que tiene que estar prendida y con Noobinal abierto."));
+  cab.append(partesAparatos("#celular"), crear("h2", "", "Usar en el celular"), p("Vas a ver lo mismo que acá, con tu watch list y tu portafolio. Los datos los sigue buscando esta computadora, así que tiene que estar prendida y con Noobinal abierto."));
   if (error) { const e = p(error, "falla"); e.setAttribute("role", "alert"); n.push(e); }
   if (!info) { if (!error) n.push(p("Un momento…", "cargando")); }
   else if (!info.activo) {

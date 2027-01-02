@@ -5,6 +5,9 @@ en el día, el mes, el año y doce meses, el patrimonio y lo que cobra; no trae 
 
 La columna de doce meses lleva en el título una fecha equivocada («28/11/25» el 29/12/26). Contrastada con argentinadatos en 1.257 clases,
 el cambio es el de los doce meses justos hasta el día del valor.
+
+Algunos fondos se venden con otro nombre: el «Inflation Linked» de Balanz figura como «Balanz Institucional». fci_nombres.json tiene esos
+nombres, cargados a mano, y se agregan entre paréntesis. El de la planilla queda en `oficial`, que es el que usa argentinadatos.
 """
 import io
 import json
@@ -23,7 +26,8 @@ import economia
 
 URL = "https://api.pub.cafci.org.ar/pb_get"
 RECUERDO = Path(tempfile.gettempdir()) / "hud-mercado-fci.json"
-VALE, VERSION = 3 * 3600, 1
+VALE, VERSION = 3 * 3600, 2
+VENTA = json.loads((Path(__file__).resolve().parent / "fci_nombres.json").read_text(encoding="utf-8"))["nombres"]
 TIPOS = {"Renta Variable": "acciones", "Renta Fija": "bonos", "Renta Mixta": "mixto", "Mercado de Dinero": "dinero", "PyMes": "pymes", "Infraestructura": "infraestructura", "Retorno Total": "total", "ASG": "asg", "RG900": "rg900", "Fondos Cerrados": "cerrado"}
 _candado = threading.Lock()
 estado = {"t": 0, "d": None, "fallo": 0, "ocupado": False}
@@ -64,6 +68,25 @@ def base(nombre):
     return re.sub(r"\s*[-–]?\s*\bClase\b.*$", "", nombre).strip()
 
 
+def con_venta(nombre):
+    """El nombre de la planilla con el de venta al lado: «Balanz Institucional (Inflation Linked) - Clase A»."""
+    b = base(nombre)
+    return nombre.replace(b, f"{b} ({VENTA[b]})", 1) if b in VENTA else nombre
+
+
+def sin_clase(palabras):
+    """Separa «clase a» de lo que se busca: (las demás palabras, "A" o None)"""
+    for k, w in enumerate(palabras[:-1]):
+        if w == "clase" and re.fullmatch("[a-z]", palabras[k + 1]):
+            return palabras[:k] + palabras[k + 2:], palabras[k + 1].upper()
+    return palabras, None
+
+
+def de_clase(lista, clase):
+    """El de esa clase, o None."""
+    return next((x for x in lista if clase and re.search(rf"\bClase {clase}\b", x["n"])), None)
+
+
 def leer(contenido):
     fs = filas(contenido)
     k = next(i for i, f in enumerate(fs) if f.get("A") == "Fondo")
@@ -79,7 +102,8 @@ def leer(contenido):
         if not f.get("U") or not (n(f.get("O")) or 0) > 0:
             continue
         cuesta = [n(f.get(c)) for c in ("AE", "AF", "AG")]
-        lista[f["U"]] = {"id": f["U"], "n": re.sub(r"\s+", " ", f["A"]).strip(), "grupo": grupo, "tipo": next((v for t, v in TIPOS.items() if grupo.startswith(t)), ""), "m": f.get("AK") or f.get("B"), "region": f.get("C"), "horizonte": f.get("D"), "fecha": iso(f.get("E")),
+        nombre = re.sub(r"\s+", " ", f["A"]).strip()
+        lista[f["U"]] = {"id": f["U"], "n": con_venta(nombre), "oficial": nombre, "venta": VENTA.get(base(nombre)), "grupo": grupo, "tipo": next((v for t, v in TIPOS.items() if grupo.startswith(t)), ""), "m": f.get("AK") or f.get("B"), "region": f.get("C"), "horizonte": f.get("D"), "fecha": iso(f.get("E")),
                          "valor": (n(f.get("F")) or 0) / 1000, "dia": n(f.get("H")), "mes": n(f.get("J")), "anio": n(f.get("K")), "doce": n(f.get("L")), "patrimonio": n(f.get("O")), "gerente": f.get("X"), "depositaria": f.get("R"), "nota": f.get("T"),
                          "cuesta": round(sum(cuesta), 4) if all(x is not None for x in cuesta) else None, "entrar": n(f.get("AD")), "salir": n(f.get("AH")), "exito": f.get("AJ") == "S", "plazo": n(f.get("AL")), "minimo": n(f.get("AR")), "dinero": f.get("AT")}
     if len(lista) < 1000:

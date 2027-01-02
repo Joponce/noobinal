@@ -22,6 +22,7 @@ La app de escritorio, sin ventana negra: app.pyw. Las versiones nuevas que se ba
 La cuenta de IOL y las órdenes, que siempre confirma la persona, están en broker.py. Uso: python servidor.py [--sin-ventana]
 """
 import calendar
+import html
 import json
 import logging
 import os
@@ -73,6 +74,7 @@ import merval
 import monedas
 import movidas
 import noticias
+import nube
 import propios
 import ratios
 import salidas
@@ -96,6 +98,7 @@ INDICES = json.loads((AQUI / "indices.json").read_text(encoding="utf-8"))
 MERVAL = "^MERV"
 MIAS = AQUI / "mis_columnas.json"  # lo que el usuario cambió desde la pantalla
 COLUMNAS = 4
+COLUMNAS_ORIGINALES = ["us", "ar", "cn", "eu"]
 POR_COLUMNA = 30  # tope de empresas en una columna
 POR_INDICES = 8   # tope de índices en la franja
 EXTRAS = 30       # empresas fuera de pantalla que se siguen por haber abierto su ficha
@@ -103,7 +106,7 @@ EXTRAS = 30       # empresas fuera de pantalla que se siguen por haber abierto s
 
 def leer_mias():
     """Lo personalizado, descartando cualquier parte que no sirva."""
-    mias = {"columnas": ["us", "ar", "cn", "eu"], "empresas": {}, "indices": None}
+    mias = {"columnas": COLUMNAS_ORIGINALES, "empresas": {}, "indices": None}
     try:
         d = json.loads(MIAS.read_text(encoding="utf-8"))
         mias["columnas"] = revisar_columnas(d["columnas"])
@@ -664,12 +667,20 @@ def con_empresas(d):
     return d
 
 
-candado_columnas = threading.Lock()
+candado_columnas = threading.RLock()
+
+
+def guardar_mias(nuevas):
+    global mias
+    temporal = MIAS.with_suffix(".tmp")
+    temporal.write_text(json.dumps(nuevas, ensure_ascii=False, indent=1), encoding="utf-8")
+    temporal.replace(MIAS)
+    mias = nuevas
 
 
 def personalizar(d):
     """Cambia los países de las columnas o las empresas de un país, y lo guarda."""
-    global mias, ver_columnas
+    global ver_columnas
     with candado_columnas:
         nuevas = {**mias, "empresas": dict(mias["empresas"])}
         if "indices" in d:
@@ -683,13 +694,44 @@ def personalizar(d):
                 nuevas["empresas"].pop(d["pais"], None)
             else:
                 nuevas["empresas"][d["pais"]] = revisar_empresas(d["empresas"])
-        temporal = MIAS.with_suffix(".tmp")
-        temporal.write_text(json.dumps(nuevas, ensure_ascii=False, indent=1), encoding="utf-8")
-        temporal.replace(MIAS)
-        mias = nuevas
+        guardar_mias(nuevas)
         nuevos = cambiar_seguidos()
         ver_columnas = version
     pedir_ya(nuevos)
+
+
+# ---------- lo que se comparte con la cuenta de Google: ver nube.py ----------
+
+def partes_mias():
+    """Lo que la persona cambió de la pantalla de Mercados, de a una cosa por clave."""
+    d = {"columnas": mias["columnas"]} if mias["columnas"] != COLUMNAS_ORIGINALES else {}
+    if mias["indices"] is not None:
+        d["indices"] = mias["indices"]
+    return dict(sorted({**d, **{"empresas/" + p: l for p, l in mias["empresas"].items()}}.items()))
+
+
+def poner_partes(d):
+    guardar_mias({"columnas": d.get("columnas", COLUMNAS_ORIGINALES), "indices": d.get("indices"), "empresas": {k[9:]: l for k, l in d.items() if k.startswith("empresas/")}})
+
+
+def parte_buena(k, v):
+    if k == "columnas":
+        return revisar_columnas(v) == v
+    return (k == "indices" or k.startswith("empresas/") and k[9:] in PAISES) and revisar_empresas(v, POR_INDICES if k == "indices" else POR_COLUMNA) == v
+
+
+def llego_de_otro():
+    global ver_columnas
+    nuevos = cambiar_seguidos()
+    ver_columnas = version
+    pedir_ya(nuevos)
+    threading.Thread(target=agenda.completar_ya, daemon=True).start()
+
+
+nube.PARTES["columnas"] = (partes_mias, poner_partes, parte_buena)
+nube.CANDADOS.append(candado_columnas)
+nube.al_llegar = llego_de_otro
+nube.VUELTA = URL + "/google"
 
 
 def pedir_ya(nuevos):
@@ -838,7 +880,7 @@ ARCHIVOS = {"/": ("index.html", "text/html"), "/base.css": ("base.css", "text/cs
             "/comparar.js": ("comparar.js", "text/javascript"), "/comparar.css": ("comparar.css", "text/css"), "/tasa.js": ("tasa.js", "text/javascript"), "/seguidas.js": ("seguidas.js", "text/javascript"), "/watch.js": ("watch.js", "text/javascript"), "/watch.css": ("watch.css", "text/css"), "/derivados.js": ("derivados.js", "text/javascript"), "/derivados.css": ("derivados.css", "text/css"), "/agenda.js": ("agenda.js", "text/javascript"), "/agenda.css": ("agenda.css", "text/css"),
             "/avisos.js": ("avisos.js", "text/javascript"), "/grafico.js": ("grafico.js", "text/javascript"), "/tendencia.js": ("tendencia.js", "text/javascript"), "/clima.js": ("clima.js", "text/javascript"), "/fuerza.js": ("fuerza.js", "text/javascript"), "/cortos.js": ("cortos.js", "text/javascript"), "/filtros.js": ("filtros.js", "text/javascript"), "/filtros.css": ("filtros.css", "text/css"), "/clima.css": ("clima.css", "text/css"), "/grandes.js": ("grandes.js", "text/javascript"),
             "/interior.js": ("interior.js", "text/javascript"), "/interior.css": ("interior.css", "text/css"), "/monedas.js": ("monedas.js", "text/javascript"), "/monedas.css": ("monedas.css", "text/css"), "/salidas.js": ("salidas.js", "text/javascript"), "/alertas.js": ("alertas.js", "text/javascript"), "/alertas.css": ("alertas.css", "text/css"), "/excel.js": ("excel.js", "text/javascript"), "/buscador.js": ("buscador.js", "text/javascript"), "/bono.js": ("bono.js", "text/javascript"), "/fci.js": ("fci.js", "text/javascript"), "/bono.css": ("bono.css", "text/css"),
-            "/broker.js": ("broker.js", "text/javascript"), "/broker.css": ("broker.css", "text/css"), "/celular.js": ("celular.js", "text/javascript"), "/celular.css": ("celular.css", "text/css")}
+            "/broker.js": ("broker.js", "text/javascript"), "/broker.css": ("broker.css", "text/css"), "/celular.js": ("celular.js", "text/javascript"), "/celular.css": ("celular.css", "text/css"), "/nube.js": ("nube.js", "text/javascript")}
 # lo que un celular puede pedir antes de vincularse: nada de esto tiene datos
 SUELTOS = {"/manifest.webmanifest": ("manifest.webmanifest", "application/manifest+json"), "/sw.js": ("sw.js", "text/javascript"), "/apagado.html": ("apagado.html", "text/html"),
            **{f"/icono-{n}.png": (f"icono-{n}.png", "image/png") for n in ("48", "180", "192", "512", "mascara")}}
@@ -885,6 +927,8 @@ class Pagina(BaseHTTPRequestHandler):
             self.responder(200, tipo, cuerpo)
         elif url.path == "/eventos":
             self.eventos()
+        elif url.path == "/google" and not self.es_celular:
+            self.volver_de_google(pedido)
         elif url.path.startswith("/api/"):
             self.api(url.path[5:], pedido)
         else:
@@ -904,10 +948,12 @@ class Pagina(BaseHTTPRequestHandler):
             largo = int(self.headers.get("Content-Length", 0))
             hacer = {"/api/columnas": personalizar, "/api/portafolio": cambiar_cartera, "/api/watch": cambiar_watch, "/api/alertas": cambiar_alertas,
                      **({} if self.es_celular else {"/api/celular": cambiar_celular, "/api/cerrar": ventana_cerrada}),
-                     **({} if self.es_celular and not self.es_app else {"/api/correo": sec.guardar_correo})}.get(self.path)
+                     **({} if self.es_celular and not self.es_app else {"/api/correo": sec.guardar_correo, "/api/google": nube.cambiar})}.get(self.path)
             if not hacer or not 0 < largo < 20000:
                 raise ValueError("Pedido no válido")
             datos = hacer(json.loads(self.rfile.read(largo))) or datos
+            if self.path in ("/api/columnas", "/api/portafolio", "/api/watch", "/api/alertas"):
+                nube.cambio()
         except requests.RequestException as e:
             codigo, datos = 502, {"error": "No se pudieron consultar los precios. Probá de nuevo"}
         except (ValueError, TypeError, KeyError, AttributeError, LookupError) as e:
@@ -915,6 +961,11 @@ class Pagina(BaseHTTPRequestHandler):
         except OSError as e:
             codigo, datos = 500, {"error": f"No se pudo guardar: {e}"}
         self.responder(codigo, "application/json", json.dumps(datos, ensure_ascii=False).encode())
+
+    def volver_de_google(self, pedido):
+        """Acá vuelve el navegador después de elegir la cuenta."""
+        bien, texto = nube.volver(pedido)
+        self.responder(200 if bien else 400, "text/html", (AQUI / "google.html").read_text(encoding="utf-8").replace("{titulo}", "Listo" if bien else "No se conectó").replace("{texto}", html.escape(texto)).encode())
 
     def operar(self):
         try:
@@ -948,7 +999,8 @@ class Pagina(BaseHTTPRequestHandler):
                 datos = buscar(q, pedido.get("pais")) if q else []
             elif que == "todo":
                 q = pedido.get("q", "").strip()[:60]
-                datos = buscador.buscar(q, pedido.get("tipo") or None) if q else {"grupos": [], "falta": False, "falla": False}
+                tipo = pedido.get("tipo") if pedido.get("tipo") in ("acciones", "etf", "bonos", "commodities") else None
+                datos = buscador.buscar(q, tipo) if q else buscador.lista(tipo) if tipo else {"grupos": [], "falta": False, "falla": False}
             elif que == "bono":
                 try:
                     datos = empresas.historia(s, pedido["r"]) if pedido.get("r") in empresas.RANGOS and fichas.SIMBOLO.match(s) else empresas.ver(s)
@@ -994,6 +1046,8 @@ class Pagina(BaseHTTPRequestHandler):
                 datos = {"programa": PROGRAMA, "ventanas": ventanas["abiertas"]}
             elif que == "celular" and not self.es_celular:
                 datos = celular.ver()
+            elif que == "google" and (self.es_app or not self.es_celular):
+                datos = nube.ver()
             elif que == "version":
                 datos = versiones.ver()
             elif que == "watch":
@@ -1077,6 +1131,7 @@ class Pagina(BaseHTTPRequestHandler):
             self.enviar("version", version_pagina())
             visto, ultimo_estado = 0, 0
             vistas = alertas_vistas = -1
+            nube_vista = nube.version
             while self.sigue():
                 with cond:
                     cond.wait_for(lambda: version > visto, timeout=2)
@@ -1093,6 +1148,9 @@ class Pagina(BaseHTTPRequestHandler):
                 if alertas.version != alertas_vistas:
                     alertas_vistas = alertas.version
                     self.enviar("alertas", alertas.ver())
+                if nube.version != nube_vista:
+                    nube_vista = nube.version
+                    self.enviar("google", {})  # llegaron cambios de otro aparato
                 if time.time() - ultimo_estado > 2:
                     ahora = time.time()
                     sin_uso = {f for f, b in (("tencent", DE_TENCENT), ("naver", DE_NAVER)) if not abiertas(b)}
@@ -1234,12 +1292,13 @@ def main(app=False):
             if ventana:
                 abrir_ventana()
             return
+    nube.arrancar()
     movidas.vivos = filas
     atender = threading.Thread(target=servidor.serve_forever, daemon=True)
     atender.start()  # primero la página, después las fuentes, que ocupan el arranque
     for f, args in ((repetir, ("yahoo", 15, leer_yahoo)), (repetir, ("data912", 20, leer_data912)),
                     (repetir, ("tencent", 5, leer_tencent)), (repetir, ("naver", 5, leer_naver)),
-                    (repetir, ("byma", 120, leer_byma)), (cuidar_divisiones, ()), (cuidar_alertas, ()), (cuidar_propios, ()), (noticias.seguir, ()), (agenda.seguir, ()),
+                    (repetir, ("byma", 120, leer_byma)), (cuidar_divisiones, ()), (cuidar_alertas, ()), (cuidar_propios, ()), (noticias.seguir, ()), (agenda.seguir, ()), (nube.seguir, ()),
                     (repetir, ("dolar", 60, leer_dolares)), (transmitir, ()), (vigilar_stream, ())):
         threading.Thread(target=f, args=args, daemon=True).start()
     celular.crear = lambda: Servidor((celular.ESCUCHA, celular.PUERTO), PaginaCelular)

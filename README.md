@@ -21,6 +21,8 @@ Son automáticas: cada vez que se abre, Noobinal se fija si hay una versión nue
 
 Lo que cargás (portafolio, watch list, avisos) se guarda solo en tu computadora, en `%LOCALAPPDATA%\Noobinal\hud`, en los archivos que empiezan con `mi_` o `mis_`. Las actualizaciones no los tocan. Para pasarte a otra computadora, copiá esos archivos.
 
+Si querés ver lo mismo en la computadora y en el celular, podés conectar tu cuenta de Google: los datos se guardan en tu propio Google Drive y quien hizo Noobinal no los ve. En la computadora te va a pedir un código: pedíselo a quien te compartió Noobinal. El detalle está en [Privacidad](PRIVACIDAD.md).
+
 ## Desinstalar
 
 Cerrá Noobinal y borrá el ícono del escritorio y la carpeta `%LOCALAPPDATA%\Noobinal`. Con eso se borran también tus datos.
