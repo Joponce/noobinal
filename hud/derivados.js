@@ -47,6 +47,7 @@ const deLista = s => lista?.grupos.flatMap(g => g.filas).find(f => f.s === s);
 function pintarFuturos() {
   if (!lista) { nodosF = null; nodos.cuerpo.className = ""; nodos.cuerpo.replaceChildren(p(errorF || "Buscando los precios…", "cargando")); return; }
   if (!nodosF?.izq.isConnected) { nodosF = {izq: crear("div", "lista-futuros"), der: crear("section", "detalle-derivado")}; nodosF.der.tabIndex = -1; nodos.cuerpo.className = "dos-derivados"; nodos.cuerpo.replaceChildren(nodosF.izq, nodosF.der); }
+  const cierre = deLista("DLR")?.dia, gp = lista.grupos.flatMap(g => g.filas).filter(f => f.pizarra);
   if (deLista(elegido)) buscado = ""; else elegido = lista.grupos.find(g => g.filas.length)?.filas[0].s;
   const foco = nodosF.izq.contains(document.activeElement) ? document.activeElement.dataset.s : null;
   const partes = lista.grupos.filter(g => g.filas.length).map(g => {
@@ -60,8 +61,8 @@ function pintarFuturos() {
     }
     th.append(h); t.append(th, cu); s.append(t); return s;
   });
-  const cierre = deLista("DLR")?.dia, nota = `Los de afuera son de Yahoo Finance, con unos 10 minutos de atraso.` + (cierre ? ` Los argentinos son de A3 Mercados: un precio por día, el del cierre del ${diaCorto(cierre)}.` : "") + " Los granos se muestran en dólares por tonelada.";
-  if (!explica.apretado()) nodosF.izq.replaceChildren(...(errorF ? [p(errorF, "falla")] : []), ...(buscado ? [p(`Ahora no hay precio de ${buscado}: la fuente no responde. Probá más tarde.`, "falla")] : []), ...(lista.fallas.length ? [p(`No respondió ${lista.fallas.join(" ni ")}. Se vuelve a intentar solo.`, "falla")] : []), ...partes, p(nota, "aviso"));
+  const nota = `Los de afuera son de Yahoo Finance, con unos 10 minutos de atraso.` + (cierre ? ` Los argentinos son de A3 Mercados: un precio por día, el del cierre del ${diaCorto(cierre)}.` : "") + (gp.length ? ` La pizarra es de la Cámara Arbitral de Cereales de Rosario, del ${diaCorto(gp[0].dia)}.` : "") + " Los granos se muestran en dólares por tonelada.";
+  if (!explica.apretado()) nodosF.izq.replaceChildren(...(errorF ? [p(errorF, "falla")] : []), ...(buscado ? [p(`Ahora no hay precio de ${buscado}: la fuente no responde. Probá más tarde.`, "falla")] : []), ...(lista.fallas.length ? [p(`No respondió ${lista.fallas.join(" ni ")}. Se vuelve a intentar solo.` + (gp.length ? ` Mientras tanto, los granos de Rosario van al precio de pizarra, que es lo que se paga al contado y no un futuro.` : "") + (lista.fallas.includes("A3 Mercados") && !cierre ? " El dólar futuro queda sin precio." : ""), "falla")] : []), ...partes, p(nota, "aviso"));
   if (foco) nodosF.izq.querySelector(`[data-s="${CSS.escape(foco)}"]`)?.focus({preventScroll: true});
   pintarCurva();
 }
@@ -72,6 +73,10 @@ function pintarCurva() {
   g.append(crear("strong", "", precioF(f, f.p)), crear("small", "", unidad(f))); if (f.pct != null) { cam.append(flecha(f.pct), signo(f.pct)); g.append(cam); }
   if (!f.a3) { const a = crear("a", "enlace", "Ver el gráfico"); a.href = "#" + encodeURIComponent(f.s); acc.append(a, watchList.boton(f.s, f.nombre + " (futuro)", {texto: true, exacto: true})); }
   cab.append(crear("h3", "", f.nombre), g, acc); const partes = [cab, p(f.que)];
+  if (f.pizarra) {
+    const s = crear("section"); s.append(conTermino("h4", "", "Precio de pizarra", "pizarra"), p(`En pesos son ${plata(f.pizarra.pesos, "ARS")} por tonelada` + (f.pizarra.estimado ? ". Ese día no hubo ventas suficientes y el precio es estimado." : ".")), p("Es lo que se paga ahora por el grano ya cosechado, entregado en la zona de Rosario. No es un futuro: por eso no hay precios para los próximos meses."));
+    d.replaceChildren(...partes, s, p(`Cámara Arbitral de Cereales de Rosario, del ${diaCorto(f.dia)}. Se muestra porque A3 Mercados, que publica los futuros, no responde.`, "aviso")); return;
+  }
   if (!curva) { d.replaceChildren(...partes, p(errorC || "Buscando los próximos meses…", "cargando")); return; }
   const vale = f.p * curva.tam, m = f.moneda, u = curva.puntos, uno = crear("section");
   uno.append(conTermino("h4", "", "Qué mueve un contrato", "contrato-futuro"), frase(`Un contrato son ${curva.contrato}: mueve ${plata(vale, m)}. Si el precio cambia 1%, se ganan o se pierden ${plata(vale / 100, m)}.`),
@@ -111,7 +116,7 @@ function dibujarCurva(lz, f, u) {
   globo.style.visibility = "hidden"; lz.replaceChildren(g, globo);
 }
 async function traerCurva() {
-  const s = elegido; try { const d = await pedir("/api/curva?s=" + encodeURIComponent(s)); if (s === elegido) { curva = d; errorC = ""; } } catch (e) { if (s === elegido) { if (!curva) errorC = e.message + "."; } }
+  const s = elegido; if (deLista(s)?.pizarra) return; try { const d = await pedir("/api/curva?s=" + encodeURIComponent(s)); if (s === elegido) { curva = d; errorC = ""; } } catch (e) { if (s === elegido) { if (!curva) errorC = e.message + "."; } }
   if (abierta && parte === "futuros" && lista && s === elegido) pintarCurva();
 }
 

@@ -3,7 +3,9 @@
 Fuentes:
   - Futuros del mundo y opciones de Estados Unidos: Yahoo Finance, con 10 a 15 minutos de atraso.
   - Dólar futuro y granos de Rosario: los cierres que publica A3 Mercados (ex Matba Rofex) en su centro de estadísticas.
-    Se consultan cada media hora: es un precio por día.
+    Se consultan cada media hora: es un precio por día. El último queda guardado, por si A3 no responde.
+  - Si A3 no responde, los granos van al precio de pizarra, que publica cada día la Cámara Arbitral de Cereales de Rosario:
+    es lo que vale hoy el grano ya cosechado, no un futuro, y la pantalla tiene que decirlo.
   - Opciones de acciones argentinas: data912, que copia a BYMA.
 Lo demás es cuenta propia con el modelo de Black y Scholes: volatilidad implícita, cuánto cambia con la acción (delta) y
 cuánto pierde por día (theta). El modelo supone que se ejerce solo al vencer y que no hay dividendos, así que es aproximado.
@@ -12,6 +14,7 @@ Acá no se opera: es información.
 import json
 import math
 import re
+import tempfile
 import time
 import unicodedata
 from datetime import date, datetime, timedelta, timezone
@@ -30,6 +33,10 @@ MESES = ["ENE", "FEB", "MAR", "ABR", "MAY", "JUN", "JUL", "AGO", "SEP", "OCT", "
 BAIRES = timezone(timedelta(hours=-3))
 YAHOO = "https://query1.finance.yahoo.com/v7/finance/"
 A3 = "https://apicem.matbarofex.com.ar/api/v2/"
+PIZARRA = "https://www.cac.bcr.com.ar/es/precios-de-pizarra"
+GRANOS = {"SOJ.ROS": "soja", "MAI.ROS": "maiz", "TRI.ROS": "trigo"}
+GUARDADO = Path(tempfile.gettempdir()) / "hud-mercado-a3.json"  # lo último que contestó A3 y los últimos días de pizarra
+caida = {"t": 0}  # cuándo falló A3: no se insiste enseguida
 MINIMO = 50  # contratos abiertos: con menos, el precio de ese mes no dice nada
 CABECERA = {"User-Agent": "hud-mercado/1.0"}
 
@@ -57,8 +64,46 @@ def unidad(s):
     return "futuro" if u == "puntos" else "futuro, " + u
 
 
+def leer_guardado():
+    try:
+        return json.loads(GUARDADO.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+
+
+def guardar(clave, dato):
+    d = leer_guardado()
+    if d.get(clave) != dato:
+        try:
+            GUARDADO.write_text(json.dumps({**d, clave: dato}), encoding="utf-8")
+        except OSError:
+            pass  # solo sirve para cuando la fuente no responde
+
+
+def o_lo_guardado(clave, hacer):
+    """Lo que contesta A3 o, si no responde, lo último que contestó."""
+    def probar():
+        if time.time() - caida["t"] < 300:
+            raise RuntimeError("A3 no respondió hace un momento")
+        try:
+            dato = hacer()
+        except requests.RequestException:
+            caida["t"] = time.time()
+            raise
+        caida["t"] = 0
+        guardar(clave, dato)
+        return dato
+    try:
+        return fichas.recordar(("a3", clave), 1800, probar)
+    except Exception:
+        viejo = leer_guardado().get(clave)
+        if not viejo:
+            raise
+        return viejo
+
+
 def a3(producto):
-    """Los contratos futuros de un producto, del último día con cierre: (día, {(año, mes): contrato})"""
+    """Los contratos futuros de un producto, del último día con cierre: (día, contratos)"""
     def hacer():
         r = requests.get(A3 + "closing-prices", headers=CABECERA, timeout=20,
                          params={"product": producto, "type": "FUT", "from": (hoy() - timedelta(days=12)).isoformat(), "to": hoy().isoformat(), "pageSize": 2000})
@@ -67,8 +112,62 @@ def a3(producto):
         if not filas:
             raise RuntimeError(f"A3 no devolvió {producto}")
         ultimo = max(x["dateTime"][:10] for x in filas)
-        return ultimo, [x for x in filas if x["dateTime"][:10] == ultimo]
-    return fichas.recordar(("a3", producto), 1800, hacer)
+        return [ultimo, [x for x in filas if x["dateTime"][:10] == ultimo]]
+    return o_lo_guardado(producto, hacer)
+
+
+def leer_pizarra(pagina):
+    """{"dia", "soja": {"pesos", "usd", "estimado"}, …} de la página de la Cámara Arbitral."""
+    d, m, a = re.search(r"Precios Pizarra del d[ií]a\s*(\d\d)/(\d\d)/(\d{4})", pagina).groups()
+    salida = {"dia": f"{a}-{m}-{d}"}
+    for parte in re.split(r'class="board board-', pagina)[1:]:
+        texto = re.sub(r"<[^>]+>|&nbsp;", " ", parte)
+        n = [float(x.replace(".", "").replace(",", ".")) for x in re.findall(r"\d[\d.]*,\d\d", texto)[:2]]
+        if len(n) == 2 and 50 < n[1] < 2000 and n[0] > n[1]:  # pesos y después dólares; sin los dos, no hay precio
+            salida[re.match(r"\w+", parte)[0]] = {"pesos": n[0], "usd": n[1], "estimado": "(E)" in texto}
+    return salida
+
+
+def pizarra():
+    """El último precio de pizarra, con cuánto cambió si se conoce el de la rueda anterior."""
+    def hacer():
+        r = requests.get(PIZARRA, headers=CABECERA, timeout=15)
+        r.raise_for_status()
+        hoy_ = leer_pizarra(r.text)
+        dias = {x["dia"]: x for x in leer_guardado().get("pizarra", [])} | {hoy_["dia"]: hoy_}
+        guardar("pizarra", [dias[k] for k in sorted(dias)[-5:]])
+        antes = date.fromisoformat(hoy_["dia"]) - timedelta(days=1)
+        while not bonos.habil(antes):
+            antes -= timedelta(days=1)
+        return hoy_, dias.get(antes.isoformat(), {})
+    return fichas.recordar("pizarra", 3600, hacer)
+
+
+def de_pizarra(f):
+    """La fila de un grano al precio de pizarra."""
+    d, antes = pizarra()
+    x, y = d[GRANOS[f["s"]]], antes.get(GRANOS[f["s"]])
+    return basico(f) | {"unidad": "por tonelada, de pizarra", "p": x["usd"], "pct": (x["pesos"] / y["pesos"] - 1) * 100 if y else None, "dia": d["dia"],
+                        "pizarra": {"pesos": x["pesos"], "estimado": x["estimado"]}}
+
+
+def fila_a3(f):
+    """El contrato más cercano o, en los granos, el precio de pizarra si A3 no dio nada o lo que dio es más viejo."""
+    try:
+        dia, meses = curva_a3(f)
+        m, x = meses[0]
+        fila = basico(f) | {"p": x["settlement"], "pct": x["changePercent"], "mes": f"{m[0]}-{m[1]:02d}", "dia": dia}
+    except Exception:
+        if f["s"] not in GRANOS:
+            raise
+        return de_pizarra(f)
+    if caida["t"] and f["s"] in GRANOS:
+        try:
+            p = de_pizarra(f)
+            return p if p["dia"] > fila["dia"] else fila
+        except Exception as e:
+            print("Pizarra:", repr(e)[:160], flush=True)
+    return fila
 
 
 def mes_de(simbolo):
@@ -98,8 +197,11 @@ def mayorista(dia):
     def hacer():
         r = requests.get(A3 + "spot-prices", headers=CABECERA, timeout=20, params={"spot": "BCRA", "from": dia, "to": dia, "pageSize": 50})
         r.raise_for_status()
-        return next(x["price"] for x in r.json()["data"] if x["spot"] == "BCRA" and x["dateTime"][:10] == dia)
-    return fichas.recordar(("mayorista", dia), 1800, hacer)
+        return [dia, next(x["price"] for x in r.json()["data"] if x["spot"] == "BCRA" and x["dateTime"][:10] == dia)]
+    de, precio = o_lo_guardado("mayorista", hacer)
+    if de != dia:
+        raise RuntimeError("No hay dólar mayorista de ese día")
+    return precio
 
 
 def basico(f):
@@ -122,18 +224,18 @@ def futuros():
         for f in (FILAS[x["s"]] for x in g["filas"]):
             try:
                 if f["a3"]:
-                    dia, meses = curva_a3(f)
-                    m, x = meses[0]
-                    filas.append(basico(f) | {"p": x["settlement"], "pct": x["changePercent"], "mes": f"{m[0]}-{m[1]:02d}", "dia": dia})
+                    filas.append(fila_a3(f))
                 elif x := q.get(f["s"]):
                     d = datetime.fromtimestamp(x["expireDate"], timezone.utc).date().isoformat() if x.get("expireDate") else None
                     filas.append(basico(f) | {"p": x["regularMarketPrice"] * f.get("f", 1), "pct": x.get("regularMarketChangePercent"),
                                               "t": x.get("regularMarketTime"), "abierta": x.get("marketState") == "REGULAR", "vence": d})
             except Exception as e:
                 print("Futuros:", f["s"], repr(e)[:160], flush=True)
-                if "A3 Mercados" not in fallas:
+                if "A3 Mercados" not in fallas and f["a3"]:
                     fallas.append("A3 Mercados")
         salida.append({"nombre": g["nombre"], "filas": filas})
+    if caida["t"] and "A3 Mercados" not in fallas:  # lo que se ve es lo guardado o la pizarra
+        fallas.append("A3 Mercados")
     return {"grupos": salida, "fallas": fallas}
 
 

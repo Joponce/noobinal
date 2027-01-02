@@ -1,13 +1,9 @@
 {
  "proyecto": "Joponce/noobinal",
- "numero": 6,
+ "numero": 7,
  "fecha": "2027-01-02",
  "novedades": [
-  "Al tocar una sección del buscador aparece todo lo que tiene, sin escribir nada. Los fondos argentinos están dentro de ETF y fondos, y hay una sección nueva de commodities.",
-  "Podés conectar tu cuenta de Google para tener tus compras, tu watch list y tus avisos en la computadora y en la app del celular. En la computadora te pide un código: pedíselo a quien te pasó Noobinal.",
-  "Los fondos de Balanz también se encuentran con el nombre con que se venden, como Inflation Linked.",
-  "Al cargar un fondo en Portafolio, poné cuántas cuotapartes tenés y cuánta plata pusiste, y calcula cuánto ganaste o perdiste.",
-  "En los gráficos, las barras de volumen van en verde si el precio subió y en rojo si bajó."
+  "La soja, el maíz y el trigo de Rosario vuelven a tener precio: mientras A3 Mercados no responda, se muestra el de pizarra, que es lo que se paga al contado."
  ],
  "app_minima": 2,
  "archivos": {
@@ -58,8 +54,8 @@
   "hud/cortos.js": "2e3a657ac0aac882a3af8a6dfab00f2af320d51a563cb0cd2e3a094c34d2ae5c",
   "hud/cortos.py": "c574716c634b5314a821aa622283a6b431b1d2d0fdd366f87811d0a77469288b",
   "hud/derivados.css": "adf38643fdb1b3d7af5b028f56c6c2099d620dcc7dd188eb8edd37e25d6c3f0b",
-  "hud/derivados.js": "19e77b41c776a5b4903ccd968cfddac60dcd154e741b61e15d781a82e76e279d",
-  "hud/derivados.py": "27664fc999af6a707cd860965781dbca2071b93f5f1738ea8511b64d40c46e6a",
+  "hud/derivados.js": "6c5b42e3d543be33fe6280aa72ad5efc7ce81674465134ee74a5bc62e0f9c426",
+  "hud/derivados.py": "185e9f790218585cba0c9217ec9e63bca737c09ae2a8803e07c15181f3687345",
   "hud/directivos.py": "f4592696ac42db0a84f77bec46478df383365b958e5bd1a33369d8ae14d8e935",
   "hud/dividendos.css": "123fdcabe901fef8bd098497038b1cd2cd9574c187b5b1ee2f72ced2da6ee106",
   "hud/dividendos.js": "5b47879d569bffebff903c44706551b6bf33fbd736c013058335283f664a2427",
@@ -89,7 +85,7 @@
   "hud/fuerza.js": "26601397299db9305b11c88e1478f713a6e9b6497530e9bfde4188d49246e40b",
   "hud/fuerza.py": "9fe7eab97544b5e49a839db8b2a0ce059d3f79541f559da7cd2527e9f1efcf1e",
   "hud/futuros.json": "99f7561ef7eb9c08d3c6fd5bfb4ecb6834296df9d4d63ca8742aa4777f3bfd46",
-  "hud/glosario.js": "f58e5fd965148ffcea6bfab7e2075f6828b13734b0b06d554fa947e3842c12c2",
+  "hud/glosario.js": "a59071113a4e69e84d8cb95446911ac3a6de5d6512dd81adfa5a1bccbe1e97bb",
   "hud/google.html": "e6d8f847842995a1cb43d5001348e296d6ea30dfff4fc3b349a3b137b9278eb8",
   "hud/grafico.js": "615a761843e1385f8efb459feecc8f1f1d2e77f0f26d138f372a82ff719762d4",
   "hud/grandes.js": "770ddcfa950ae0dbc4f7d26f41ffdf954d6f2f11d51b1e9c71e3a922b21ba8ae",
